@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>BLACKTOKEN // SOLANA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;height:100dvh;background:#000;color:#EAEAEA;font-family:'Courier New',Courier,monospace;font-size:13px;overflow:hidden;-webkit-text-size-adjust:100%;touch-action:manipulation}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:#222}
+#app{display:flex;flex-direction:column;height:100dvh;width:100vw;max-width:100%}
+
+/* TOPBAR */
+#topbar{height:38px;background:#040404;border-bottom:1px solid #111;display:flex;align-items:center;padding:0 12px;gap:12px;flex-shrink:0;overflow:hidden}
+.tb-brand{font-size:12px;letter-spacing:.2em;color:#fff;font-weight:700;white-space:nowrap}
+.tb-brand em{color:#00FF9C;font-style:normal}
+.tb-div{color:#222;flex-shrink:0}
+.tb-item{font-size:10px;letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+.tb-lbl{color:#444}
+.tb-val{color:#777}
+.tb-val.g{color:#00FF9C}
+.tb-val.y{color:#FFD60A}
+.tb-val.r{color:#FF3B3B}
+.tb-spacer{flex:1;min-width:0}
+#tb-time{font-size:10px;color:#333;white-space:nowrap;flex-shrink:0}
+
+/* MAIN LAYOUT */
+#main{display:flex;flex:1;overflow:hidden;min-height:0}
+
+/* LEFT — TERMINAL */
+#left{display:flex;flex-direction:column;overflow:hidden;transition:width .2s}
+#lhdr{height:30px;background:#030303;border-bottom:1px solid #0d0d0d;display:flex;align-items:center;padding:0 12px;gap:6px;flex-shrink:0}
+.dot{width:5px;height:5px;border-radius:50%;background:#1a1a1a;flex-shrink:0}
+.dot.on{background:#00FF9C}
+.lhdr-title{font-size:9px;letter-spacing:.12em;color:#333;margin-left:auto;white-space:nowrap}
+#history{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 12px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.line{font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;color:#EAEAEA}
+.line.dim{color:#EAEAEA;opacity:.35}
+.line.muted{color:#EAEAEA;opacity:.55}
+.line.norm{color:#EAEAEA}
+.line.g{color:#00FF9C}
+.line.r{color:#FF3B3B}
+.line.y{color:#FFD60A}
+.line.prompt{color:#EAEAEA;opacity:.5}
+.line.prompt span{color:#00FF9C;opacity:1}
+#irow{height:40px;border-top:1px solid #0d0d0d;background:#020202;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0}
+.psym{color:#00FF9C;font-size:13px;user-select:none;white-space:nowrap;flex-shrink:0}
+#cmd{background:transparent;border:none;outline:none;color:#fff;font-family:'Courier New',Courier,monospace;font-size:13px;flex:1;min-width:0;caret-color:#00FF9C;-webkit-appearance:none}
+#cmd::placeholder{color:#333}
+#blk{width:8px;height:14px;background:#EAEAEA;display:inline-block;vertical-align:middle;animation:bl 1.1s step-start infinite;flex-shrink:0}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:0}}
+#blk.off{animation:none;opacity:0}
+
+/* RIGHT — PANEL */
+#right{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;border-left:1px solid #0d0d0d}
+#rhdr{height:30px;background:#030303;border-bottom:1px solid #0d0d0d;display:flex;align-items:center;padding:0 12px;flex-shrink:0}
+#panel-title{font-size:9px;letter-spacing:.12em;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#panel{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px;-webkit-overflow-scrolling:touch}
+#idle{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px}
+.idle-skull{font-size:36px;color:#111;user-select:none}
+.idle-txt{font-size:9px;letter-spacing:.25em;color:#1a1a1a}
+
+/* BOTTOM BAR */
+#bottombar{background:#020202;border-top:1px solid #111;display:flex;align-items:center;flex-shrink:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 10px;gap:6px;height:46px}
+#bottombar::-webkit-scrollbar{display:none}
+.blbl{font-size:9px;color:#2a2a2a;letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
+.bbtn{background:#000;border:1px solid #1a1a1a;color:#fff;font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:.08em;padding:5px 11px;cursor:pointer;white-space:nowrap;flex-shrink:0;-webkit-appearance:none;border-radius:0;transition:border-color .1s,color .1s}
+.bbtn:active{color:#00FF9C;border-color:#00FF9C44;background:#050505}
+#bb-right{margin-left:auto;font-size:10px;color:#1e1e1e;letter-spacing:.06em;white-space:nowrap;flex-shrink:0;padding-left:8px}
+
+/* PANEL COMPONENTS */
+.tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+.tbl th{text-align:left;padding:5px 6px;border-bottom:1px solid #111;color:#fff;opacity:.25;font-weight:400;font-size:9px;letter-spacing:.08em;white-space:nowrap;overflow:hidden}
+.tbl td{padding:4px 6px;border-bottom:1px solid #0a0a0a;color:#fff;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl td:first-child{color:#fff;opacity:1}
+.tbl td.g{color:#00FF9C;opacity:1}
+.tbl td.r{color:#FF3B3B;opacity:1}
+.tbl td.y{color:#FFD60A;opacity:1}
+.tbl tr:hover td{background:#050505}
+.scard{border:1px solid #111;padding:10px 12px;margin-bottom:8px;background:#050505}
+.scard.alert{border-color:#1a1500}
+.scard-h{font-size:11px;color:#fff;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.scard-h .name{color:#fff;font-size:11px}
+.tag{font-size:9px;letter-spacing:.08em;padding:2px 7px;border:1px solid #1a1a1a;color:#555;white-space:nowrap;flex-shrink:0}
+.tag.y{border-color:#FFD60A33;color:#FFD60A}
+.tag.g{border-color:#00FF9C33;color:#00FF9C}
+.tag.r{border-color:#FF3B3B33;color:#FF3B3B}
+.scard-body{font-size:11px;color:#fff;opacity:.5;line-height:2}
+.scard-body .row{display:flex;justify-content:space-between;border-bottom:1px solid #0a0a0a;padding:1px 0}
+.scard-body .row:last-child{border-bottom:none}
+.scard-body .val{color:#fff;opacity:.8}
+.scard-body .val.g{color:#00FF9C;opacity:1}
+.scard-body .val.y{color:#FFD60A;opacity:1}
+.scard-body .val.r{color:#FF3B3B;opacity:1}
+.arow{display:flex;gap:6px;margin-bottom:8px}
+.astat{flex:1;border:1px solid #0d0d0d;padding:8px 8px;background:#040404;min-width:0}
+.astat-l{font-size:9px;color:#fff;opacity:.3;letter-spacing:.08em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.astat-v{font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.astat-v.g{color:#00FF9C}
+.astat-v.y{color:#FFD60A}
+.chart-wrap{border:1px solid #0d0d0d;padding:10px;background:#030303;margin-top:6px}
+.chart-lbl{font-size:9px;color:#fff;opacity:.2;letter-spacing:.08em;margin-bottom:8px}
+canvas#cv{width:100%;height:100px;display:block}
+.sys-line{border-left:2px solid #1a1a1a;padding:2px 10px;margin:3px 0;font-size:11px;color:#fff;opacity:.25}
+.sys-line.g{border-color:#00FF9C44;color:#00FF9C;opacity:.7}
+.sys-line.r{border-color:#FF3B3B44;color:#FF3B3B;opacity:.7}
+.sys-line.y{border-color:#FFD60A44;color:#FFD60A;opacity:.6}
+.section-hdr{font-size:9px;letter-spacing:.15em;color:#fff;opacity:.2;margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid #0d0d0d}
+
+/* MOBILE: stack vertically, panel hidden until cmd runs */
+@media(max-width:640px){
+  #left{width:100%!important;border-right:none}
+  #right{display:none;border-left:none}
+  #right.show{display:flex;position:absolute;top:38px;left:0;right:0;bottom:46px;z-index:10;background:#000;border:none}
+  #back-btn{display:flex!important}
+  .lhdr-title{display:none}
+  .tb-item.hide-sm{display:none}
+  #tb-time{display:none}
+}
+#back-btn{display:none;align-items:center;padding:0 10px;cursor:pointer;color:#00FF9C;font-size:10px;letter-spacing:.1em;border-right:1px solid #0d0d0d;height:100%;flex-shrink:0;user-select:none}
+
+/* DESKTOP: side by side */
+@media(min-width:641px){
+  #left{width:50%}
+  #right{display:flex!important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="topbar">
+    <div class="tb-brand">&#9760;<em>BLACKTOKEN</em></div>
+    <div class="tb-div">|</div>
+    <div class="tb-item"><span class="tb-lbl">WALLET </span><span class="tb-val r" id="tb-wallet">DISCONNECTED</span></div>
+    <div class="tb-div hide-sm">|</div>
+    <div class="tb-item hide-sm"><span class="tb-lbl">NET </span><span class="tb-val y">SOLANA</span></div>
+    <div class="tb-div hide-sm">|</div>
+    <div class="tb-item hide-sm"><span class="tb-lbl">TPS </span><span class="tb-val g" id="tb-tps">4,821</span></div>
+    <div class="tb-div hide-sm">|</div>
+    <div class="tb-item hide-sm"><span class="tb-lbl">STATUS </span><span class="tb-val g">ONLINE</span></div>
+    <div class="tb-spacer"></div>
+    <div id="tb-time">--:--:--</div>
+  </div>
+
+  <div id="main">
+    <div id="left">
+      <div id="lhdr">
+        <div class="dot on"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="lhdr-title">TERMINAL CORE v2.4.1 // SOL</div>
+      </div>
+      <div id="history"></div>
+      <div id="irow">
+        <span class="psym">BT&#9656;</span>
+        <input type="text" id="cmd" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="type command..." disabled>
+        <span id="blk"></span>
+      </div>
+    </div>
+
+    <div id="right">
+      <div id="rhdr">
+        <div id="back-btn" onclick="closePanel()">&#8592; BACK</div>
+        <div id="panel-title">AWAITING COMMAND</div>
+      </div>
+      <div id="panel">
+        <div id="idle">
+          <div class="idle-skull">&#9760;</div>
+          <div class="idle-txt">EXECUTE A COMMAND</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bottombar">
+    <span class="blbl">EXEC:</span>
+    <button class="bbtn" onclick="autoExec('bt.connect')">&#9670; CONNECT</button>
+    <button class="bbtn" onclick="autoExec('bt.scan 7xKp...mN3q')">&#9654; SCAN</button>
+    <button class="bbtn" onclick="autoExec('bt.signal')">&#9660; SIGNAL</button>
+    <button class="bbtn" onclick="autoExec('bt.stake 100')">&#9632; STAKE</button>
+    <button class="bbtn" onclick="autoExec('bt.claim')">&#10022; CLAIM</button>
+    <button class="bbtn" onclick="autoExec('bt.analytics')">&#9636; ANALYTICS</button>
+    <button class="bbtn" onclick="autoExec('help')">? HELP</button>
+    <div id="bb-right">BLK #<span id="bb-blk">---</span></div>
+  </div>
+</div>
+
+<script>
+var H=document.getElementById('history');
+var inp=document.getElementById('cmd');
+var blk=document.getElementById('blk');
+var panel=document.getElementById('panel');
+var rightPane=document.getElementById('right');
+var connected=false;
+var walletAddr='';
+var cmdHist=[];
+var histIdx=-1;
+var blockNum=281940211+Math.floor(Math.random()*9999);
+var busy=false;
+var isMobile=window.innerWidth<=640;
+
+window.addEventListener('resize',function(){isMobile=window.innerWidth<=640;});
+
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+function ts(){return new Date().toTimeString().slice(0,8);}
+
+function updateClock(){
+  document.getElementById('tb-time').textContent=ts();
+  blockNum+=Math.floor(Math.random()*3)+1;
+  document.getElementById('bb-blk').textContent=blockNum.toLocaleString();
+  var tps=(4200+Math.floor(Math.random()*1400)).toLocaleString();
+  document.getElementById('tb-tps').textContent=tps;
+}
+setInterval(updateClock,1500);
+updateClock();
+
+function appendLine(cls,text){
+  var d=document.createElement('div');
+  d.className='line '+cls;
+  d.textContent=text;
+  H.appendChild(d);
+  H.scrollTop=H.scrollHeight;
+  return d;
+}
+
+function appendPrompt(cmd){
+  var d=document.createElement('div');
+  d.className='line prompt';
+  var s=document.createElement('span');
+  s.textContent='BT\u25B6 ';
+  d.appendChild(s);
+  d.appendChild(document.createTextNode(cmd));
+  H.appendChild(d);
+  H.scrollTop=H.scrollHeight;
+}
+
+async function typeChar(el,text,delay){
+  delay=delay||20;
+  for(var i=0;i<text.length;i++){
+    el.textContent+=text[i];
+    H.scrollTop=H.scrollHeight;
+    await sleep(delay);
+  }
+}
+
+async function typeLine(cls,text,delay){
+  var d=appendLine(cls,'');
+  await typeChar(d,text,delay||16);
+  return d;
+}
+
+function setPanel(html,title){
+  document.getElementById('panel-title').textContent=title||'SYSTEM OUTPUT';
+  panel.innerHTML=html;
+  if(isMobile){rightPane.classList.add('show');}
+  var cv=document.getElementById('cv');
+  if(cv) setTimeout(drawChart,50);
+}
+
+function closePanel(){
+  rightPane.classList.remove('show');
+}
+
+function blankPanel(title){
+  document.getElementById('panel-title').textContent=title||'PROCESSING';
+  panel.innerHTML='';
+  if(isMobile){rightPane.classList.add('show');}
+}
+
+async function boot(){
+  blk.classList.add('off');
+  var lines=[
+    ['dim','initializing blacktoken terminal...'],
+    ['dim','loading solana rpc client...'],
+    ['dim','syncing validator state...'],
+    ['dim','establishing secure context...'],
+    ['dim','verifying node integrity [sha256]...'],
+    ['dim',''],
+    ['g','ready.'],
+    ['dim',''],
+    ['muted',"type 'help' for commands."],
+  ];
+  await sleep(350);
+  for(var i=0;i<lines.length;i++){
+    var l=lines[i];
+    if(!l[1]){appendLine('dim','');continue;}
+    await typeLine(l[0],l[1],13);
+    await sleep(35);
+  }
+  await sleep(180);
+  blk.classList.remove('off');
+  inp.disabled=false;
+  inp.focus();
+}
+
+async function runCmd(raw){
+  if(busy)return;
+  var cmd=raw.trim();
+  if(!cmd)return;
+  busy=true;
+  blk.classList.add('off');
+  inp.disabled=true;
+  appendLine('dim','');
+  appendPrompt(cmd);
+  await sleep(90+Math.random()*130);
+  var parts=cmd.split(/\s+/);
+  var base=parts[0].toLowerCase();
+  if(base==='help'){await cmdHelp();}
+  else if(base==='bt.connect'){await cmdConnect();}
+  else if(base==='bt.scan'){await cmdScan(parts[1]||'7xKp...mN3q');}
+  else if(base==='bt.signal'){await cmdSignal();}
+  else if(base==='bt.stake'){await cmdStake(parts[1]||'100');}
+  else if(base==='bt.claim'){await cmdClaim();}
+  else if(base==='bt.analytics'){await cmdAnalytics();}
+  else if(base==='bt.clear'||base==='clear'){H.innerHTML='';}
+  else if(base==='bt.status'){await cmdStatus();}
+  else if(base==='bt.disconnect'){await cmdDisconnect();}
+  else{await cmdInvalid(cmd);}
+  appendLine('dim','');
+  busy=false;
+  blk.classList.remove('off');
+  inp.disabled=false;
+  inp.focus();
+}
+
+async function cmdHelp(){
+  var cmds=[
+    ['bt.connect','connect phantom wallet'],
+    ['bt.scan [wallet]','scan wallet token holdings'],
+    ['bt.signal','analyze on-chain alpha signals'],
+    ['bt.stake [amount]','stake SOL to validator pool'],
+    ['bt.claim','claim pending staking rewards'],
+    ['bt.analytics','render portfolio analytics'],
+    ['bt.status','display node & session info'],
+    ['bt.disconnect','terminate wallet session'],
+    ['bt.clear','purge terminal history'],
+    ['help','show this reference'],
+  ];
+  var rows=cmds.map(function(c){
+    return '<tr><td>'+c[0]+'</td><td style="opacity:.4">'+c[1]+'</td></tr>';
+  }).join('');
+  setPanel(
+    '<div class="section-hdr">AVAILABLE COMMANDS</div>'+
+    '<table class="tbl"><thead><tr><th>COMMAND</th><th>DESCRIPTION</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div style="margin-top:14px;font-size:10px;color:#fff;opacity:.12;line-height:1.9">BLACKTOKEN TERMINAL v2.4.1 // SOLANA MAINNET<br>UNAUTHORIZED ACCESS IS LOGGED AND REPORTED</div>',
+    'HELP // COMMAND REF'
+  );
+  await typeLine('muted','command reference loaded.');
+}
+
+async function cmdConnect(){
+  blankPanel('WALLET // CONNECTING');
+  await typeLine('muted','connecting to phantom...');
+  await sleep(320);
+  await typeLine('muted','requesting session key...');
+  await sleep(430);
+  await typeLine('muted','verifying keypair signature...');
+  await sleep(480);
+  connected=true;
+  walletAddr='7xKp'+Math.random().toString(36).slice(2,5).toUpperCase()+'...mN3q';
+  var tw=document.getElementById('tb-wallet');
+  tw.textContent=walletAddr;
+  tw.className='tb-val g';
+  await sleep(150);
+  await typeLine('g','\u2713 wallet connected: '+walletAddr);
+  await typeLine('g','\u2713 network locked: SOLANA MAINNET');
+  await typeLine('g','\u2713 session active: '+ts());
+  setPanel(
+    '<div class="section-hdr">WALLET SESSION</div>'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">PHANTOM WALLET</span><span class="tag g">CONNECTED</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>ADDRESS</span><span class="val" style="font-size:10px">'+walletAddr+'</span></div>'+
+        '<div class="row"><span>NETWORK</span><span class="val g">SOLANA MAINNET</span></div>'+
+        '<div class="row"><span>CLUSTER</span><span class="val">mainnet-beta</span></div>'+
+        '<div class="row"><span>SESSION</span><span class="val g">ACTIVE // '+ts()+'</span></div>'+
+        '<div class="row"><span>ENCRYPTION</span><span class="val g">AES-256-GCM</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sys-line g">\u2713 wallet session established</div>'+
+    '<div class="sys-line g">\u2713 chain sync: 100%</div>',
+    'WALLET // CONNECTED'
+  );
+}
+
+async function cmdDisconnect(){
+  if(!connected){await typeLine('r','\u2717 no active session.');return;}
+  await typeLine('muted','terminating session...');
+  await sleep(420);
+  connected=false;walletAddr='';
+  var tw=document.getElementById('tb-wallet');
+  tw.textContent='DISCONNECTED';tw.className='tb-val r';
+  await typeLine('y','\u25a0 session terminated.');
+  setPanel(
+    '<div class="section-hdr">SESSION TERMINATED</div>'+
+    '<div class="sys-line r">\u2717 wallet session closed</div>'+
+    '<div class="sys-line r">\u2717 keys purged from memory</div>',
+    'WALLET // DISCONNECTED'
+  );
+}
+
+async function cmdScan(wallet){
+  blankPanel('SCAN // INITIALIZING');
+  if(!connected){await typeLine('y','\u26a0 run bt.connect first.');return;}
+  await typeLine('muted','initiating deep scan: '+wallet);
+  await sleep(200);
+  var steps=[['20%','[\u2588\u2588\u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591]'],['40%','[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591]'],['60%','[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591\u2591\u2591\u2591\u2591\u2591]'],['80%','[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2591\u2591\u2591\u2591]'],['100%','[\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588]']];
+  for(var i=0;i<steps.length;i++){
+    var d=appendLine('g','');
+    await typeChar(d,steps[i][1]+' '+steps[i][0],6);
+    await sleep(190);
+  }
+  await sleep(280);
+  await typeLine('g','\u2713 scan complete // '+ts());
+  var tokens=[
+    {sym:'SOL', name:'Solana',      bal:'12.840',      val:'$2,140',  chg:'+4.2%', risk:'LOW'},
+    {sym:'BONK',name:'Bonk',        bal:'4,200,000',   val:'$840',    chg:'+12.8%',risk:'MED'},
+    {sym:'JTO', name:'Jito',        bal:'320.000',     val:'$640',    chg:'-1.1%', risk:'LOW'},
+    {sym:'WIF', name:'dogwifhat',   bal:'88.000',      val:'$350',    chg:'+7.3%', risk:'MED'},
+    {sym:'PYTH',name:'Pyth Network',bal:'500.000',     val:'$180',    chg:'-0.4%', risk:'LOW'},
+    {sym:'MEME',name:'Memecoin',    bal:'10,000',      val:'$80',     chg:'+43.1%',risk:'HIGH'},
+  ];
+  var rows=tokens.map(function(t){
+    var cc=t.chg.startsWith('+')?'g':'r';
+    var rc=t.risk==='HIGH'?'r':t.risk==='MED'?'y':'g';
+    return '<tr><td>'+t.sym+'</td><td style="opacity:.45">'+t.name+'</td><td>'+t.bal+'</td><td class="'+cc+'">'+t.val+'</td><td class="'+cc+'">'+t.chg+'</td><td class="'+rc+'">'+t.risk+'</td></tr>';
+  }).join('');
+  setPanel(
+    '<div class="section-hdr">WALLET SCAN // '+wallet+'</div>'+
+    '<div class="arow">'+
+      '<div class="astat"><div class="astat-l">TOKENS</div><div class="astat-v g">6</div></div>'+
+      '<div class="astat"><div class="astat-l">VALUE</div><div class="astat-v g">$4,230</div></div>'+
+      '<div class="astat"><div class="astat-l">SIGNALS</div><div class="astat-v y">3</div></div>'+
+      '<div class="astat"><div class="astat-l">RISK</div><div class="astat-v g">LOW</div></div>'+
+    '</div>'+
+    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>SYM</th><th>NAME</th><th>BALANCE</th><th>VALUE</th><th>24H</th><th>RISK</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div style="margin-top:8px">'+
+      '<div class="sys-line g">\u2713 6 tokens detected</div>'+
+      '<div class="sys-line y">\u26a0 high-risk asset flagged: MEME</div>'+
+      '<div class="sys-line g">\u2713 no suspicious activity found</div>'+
+    '</div>',
+    'SCAN // COMPLETE'
+  );
+  await typeLine('g','\u2713 tokens: 6  value: $4,230');
+  await typeLine('y','\u26a0 signals: 3  risk: LOW');
+}
+
+async function cmdSignal(){
+  blankPanel('SIGNAL // ANALYZING');
+  await typeLine('muted','connecting to signal oracle...');
+  await sleep(320);
+  await typeLine('muted','analyzing on-chain patterns...');
+  await sleep(430);
+  await typeLine('muted','cross-referencing mempool data...');
+  await sleep(480);
+  await typeLine('y','\u26a0 unusual activity detected');
+  await sleep(180);
+  await typeLine('g','\u2713 3 signals identified');
+  setPanel(
+    '<div class="section-hdr">SIGNAL ORACLE // LIVE</div>'+
+    '<div class="scard alert">'+
+      '<div class="scard-h"><span class="name">BONK/SOL MOMENTUM</span><span class="tag y">\u25bc WATCH</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>CONFIDENCE</span><span class="val y">78%</span></div>'+
+        '<div class="row"><span>VOLUME SPIKE</span><span class="val y">+340% (1h)</span></div>'+
+        '<div class="row"><span>WHALE ACTIVITY</span><span class="val y">DETECTED</span></div>'+
+        '<div class="row"><span>SIGNAL TYPE</span><span class="val">BREAKOUT</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="scard alert">'+
+      '<div class="scard-h"><span class="name">MEME-X ACCUMULATION</span><span class="tag g">\u25b2 BULLISH</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>CONFIDENCE</span><span class="val g">91%</span></div>'+
+        '<div class="row"><span>HOLDER GROWTH</span><span class="val g">+1,240 (6h)</span></div>'+
+        '<div class="row"><span>DEX LIQUIDITY</span><span class="val g">$2.1M</span></div>'+
+        '<div class="row"><span>SIGNAL TYPE</span><span class="val">ACCUMULATION</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">WIF SELL PRESSURE</span><span class="tag r">\u25bc BEARISH</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>CONFIDENCE</span><span class="val r">64%</span></div>'+
+        '<div class="row"><span>LARGE SELLS</span><span class="val r">3 wallets (&gt;$50K)</span></div>'+
+        '<div class="row"><span>TIMEFRAME</span><span class="val">2-6 HOURS</span></div>'+
+        '<div class="row"><span>SIGNAL TYPE</span><span class="val">DISTRIBUTION</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sys-line y">\u26a0 signals are informational only</div>',
+    'SIGNAL // 3 DETECTED'
+  );
+}
+
+async function cmdStake(amount){
+  var amt=parseFloat(amount)||100;
+  blankPanel('STAKE // EXECUTING');
+  if(!connected){await typeLine('y','\u26a0 wallet not connected.');return;}
+  await typeLine('muted','preparing stake transaction...');
+  await sleep(310);
+  await typeLine('muted','selecting optimal validator...');
+  await sleep(420);
+  await typeLine('muted','building transaction payload...');
+  await sleep(360);
+  await typeLine('muted','broadcasting to solana mainnet...');
+  await sleep(580);
+  var apy=(6.2+Math.random()*0.8).toFixed(2);
+  var daily=(amt*0.062/365).toFixed(5);
+  var usd=(amt*168.2).toFixed(2);
+  var sig='5f'+Math.random().toString(36).slice(2,8)+'Xq';
+  await typeLine('g','\u2713 transaction confirmed on-chain');
+  setPanel(
+    '<div class="section-hdr">STAKE EXECUTION // CONFIRMED</div>'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">STAKE RECEIPT</span><span class="tag g">CONFIRMED</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>AMOUNT</span><span class="val g">'+amt.toFixed(2)+' SOL</span></div>'+
+        '<div class="row"><span>USD VALUE</span><span class="val">~$'+usd+'</span></div>'+
+        '<div class="row"><span>VALIDATOR</span><span class="val">Marinade Finance</span></div>'+
+        '<div class="row"><span>LOCK PERIOD</span><span class="val">NONE (liquid)</span></div>'+
+        '<div class="row"><span>APY</span><span class="val g">'+apy+'%</span></div>'+
+        '<div class="row"><span>DAILY YIELD</span><span class="val g">'+daily+' SOL</span></div>'+
+        '<div class="row"><span>TX SIG</span><span class="val" style="font-size:9px">'+sig+'</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sys-line g">\u2713 stake account created</div>'+
+    '<div class="sys-line g">\u2713 rewards begin next epoch (~2.5d)</div>',
+    'STAKE // CONFIRMED'
+  );
+  await typeLine('g','\u2713 staked '+amt.toFixed(2)+' SOL @ '+apy+'% APY');
+  await typeLine('g','\u2713 block #'+blockNum.toLocaleString());
+}
+
+async function cmdClaim(){
+  blankPanel('CLAIM // PROCESSING');
+  if(!connected){await typeLine('y','\u26a0 wallet not connected.');return;}
+  await typeLine('muted','checking pending rewards...');
+  await sleep(420);
+  await typeLine('muted','calculating claimable amount...');
+  await sleep(360);
+  var claimable=(0.024+Math.random()*0.8).toFixed(6);
+  var usd=(parseFloat(claimable)*168.2).toFixed(4);
+  await typeLine('muted','broadcasting claim transaction...');
+  await sleep(520);
+  await typeLine('g','\u2713 '+claimable+' SOL claimed');
+  setPanel(
+    '<div class="section-hdr">CLAIM // EXECUTED</div>'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">REWARDS CLAIMED</span><span class="tag g">SUCCESS</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>CLAIMED</span><span class="val g">'+claimable+' SOL</span></div>'+
+        '<div class="row"><span>USD VALUE</span><span class="val g">~$'+usd+'</span></div>'+
+        '<div class="row"><span>SOURCE</span><span class="val">Staking Rewards</span></div>'+
+        '<div class="row"><span>DESTINATION</span><span class="val" style="font-size:10px">'+(walletAddr||'7xKp...mN3q')+'</span></div>'+
+        '<div class="row"><span>TIMESTAMP</span><span class="val">'+ts()+'</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sys-line g">\u2713 rewards swept to wallet</div>'+
+    '<div class="sys-line g">\u2713 next claim: ~epoch +1</div>',
+    'CLAIM // SUCCESS'
+  );
+}
+
+async function cmdAnalytics(){
+  blankPanel('ANALYTICS // RENDERING');
+  await typeLine('muted','fetching portfolio history...');
+  await sleep(320);
+  await typeLine('muted','computing performance metrics...');
+  await sleep(400);
+  await typeLine('muted','rendering chart engine...');
+  await sleep(280);
+  await typeLine('g','\u2713 analytics ready');
+  setPanel(
+    '<div class="section-hdr">PORTFOLIO ANALYTICS // 30D</div>'+
+    '<div class="arow">'+
+      '<div class="astat"><div class="astat-l">PORTFOLIO</div><div class="astat-v g">$4,230</div></div>'+
+      '<div class="astat"><div class="astat-l">30D CHG</div><div class="astat-v g">+18.4%</div></div>'+
+      '<div class="astat"><div class="astat-l">BEST</div><div class="astat-v y">BONK</div></div>'+
+    '</div>'+
+    '<div class="arow">'+
+      '<div class="astat"><div class="astat-l">STAKED</div><div class="astat-v">12.84 SOL</div></div>'+
+      '<div class="astat"><div class="astat-l">PENDING</div><div class="astat-v g">0.042 SOL</div></div>'+
+      '<div class="astat"><div class="astat-l">RISK</div><div class="astat-v g">LOW</div></div>'+
+    '</div>'+
+    '<div class="chart-wrap"><div class="chart-lbl">PORTFOLIO VALUE // 30 DAYS (USD)</div><canvas id="cv"></canvas></div>'+
+    '<div style="margin-top:8px">'+
+      '<div class="sys-line g">\u2713 data sourced from solana mainnet rpc</div>'+
+      '<div class="sys-line y">\u26a0 past performance \u2260 future results</div>'+
+    '</div>',
+    'ANALYTICS // READY'
+  );
+}
+
+async function cmdStatus(){
+  blankPanel('STATUS // QUERYING');
+  await typeLine('muted','querying node status...');
+  await sleep(320);
+  await typeLine('g','\u2713 node: operational');
+  setPanel(
+    '<div class="section-hdr">SYSTEM STATUS</div>'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">NODE STATUS</span><span class="tag g">OPERATIONAL</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>NETWORK</span><span class="val g">SOLANA MAINNET</span></div>'+
+        '<div class="row"><span>CLUSTER</span><span class="val">mainnet-beta</span></div>'+
+        '<div class="row"><span>CURRENT TPS</span><span class="val g">'+(4200+Math.floor(Math.random()*1200)).toLocaleString()+'</span></div>'+
+        '<div class="row"><span>SLOT</span><span class="val">'+blockNum.toLocaleString()+'</span></div>'+
+        '<div class="row"><span>EPOCH</span><span class="val">'+Math.floor(blockNum/432000)+'</span></div>'+
+        '<div class="row"><span>VALIDATORS</span><span class="val">1,847</span></div>'+
+        '<div class="row"><span>TERMINAL</span><span class="val g">v2.4.1 ONLINE</span></div>'+
+        '<div class="row"><span>WALLET</span><span class="val '+(connected?'g':'r')+'">'+(connected?'CONNECTED':'DISCONNECTED')+'</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="sys-line g">\u2713 all systems operational</div>'+
+    '<div class="sys-line g">\u2713 rpc latency: '+(18+Math.floor(Math.random()*28))+'ms</div>',
+    'STATUS // OPERATIONAL'
+  );
+}
+
+async function cmdInvalid(cmd){
+  await typeLine('r',"\u2717 unknown: '"+cmd+"'");
+  await typeLine('muted',"type 'help' to see commands.");
+}
+
+function drawChart(){
+  var canvas=document.getElementById('cv');
+  if(!canvas)return;
+  var W=canvas.offsetWidth||panel.clientWidth-44||300;
+  var H2=100;
+  canvas.width=W;canvas.height=H2;
+  var ctx=canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H2);
+  var pts=30;var base=3200;var data=[];
+  for(var i=0;i<pts;i++){base+=(Math.random()-.38)*130;data.push(Math.max(2000,base));}
+  data[pts-1]=4230;
+  var min=Math.min.apply(null,data)-100;
+  var max=Math.max.apply(null,data)+100;
+  var toY=function(v){return H2-10-((v-min)/(max-min))*(H2-20);};
+  var toX=function(i){return (i/(pts-1))*W;};
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=1;
+  for(var g=0;g<4;g++){var gy=10+(g/3)*(H2-20);ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
+  ctx.strokeStyle='#00FF9C';ctx.lineWidth=1.5;ctx.beginPath();
+  data.forEach(function(v,i){var x=toX(i),y=toY(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
+  ctx.stroke();
+  ctx.fillStyle='#00FF9C';ctx.beginPath();ctx.arc(toX(pts-1),toY(data[pts-1]),3,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,0.2)';ctx.font='9px Courier New';
+  ctx.fillText('$'+Math.round(min+100).toLocaleString(),2,H2-3);
+  ctx.fillText('$'+Math.round(max-100).toLocaleString(),2,16);
+}
+
+function autoExec(cmd){
+  if(busy)return;
+  if(isMobile){closePanel();}
+  inp.value=cmd;
+  setTimeout(function(){
+    var c=inp.value;
+    inp.value='';
+    if(cmdHist[0]!==c)cmdHist.unshift(c);
+    histIdx=-1;
+    runCmd(c);
+  },120);
+}
+
+inp.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    var c=inp.value.trim();
+    if(!c)return;
+    inp.value='';
+    if(cmdHist[0]!==c)cmdHist.unshift(c);
+    histIdx=-1;
+    runCmd(c);
+  }
+  if(e.key==='ArrowUp'){e.preventDefault();if(histIdx<cmdHist.length-1){histIdx++;inp.value=cmdHist[histIdx];}}
+  if(e.key==='ArrowDown'){e.preventDefault();if(histIdx>0){histIdx--;inp.value=cmdHist[histIdx];}else{histIdx=-1;inp.value='';}}
+});
+
+document.getElementById('history').addEventListener('click',function(){if(!busy)inp.focus();});
+
+boot();
+</script>
+</body>
+</html>
