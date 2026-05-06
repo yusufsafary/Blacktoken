@@ -197,6 +197,7 @@ canvas#cv{width:100%;height:100px;display:block}
     <button class="bbtn" onclick="autoExec('bt.analytics')">&#9636; ANALYTICS</button>
     <button class="bbtn" onclick="autoExec('bt.tx')">&#9654;&#9654; TXS</button>
     <button class="bbtn" onclick="autoExec('bt.top')">&#9650; TOP</button>
+    <button class="bbtn" onclick="autoExec('bt.dex')">&#9671; DEX</button>
     <button class="bbtn" onclick="autoExec('help')">? HELP</button>
     <div id="bb-right">BLK #<span id="bb-blk">---</span></div>
   </div>
@@ -217,7 +218,7 @@ var blockNum=281940211+Math.floor(Math.random()*9999);
 var busy=false;
 var isMobile=window.innerWidth<=640;
 
-var ALL_CMDS=['bt.connect','bt.scan','bt.signal','bt.stake','bt.claim','bt.analytics','bt.status','bt.disconnect','bt.price','bt.tx','bt.top','bt.clear','clear','help'];
+var ALL_CMDS=['bt.connect','bt.scan','bt.signal','bt.stake','bt.claim','bt.analytics','bt.status','bt.disconnect','bt.price','bt.tx','bt.top','bt.dex','bt.clear','clear','help'];
 
 window.addEventListener('resize',function(){isMobile=window.innerWidth<=640;});
 
@@ -341,6 +342,7 @@ async function runCmd(raw){
   else if(base==='bt.price'){await cmdPrice(parts[1]||'SOL');}
   else if(base==='bt.tx'){await cmdTx();}
   else if(base==='bt.top'){await cmdTop();}
+  else if(base==='bt.dex'){await cmdDex(parts[1]||'');}
   else{await cmdInvalid(cmd);}
   appendLine('dim','');
   busy=false;
@@ -360,6 +362,7 @@ async function cmdHelp(){
     ['bt.analytics','render portfolio analytics'],
     ['bt.tx','view recent wallet transactions'],
     ['bt.top','show top gainers & losers'],
+    ['bt.dex [pool]','live DEX pools: Raydium, Jupiter, Orca'],
     ['bt.status','display node & session info'],
     ['bt.disconnect','terminate wallet session'],
     ['bt.clear','purge terminal history'],
@@ -791,6 +794,82 @@ async function cmdTop(){
   );
   await typeLine('g','\u2713 top gainers: MEME +43.1%, BONK +12.8%');
   await typeLine('r','\u25bc losers: ORCA -3.2%, JTO -1.1%');
+}
+
+/* NEW: bt.dex [pool] */
+async function cmdDex(filter){
+  blankPanel('DEX // SCANNING POOLS');
+  await typeLine('muted','connecting to raydium oracle...');
+  await sleep(280);
+  await typeLine('muted','querying jupiter aggregator...');
+  await sleep(320);
+  await typeLine('muted','fetching orca whirlpools...');
+  await sleep(360);
+  await typeLine('g','\u2713 12 active pools found');
+
+  var pools=[
+    {dex:'Raydium', pair:'SOL/USDC',  liq:'$84.2M', vol24:'$42.1M', fee:'0.25%', apr:'18.4%', cls:'g'},
+    {dex:'Raydium', pair:'BONK/SOL',  liq:'$12.8M', vol24:'$28.4M', fee:'0.25%', apr:'142%',  cls:'g'},
+    {dex:'Raydium', pair:'WIF/USDC',  liq:'$8.1M',  vol24:'$11.2M', fee:'0.25%', apr:'64.2%', cls:'g'},
+    {dex:'Jupiter', pair:'SOL/USDT',  liq:'$61.0M', vol24:'$88.0M', fee:'0.01%', apr:'12.1%', cls:'g'},
+    {dex:'Jupiter', pair:'JUP/USDC',  liq:'$22.4M', vol24:'$14.8M', fee:'0.05%', apr:'31.7%', cls:'y'},
+    {dex:'Jupiter', pair:'BONK/USDC', liq:'$9.2M',  vol24:'$19.6M', fee:'0.05%', apr:'88.4%', cls:'g'},
+    {dex:'Orca',    pair:'SOL/USDC',  liq:'$38.1M', vol24:'$22.4M', fee:'0.05%', apr:'14.2%', cls:'g'},
+    {dex:'Orca',    pair:'mSOL/SOL',  liq:'$18.6M', vol24:'$4.8M',  fee:'0.01%', apr:'8.1%',  cls:'y'},
+    {dex:'Orca',    pair:'ORCA/USDC', liq:'$5.4M',  vol24:'$3.2M',  fee:'0.30%', apr:'22.8%', cls:'y'},
+    {dex:'Raydium', pair:'MEME/SOL',  liq:'$1.8M',  vol24:'$8.4M',  fee:'1.00%', apr:'480%',  cls:'r'},
+    {dex:'Orca',    pair:'JTO/SOL',   liq:'$6.2M',  vol24:'$5.1M',  fee:'0.05%', apr:'28.4%', cls:'g'},
+    {dex:'Jupiter', pair:'PYTH/USDC', liq:'$4.1M',  vol24:'$2.8M',  fee:'0.05%', apr:'11.2%', cls:'y'},
+  ];
+
+  var filtered=filter
+    ? pools.filter(function(p){return p.dex.toLowerCase()===filter.toLowerCase()||p.pair.toLowerCase().includes(filter.toLowerCase());})
+    : pools;
+
+  if(!filtered.length){
+    await typeLine('r','\u2717 no pools matching: '+filter);
+    filtered=pools;
+  }
+
+  var totalLiq=filtered.reduce(function(a,p){return a+parseFloat(p.liq.replace(/[$M]/g,''));},0);
+  var totalVol=filtered.reduce(function(a,p){return a+parseFloat(p.vol24.replace(/[$M]/g,''));},0);
+
+  var dexBadge=function(d){
+    var c=d==='Raydium'?'y':d==='Jupiter'?'g':'r';
+    return '<span class="tag '+c+'">'+d+'</span>';
+  };
+
+  var rows=filtered.map(function(p){
+    return '<tr><td>'+dexBadge(p.dex)+'</td><td>'+p.pair+'</td><td class="g">'+p.liq+'</td><td>'+p.vol24+'</td><td style="opacity:.6">'+p.fee+'</td><td class="'+p.cls+'">'+p.apr+'</td></tr>';
+  }).join('');
+
+  var dexStats=[
+    {name:'Raydium', pools: pools.filter(function(p){return p.dex==='Raydium';}).length, color:'y'},
+    {name:'Jupiter', pools: pools.filter(function(p){return p.dex==='Jupiter';}).length, color:'g'},
+    {name:'Orca',    pools: pools.filter(function(p){return p.dex==='Orca';}).length,    color:'r'},
+  ];
+  var dexCards=dexStats.map(function(d){
+    return '<div class="astat"><div class="astat-l">'+d.name.toUpperCase()+'</div><div class="astat-v '+d.color+'">'+d.pools+' pools</div></div>';
+  }).join('');
+
+  setPanel(
+    '<div class="section-hdr">DEX LIQUIDITY POOLS // SOLANA</div>'+
+    '<div class="arow">'+
+      '<div class="astat"><div class="astat-l">TOTAL LIQ</div><div class="astat-v g">$'+totalLiq.toFixed(1)+'M</div></div>'+
+      '<div class="astat"><div class="astat-l">24H VOL</div><div class="astat-v y">$'+totalVol.toFixed(1)+'M</div></div>'+
+      '<div class="astat"><div class="astat-l">POOLS</div><div class="astat-v">'+filtered.length+'</div></div>'+
+    '</div>'+
+    '<div class="arow">'+dexCards+'</div>'+
+    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>DEX</th><th>PAIR</th><th>LIQUIDITY</th><th>VOL 24H</th><th>FEE</th><th>APR</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div style="margin-top:8px">'+
+      '<div class="sys-line g">\u2713 data: raydium + jupiter + orca pools</div>'+
+      '<div class="sys-line y">\u26a0 APR is estimated — varies with volume</div>'+
+      '<div class="sys-line">\u25b6 filter: bt.dex raydium  |  bt.dex SOL</div>'+
+    '</div>',
+    'DEX // '+filtered.length+' POOLS'
+  );
+  await typeLine('g','\u2713 pools: '+filtered.length+'  total liquidity: $'+totalLiq.toFixed(1)+'M');
+  await typeLine('y','\u25b2 highest APR: MEME/SOL 480% (Raydium)');
 }
 
 async function cmdInvalid(cmd){
