@@ -198,6 +198,7 @@ canvas#cv{width:100%;height:100px;display:block}
     <button class="bbtn" onclick="autoExec('bt.tx')">&#9654;&#9654; TXS</button>
     <button class="bbtn" onclick="autoExec('bt.top')">&#9650; TOP</button>
     <button class="bbtn" onclick="autoExec('bt.dex')">&#9671; DEX</button>
+    <button class="bbtn" onclick="autoExec('bt.builder')">&#9786; BUILDER</button>
     <button class="bbtn" onclick="autoExec('help')">? HELP</button>
     <div id="bb-right">BLK #<span id="bb-blk">---</span></div>
   </div>
@@ -218,7 +219,7 @@ var blockNum=281940211+Math.floor(Math.random()*9999);
 var busy=false;
 var isMobile=window.innerWidth<=640;
 
-var ALL_CMDS=['bt.connect','bt.scan','bt.signal','bt.stake','bt.claim','bt.analytics','bt.status','bt.disconnect','bt.price','bt.tx','bt.top','bt.dex','bt.clear','clear','help'];
+var ALL_CMDS=['bt.connect','bt.scan','bt.signal','bt.stake','bt.claim','bt.analytics','bt.status','bt.disconnect','bt.price','bt.tx','bt.top','bt.dex','bt.builder','bt.clear','clear','help'];
 
 window.addEventListener('resize',function(){isMobile=window.innerWidth<=640;});
 
@@ -343,6 +344,7 @@ async function runCmd(raw){
   else if(base==='bt.tx'){await cmdTx();}
   else if(base==='bt.top'){await cmdTop();}
   else if(base==='bt.dex'){await cmdDex(parts[1]||'');}
+  else if(base==='bt.builder'){await cmdBuilder();}
   else{await cmdInvalid(cmd);}
   appendLine('dim','');
   busy=false;
@@ -363,6 +365,7 @@ async function cmdHelp(){
     ['bt.tx','view recent wallet transactions'],
     ['bt.top','show top gainers & losers'],
     ['bt.dex [pool]','live DEX pools: Raydium, Jupiter, Orca'],
+    ['bt.builder','view $BLACKTOKEN builder profile'],
     ['bt.status','display node & session info'],
     ['bt.disconnect','terminate wallet session'],
     ['bt.clear','purge terminal history'],
@@ -794,6 +797,50 @@ async function cmdTop(){
   );
   await typeLine('g','\u2713 top gainers: MEME +43.1%, BONK +12.8%');
   await typeLine('r','\u25bc losers: ORCA -3.2%, JTO -1.1%');
+}
+
+/* NEW: bt.builder */
+async function cmdBuilder(){
+  blankPanel('BUILDER // LOADING');
+  await typeLine('muted','fetching builder profile...');
+  await sleep(280);
+  await typeLine('muted','verifying on-chain identity...');
+  await sleep(340);
+  await typeLine('g','\u2713 builder profile loaded');
+  setPanel(
+    '<div class="section-hdr">BUILDER PROFILE // $BLACKTOKEN</div>'+
+    '<img src="banner.jpg" alt="$BLACKTOKEN Banner" style="width:100%;display:block;margin-bottom:10px;border:1px solid #111;">'+
+    '<div class="scard">'+
+      '<div class="scard-h"><span class="name">&#9760; $BLACKTOKEN</span><span class="tag g">BUILDER</span></div>'+
+      '<div class="scard-body">'+
+        '<div class="row"><span>HANDLE</span><span class="val g">@Blacktokenfun</span></div>'+
+        '<div class="row"><span>PLATFORM</span><span class="val">X (Twitter)</span></div>'+
+        '<div class="row"><span>NETWORK</span><span class="val g">SOLANA MAINNET</span></div>'+
+        '<div class="row"><span>FOCUS</span><span class="val">ON-CHAIN TERMINAL // ALPHA</span></div>'+
+        '<div class="row"><span>SITE</span><span class="val g">blacktoken.fun</span></div>'+
+        '<div class="row"><span>STATUS</span><span class="val g">BUILDING // ONLINE</span></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="scard" style="margin-top:4px">'+
+      '<div class="scard-h"><span class="name">BIO // TERMINAL</span></div>'+
+      '<div style="font-size:11px;color:#aaa;line-height:2;font-family:\'Courier New\',monospace">'+
+        '<div style="color:#00FF9C">[SYS] solana builder</div>'+
+        '<div>[LOG] $BLACKTOKEN — hacker terminal for degens</div>'+
+        '<div>[RUN] signals • dex • analytics • stake</div>'+
+        '<div style="color:#00FF9C">[OK]&nbsp; blacktoken.fun</div>'+
+      '</div>'+
+    '</div>'+
+    '<div style="margin-top:8px">'+
+      '<a href="banner.jpg" download="blacktoken_banner.jpg" style="display:inline-block;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:5px 12px;text-decoration:none;letter-spacing:.08em">&#8681; DOWNLOAD BANNER (1500x500)</a>'+
+    '</div>'+
+    '<div style="margin-top:8px">'+
+      '<div class="sys-line g">\u2713 follow: x.com/Blacktokenfun</div>'+
+      '<div class="sys-line">\u25b6 download banner above to upload to X profile</div>'+
+    '</div>',
+    'BUILDER // @Blacktokenfun'
+  );
+  await typeLine('g','\u2713 builder: @Blacktokenfun');
+  await typeLine('muted','\u25b6 type bt.builder to view profile card');
 }
 
 /* NEW: bt.dex [pool] */
