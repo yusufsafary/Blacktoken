@@ -333,7 +333,7 @@ var isMobile=window.innerWidth<=640;
 var solPrice=168.42;
 var solDir=1;
 
-var ALL_CMDS=['bt.connect','bt.scan','bt.price','bt.signal','bt.whale','bt.swap','bt.dex','bt.snipe','bt.mempool','bt.news','bt.stake','bt.claim','bt.analytics','bt.tx','bt.top','bt.builder','bt.status','bt.buy','bt.launch','bt.orynth','bt.disconnect','bt.clear','clear','help'];
+var ALL_CMDS=['bt.connect','bt.scan','bt.price','bt.signal','bt.whale','bt.swap','bt.dex','bt.snipe','bt.mempool','bt.news','bt.stake','bt.claim','bt.analytics','bt.tx','bt.top','bt.builder','bt.status','bt.buy','bt.launch','bt.relaunch','bt.orynth','bt.disconnect','bt.clear','clear','help'];
 
 window.addEventListener('resize',function(){isMobile=window.innerWidth<=640;});
 function sleep(ms){return new Promise(function(r){setTimeout(r,ms);})}
@@ -380,7 +380,7 @@ var FEED_EVENTS=[
   function(){appendFeed('sys','[NODE] slot '+blockNum.toLocaleString()+' — latency 12ms — validators 1,847')},
   function(){appendFeed('alert','[SIGNAL] WIF momentum building — RSI 68 — watch closely')},
   function(){appendFeed('whale','[WHALE] $2.1M USDC → SOL swap detected on Jupiter')},
-  function(){appendFeed('alert','[SNIPE] new token launched: SOLCAT — LP $48K — 4min old')},
+  function(){appendFeed('alert','[ALERT] $BLACKTOKEN relaunch incoming — watch orynth.dev')},
   function(){appendFeed('sys','[RPC] cluster healthy — epoch '+Math.floor(blockNum/432000)+' — 62% complete')},
   function(){appendFeed('alert','[SIGNAL] MEME accumulation phase — 840 new holders (1h)')},
   function(){appendFeed('whale','[WHALE] top wallet 7xKp...mN3q active — 3 txs in 5min')},
@@ -503,6 +503,7 @@ async function runCmd(raw){
   else if(cmd.startsWith('bt.status')){await cmdStatus();}
   else if(cmd.startsWith('bt.buy')){await cmdBuy();}
   else if(cmd.startsWith('bt.launch')){await cmdLaunch();}
+  else if(cmd.startsWith('bt.relaunch')){await cmdRelaunch();}
   else if(cmd.startsWith('bt.orynth')){await cmdOrynth();}
   else{await cmdInvalid(raw);}
   busy=false;
@@ -534,6 +535,7 @@ async function cmdHelp(){
     ['bt.status','system status'],
     ['bt.buy','buy $BLACKTOKEN'],
     ['bt.launch','launch info'],
+    ['bt.relaunch','relaunch info & orynth.dev'],
     ['bt.orynth','project info'],
     ['clear','clear terminal'],
   ];
@@ -838,7 +840,7 @@ async function cmdNews(){
   await typeLine('muted','parsing twitter / x signals...');await sleep(380);
   await typeLine('g','\u2713 7 news items loaded');
   var items=[
-    {tag:'$BLACK',text:'$BLACKTOKEN relaunches on Orynth.dev — stay tuned for the new launch',t:'1h',cls:'g'},
+    {tag:'$BLACK',text:'$BLACKTOKEN RELAUNCH on Orynth.dev — old contract deprecated, new CA TBA',t:'1h',cls:'g'},
     {tag:'SOLANA',text:'Solana hits 4,800 TPS — network congestion easing after peak period',t:'2h',cls:'g'},
     {tag:'JUPITER',text:'Jupiter v6 aggregator now handling 40% of all Solana DEX volume',t:'3h',cls:'g'},
     {tag:'BONK',text:'BONK burns 500B tokens in community vote — supply shock incoming',t:'4h',cls:'y'},
@@ -1118,16 +1120,43 @@ async function cmdLaunch(){
         '<div class="launch-stat"><div class="launch-stat-v">'+pct+'%</div><div class="launch-stat-l">BONDING</div></div>'+
         '<div class="launch-stat"><div class="launch-stat-v">$296</div><div class="launch-stat-l">LIQ</div></div>'+
         '<div class="launch-stat"><div class="launch-stat-v">7</div><div class="launch-stat-l">HOLDERS</div></div>'+
-        '<div class="launch-stat"><div class="launch-stat-v">LIVE</div><div class="launch-stat-l">STATUS</div></div>'+
+        '<div class="launch-stat"><div class="launch-stat-v" style="color:#FFD60A">RELAUNCH</div><div class="launch-stat-l">STATUS</div></div>'+
       '</div>'+
-      '<div class="bonding-bar"><div class="bonding-fill" style="width:'+pct+'%"></div></div>'+
-      '<div style="font-size:9px;color:#555;text-align:center;margin-top:4px">'+pct+'% of bonding curve complete</div>'+
+      '<div class="bonding-bar"><div class="bonding-fill" style="width:0%;background:#FFD60A"></div></div>'+
+      '<div style="font-size:9px;color:#FFD60A88;text-align:center;margin-top:4px">OLD CONTRACT DEPRECATED — NEW LAUNCH ON ORYNTH.DEV</div>'+
     '</div>'+
     '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">&#128640; LAUNCH ON ORYNTH</a>'+
     '<div class="sys-line y">\u26a0 early stage — get in early</div>',
     'LAUNCH // $BLACKTOKEN'
   );
   await typeLine('g','\u2713 bonding curve '+pct+'% — early entry window open');
+}
+
+
+/* ── RELAUNCH — dedicated relaunch info page ── */
+async function cmdRelaunch(){
+  blankPanel('RELAUNCH // LOADING');
+  await typeLine('muted','fetching relaunch data...');await sleep(300);
+  await typeLine('y','⚠ $BLACKTOKEN v1 deprecated — relaunch in progress');await sleep(200);
+  setPanel(
+    '<div class="section-hdr">RELAUNCH // $BLACKTOKEN <span class="live-dot"></span></div>'+
+    '<div style="padding:0 2px">'+
+      '<div class="arow"><div class="arow-l">STATUS</div><div class="arow-v y">RELAUNCH PENDING</div></div>'+
+      '<div class="arow"><div class="arow-l">NEW PLATFORM</div><div class="arow-v g">ORYNTH.DEV</div></div>'+
+      '<div class="arow"><div class="arow-l">OLD CONTRACT</div><div class="arow-v" style="color:#ff4444">DEPRECATED</div></div>'+
+      '<div class="arow"><div class="arow-l">NEW CONTRACT</div><div class="arow-v" style="color:#555">TBA</div></div>'+
+      '<div class="arow"><div class="arow-l">CHAIN</div><div class="arow-v">SOLANA</div></div>'+
+    '</div>'+
+    '<div class="sys-line" style="margin:14px 0 8px;border-color:#FFD60A33;color:#FFD60A88;font-size:9px;letter-spacing:.12em">'+
+      '⚠ DO NOT BUY OLD CONTRACT — WAIT FOR OFFICIAL RELAUNCH ON ORYNTH.DEV'+
+    '</div>'+
+    '<div style="margin-top:6px;font-size:9px;color:#333;letter-spacing:.1em;text-align:center;padding:0 8px">'+
+      'Follow <span style="color:#00FF9C">@blacktoken</span> for relaunch announcement'+
+    '</div>'+
+    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large" style="margin-top:14px">&#9670; VIEW ON ORYNTH.DEV</a>',
+    'RELAUNCH // $BLACKTOKEN'
+  );
+  await typeLine('g','✓ monitor orynth.dev for new contract address');
 }
 
 /* ── ORYNTH — hidden badge page ── */
