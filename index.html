@@ -317,7 +317,7 @@ BLACKTOKEN
 </div>
 
 <script>
-var CA='8YvubYomH9rXLKzpv1dNCsxD4HnFUhFFhu1AYfpC8KzG';
+var CA='';
 var H=document.getElementById('history');
 var inp=document.getElementById('cmd');
 var blk=document.getElementById('blk');
@@ -386,9 +386,9 @@ var FEED_EVENTS=[
   function(){appendFeed('whale','[WHALE] top wallet 7xKp...mN3q active — 3 txs in 5min')},
   function(){appendFeed('alert','[DEX] SOL/USDC Raydium pool — 24h vol +18% — $44.1M')},
   function(){appendFeed('whale','[WHALE] 320 JTO unstaked — large validator exit')},
-  function(){appendFeed('alert','[$BLACK] 2.34M BLACKTOKEN purchased — EasyA Kickstart bonding curve')},
+  function(){appendFeed('alert','[$BLACK] 2.34M BLACKTOKEN purchased — Orynth.dev')},
   function(){appendFeed('alert','[$BLACK] bonding curve now 2.38% — accumulation phase active')},
-  function(){appendFeed('whale','[WHALE] large $BLACKTOKEN buy detected — EasyA Kickstart')},
+  function(){appendFeed('whale','[WHALE] large $BLACKTOKEN buy detected — Orynth.dev')},
 ];
 
 function appendFeed(type,text){
@@ -521,7 +521,7 @@ async function cmdHelp(){
     ['bt.signal','market signals & alerts'],
     ['bt.whale','whale tracker'],
     ['bt.swap [from] [to] [amt]','simulate swap'],
-    ['bt.dex [easya]','dex pools & liquidity'],
+    ['bt.dex [orynth]','dex pools & liquidity'],
     ['bt.snipe','memecoin sniper'],
     ['bt.mempool','live mempool feed'],
     ['bt.news','alpha news feed'],
@@ -609,7 +609,7 @@ async function cmdScan(){
         '<div class="row"><span>LP LOCKED</span><span class="val g">YES</span></div>'+
         '<div class="row"><span>SUPPLY</span><span class="val">1,000,000,000</span></div>'+
         '<div class="row"><span>CHAIN</span><span class="val g">SOLANA</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val y">EasyA Kickstart</span></div>'+
+        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>
       '</div>'+
     '</div>'+
     '<div class="pbar"><div class="pbar-fill" style="width:'+score+'%"></div></div>'+
@@ -646,7 +646,7 @@ async function cmdPrice(token){
     '<div class="price-grid">'+
     gridItems.map(function(x){return '<div class="astat"><div class="astat-l">'+x.l+'</div><div class="astat-v '+(x.c||'')+'">'+x.v+'</div></div>';}).join('')+
     '</div>'+
-    (t==='BLACKTOKEN'||t==='$BLACKTOKEN'?'<a href="https://jup.ag/swap/SOL-'+CA+'" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 BUY $BLACKTOKEN</a>':'')+
+    (t==='BLACKTOKEN'||t==='$BLACKTOKEN'?'<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 BUY $BLACKTOKEN</a>':'')+
     '<div class="sys-line '+(d[2])+'">'+t+' '+d[0]+' // '+d[1]+'</div>'+
     '<div class="sys-line y">\u26a0 not financial advice</div>',
     'PRICE // '+t,true
@@ -725,7 +725,7 @@ async function cmdSwap(from,to,amt){
       '</div>'+
       '<div class="swap-rate">rate: 1 '+f+' = '+rate.toFixed(4)+' '+t+' // slippage 0.5%</div>'+
     '</div>'+
-    '<a href="https://jup.ag/swap/'+f+'-'+(t==='BLACKTOKEN'?CA:t)+'" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 EXECUTE ON JUPITER</a>'+
+    '<a href="'+(t==='BLACKTOKEN'?'https://orynth.dev/projects/blacktoken':'https://jup.ag/swap/'+f+'-'+t)+'" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 '+(t==='BLACKTOKEN'?'BUY ON ORYNTH.DEV':'EXECUTE ON JUPITER')+'</a>'+
     '<div class="sys-line y">\u26a0 simulation only — confirm on Jupiter</div>',
     'SWAP // '+f+' \u2192 '+t
   );
@@ -738,13 +738,13 @@ async function cmdDex(filter){
   await typeLine('muted','filtering $BLACKTOKEN pools...');await sleep(380);
   await typeLine('g','\u2713 dex data loaded');
   var pools=[
-    {dex:'EasyA',pair:'$BLACK/SOL',liq:'$296',vol:'$8.7',fee:'0.3%',apr:'14.2%',active:true},
+    {dex:'Orynth.dev',pair:'$BLACK/SOL',liq:'$296',vol:'$8.7',fee:'0.3%',apr:'14.2%',active:true},
     {dex:'Raydium',pair:'SOL/USDC',liq:'$44.1M',vol:'$8.2M',fee:'0.25%',apr:'22.4%',active:false},
     {dex:'Orca',pair:'SOL/USDC',liq:'$28.7M',vol:'$5.1M',fee:'0.3%',apr:'18.8%',active:false},
     {dex:'Jupiter',pair:'BONK/SOL',liq:'$12.4M',vol:'$3.4M',fee:'0.3%',apr:'31.2%',active:false},
     {dex:'Orca',pair:'WIF/SOL',liq:'$8.2M',vol:'$2.1M',fee:'0.3%',apr:'28.4%',active:false},
   ];
-  var filtered=filter&&filter.includes('easya')?pools.filter(function(p){return p.active;}):pools;
+  var filtered=filter&&filter.includes('orynth')?pools.filter(function(p){return p.active;}):pools;
   var rows=filtered.map(function(p){
     return '<tr><td class="'+(p.active?'g':'')+'">'+p.dex+'</td><td class="'+(p.active?'g':'')+'">'+p.pair+'</td><td>'+p.liq+'</td><td>'+p.vol+'</td><td>'+p.fee+'</td><td class="g">'+p.apr+'</td></tr>';
   }).join('');
@@ -752,8 +752,8 @@ async function cmdDex(filter){
     '<div class="section-hdr">DEX POOLS // SOLANA <span class="live-dot"></span></div>'+
     '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>DEX</th><th>PAIR</th><th>LIQ</th><th>VOL</th><th>FEE</th><th>APR</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<div style="margin-top:6px">'+
-      '<a href="https://kickstart.easya.io/token/'+CA+'" target="_blank" rel="noopener" class="buy-btn-sec" style="margin-top:10px">&#128640; BUY $BLACKTOKEN ON EASYA KICKSTART</a>'+
-      '<div class="sys-line y">\u26a0 APR estimated — bt.dex easya to filter $BLACK pools</div>'+
+      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-sec" style="margin-top:10px">&#128640; BUY $BLACKTOKEN ON ORYNTH.DEV</a>'+
+      '<div class="sys-line y">\u26a0 APR estimated — bt.dex orynth to filter $BLACK pools</div>'+
     '</div>',
     'DEX // '+filtered.length+' POOLS',true
   );
@@ -763,7 +763,7 @@ async function cmdDex(filter){
 async function cmdSnipe(){
   blankPanel('SNIPE // SCANNING');
   await typeLine('muted','monitoring new token deployments...');await sleep(320);
-  await typeLine('muted','filtering pump.fun + easya launches...');await sleep(380);
+  await typeLine('muted','filtering pump.fun + orynth launches...');await sleep(380);
   await typeLine('muted','running rug-pull checks...');await sleep(420);
   await typeLine('y','\u26a0 7 new tokens detected');
   var tokens=[
@@ -838,7 +838,7 @@ async function cmdNews(){
   await typeLine('muted','parsing twitter / x signals...');await sleep(380);
   await typeLine('g','\u2713 7 news items loaded');
   var items=[
-    {tag:'$BLACK',text:'$BLACKTOKEN launches on EasyA Kickstart — early entry opportunity still open',t:'1h',cls:'g'},
+    {tag:'$BLACK',text:'$BLACKTOKEN relaunches on Orynth.dev — stay tuned for the new launch',t:'1h',cls:'g'},
     {tag:'SOLANA',text:'Solana hits 4,800 TPS — network congestion easing after peak period',t:'2h',cls:'g'},
     {tag:'JUPITER',text:'Jupiter v6 aggregator now handling 40% of all Solana DEX volume',t:'3h',cls:'g'},
     {tag:'BONK',text:'BONK burns 500B tokens in community vote — supply shock incoming',t:'4h',cls:'y'},
@@ -944,7 +944,7 @@ async function cmdTx(){
   await typeLine('muted','fetching recent tx history...');await sleep(320);
   await typeLine('g','\u2713 9 transactions loaded');
   var txs=[
-    {type:'BUY',  from:'SOL', to:'$BLACKTOKEN',amt:'+2,340,000',time:'3h',  s:'g',dex:'EasyA'},
+    {type:'BUY',  from:'SOL', to:'$BLACKTOKEN',amt:'+2,340,000',time:'3h',  s:'g',dex:'Orynth.dev'},
     {type:'SWAP',  from:'SOL', to:'BONK',  amt:'+4,200,000',time:'2m',  s:'g',dex:'Raydium'},
     {type:'STAKE', from:'SOL', to:'mSOL',  amt:'-12.000',   time:'14m', s:'g',dex:'Marinade'},
     {type:'RECV',  from:'???', to:'SOL',   amt:'+3.500',    time:'1h',  s:'g',dex:'Transfer'},
@@ -997,7 +997,7 @@ async function cmdTop(){
   setPanel(
     '<div class="section-hdr">TOP GAINERS // 24H</div>'+
     '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TOKEN</th><th>24H</th><th>PRICE</th><th>VOL</th></tr></thead><tbody>'+gr+'</tbody></table></div>'+
-    '<a href="https://jup.ag/swap/SOL-'+CA+'" target="_blank" rel="noopener" class="buy-btn-sec" style="margin:10px 0">&#9670; BUY $BLACKTOKEN +18.1%</a>'+
+    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-sec" style="margin:10px 0">&#9670; BUY $BLACKTOKEN +18.1%</a>'+
     '<div class="section-hdr" style="margin-top:4px">TOP LOSERS // 24H</div>'+
     '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TOKEN</th><th>24H</th><th>PRICE</th><th>VOL</th></tr></thead><tbody>'+lr+'</tbody></table></div>'+
     '<div class="sys-line y" style="margin-top:8px">\u26a0 not financial advice — DYOR</div>',
@@ -1019,7 +1019,7 @@ async function cmdBuilder(){
       '<div class="follow-name">$BLACKTOKEN</div>'+
       '<div class="follow-handle">@Blacktokenfun</div>'+
       '<div class="follow-bio">'+
-        '<span style="color:#00FF9C">[SYS]</span> solana memecoin — launched on EasyA Kickstart<br>'+
+        '<span style="color:#00FF9C">[SYS]</span> solana memecoin — relaunching on Orynth.dev<br>'+
         '<span style="color:#777">[LOG]</span> hacker terminal for degens<br>'+
         '<span style="color:#777">[RUN]</span> signals \u2022 dex \u2022 whale \u2022 snipe<br>'+
         '<span style="color:#00FF9C">[OK] &nbsp;</span> blacktoken.fun'+
@@ -1033,8 +1033,8 @@ async function cmdBuilder(){
     '</div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
       '<a href="https://x.com/Blacktokenfun" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#10021; FOLLOW ON X</a>'+
-      '<a href="https://jup.ag/swap/SOL-'+CA+'" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#9670; BUY $BLACKTOKEN</a>'+
-      '<a href="https://kickstart.easya.io/token/'+CA+'" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #FFD60A33;color:#FFD60A;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#128640; EASYA LAUNCH</a>'+
+      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#9670; BUY $BLACKTOKEN</a>'+
+      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #FFD60A33;color:#FFD60A;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#128640; ORYNTH.DEV</a>'+
     '</div>',
     'BUILDER // @Blacktokenfun'
   );
@@ -1068,8 +1068,8 @@ async function cmdStatus(){
       '<div class="scard-body">'+
         '<div class="row"><span>PRICE</span><span class="val g">$0.0537</span></div>'+
         '<div class="row"><span>MKT CAP</span><span class="val y">$3.72K</span></div>'+
-        '<div class="row"><span>STATUS</span><span class="val g">LIVE ON EASYA</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val y">EasyA Kickstart</span></div>'+
+        '<div class="row"><span>STATUS</span><span class="val g">RELAUNCH // ORYNTH.DEV</span></div>'+
+        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>
       '</div>'+
     '</div>'+
     '<div class="sys-line g">\u2713 all systems nominal — uptime 99.98%</div>'+
@@ -1091,11 +1091,11 @@ async function cmdBuy(){
       '<div class="scard-body">'+
         '<div class="row"><span>PRICE</span><span class="val g">$0.0537</span></div>'+
         '<div class="row"><span>MKT CAP</span><span class="val y">$3.72K</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val y">EasyA Kickstart</span></div>'+
+        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>
       '</div>'+
     '</div>'+
-    '<a href="https://kickstart.easya.io/token/'+CA+'" target="_blank" rel="noopener" class="buy-btn-large">&#128640; BUY ON EASYA KICKSTART</a>'+
-    '<a href="https://jup.ag/swap/SOL-'+CA+'" target="_blank" rel="noopener" class="buy-btn-sec">&#9670; SWAP ON JUPITER</a>'+
+    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">&#128640; BUY ON ORYNTH.DEV</a>'+
+    
     '<div class="sys-line y">\u26a0 high risk — early stage — DYOR</div>',
     'BUY // $BLACKTOKEN'
   );
@@ -1106,14 +1106,14 @@ async function cmdBuy(){
 async function cmdLaunch(){
   blankPanel('LAUNCH // LOADING');
   await typeLine('muted','fetching launch data...');await sleep(300);
-  await typeLine('y','\u26a0 $BLACKTOKEN launched on EasyA Kickstart');
+  await typeLine('y','\u26a0 $BLACKTOKEN relaunching on Orynth.dev');
   var pct=2.38;
   setPanel(
     '<div class="section-hdr">LAUNCH INFO // $BLACKTOKEN</div>'+
     '<div class="launch-card">'+
       '<div class="launch-logo">&#9760;</div>'+
       '<div class="launch-title">$BLACKTOKEN</div>'+
-      '<div class="launch-sub">SOLANA MEMECOIN // EASYA KICKSTART</div>'+
+      '<div class="launch-sub">SOLANA MEMECOIN // RELAUNCHING ON ORYNTH.DEV</div>'+
       '<div style="display:flex;gap:10px;margin-bottom:10px">'+
         '<div class="launch-stat"><div class="launch-stat-v">'+pct+'%</div><div class="launch-stat-l">BONDING</div></div>'+
         '<div class="launch-stat"><div class="launch-stat-v">$296</div><div class="launch-stat-l">LIQ</div></div>'+
@@ -1123,7 +1123,7 @@ async function cmdLaunch(){
       '<div class="bonding-bar"><div class="bonding-fill" style="width:'+pct+'%"></div></div>'+
       '<div style="font-size:9px;color:#555;text-align:center;margin-top:4px">'+pct+'% of bonding curve complete</div>'+
     '</div>'+
-    '<a href="https://kickstart.easya.io/token/'+CA+'" target="_blank" rel="noopener" class="buy-btn-large">&#128640; LAUNCH ON EASYA</a>'+
+    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">&#128640; LAUNCH ON ORYNTH</a>'+
     '<div class="sys-line y">\u26a0 early stage — get in early</div>',
     'LAUNCH // $BLACKTOKEN'
   );
