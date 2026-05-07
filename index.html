@@ -200,30 +200,37 @@ canvas#cv{width:100%;height:100px;display:block}
 
 /* ORYNTH PAGE */
 .orynth-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:24px 16px;gap:16px}
-.orynth-title{font-size:8px;letter-spacing:.28em;color:#222;margin-bottom:4px}
-.orynth-badge-wrap{filter:grayscale(1) contrast(1.05);opacity:.55;transition:opacity .3s,filter .3s}
-.orynth-badge-wrap:hover{opacity:.9;filter:grayscale(0) contrast(1)}
+.orynth-title{font-size:9px;letter-spacing:.28em;color:#555;margin-bottom:4px}
+.orynth-badge-wrap{filter:none;opacity:1;transition:opacity .3s,filter .3s}
+.orynth-badge-wrap:hover{opacity:.85;filter:brightness(1.05)}
 .orynth-divider{width:100%;height:1px;background:#0d0d0d;margin:4px 0}
-.orynth-note{font-size:9px;color:#1e1e1e;letter-spacing:.1em;text-align:center}
-.orynth-link{font-size:9px;color:#222;letter-spacing:.1em;text-decoration:none;border:1px solid #111;padding:4px 12px;transition:color .15s,border-color .15s}
-.orynth-link:hover{color:#888;border-color:#333}
+.orynth-note{font-size:9px;color:#444;letter-spacing:.1em;text-align:center}
+.orynth-link{font-size:9px;color:#888;letter-spacing:.1em;text-decoration:none;border:1px solid #333;padding:6px 16px;transition:color .15s,border-color .15s}
+.orynth-link:hover{color:#ccc;border-color:#666}
 
 /* MOBILE */
 @media(max-width:640px){
   #left{width:100%!important;border-right:none;position:relative}
   #right{display:none;border-left:none}
-  #right.show{display:flex;position:fixed;top:42px;left:0;right:0;bottom:48px;z-index:10;background:#000;border:none;animation:slideInUp .18s ease-out}
+  #right.show{display:flex;position:fixed;top:42px;left:0;right:0;bottom:56px;z-index:10;background:#000;border:none;animation:slideInUp .18s ease-out}
   #back-btn{display:flex!important}
   .lhdr-title{display:none}
   .tb-item.hide-sm{display:none}
   .tb-div.hide-sm{display:none}
   #tb-time{display:none}
   .price-grid{grid-template-columns:1fr 1fr}
-  .bbtn{font-size:10px;min-height:36px;padding:6px 10px}
+  .bbtn{font-size:11px;min-height:44px;padding:8px 12px;letter-spacing:.05em}
   .line{font-size:12px;line-height:1.8}
-  #cmd{font-size:14px}
+  #cmd{font-size:16px;height:44px}
+  #input-row{padding:6px 10px;gap:8px}
   .astat-v{font-size:14px}
-  .buy-btn-large{padding:18px;font-size:14px}
+  .buy-btn-large{padding:18px;font-size:14px;min-height:52px}
+  #bottombar{height:56px;padding:0 6px;gap:6px}
+  .orynth-badge-wrap img{width:100%;max-width:240px;height:auto}
+  .orynth-page{padding:16px 12px;gap:12px}
+  #panel{padding:10px}
+  .section-hdr{font-size:9px}
+  .buy-btn-sec{padding:14px;font-size:12px}
 }
 @keyframes slideInUp{from{transform:translateY(6px);opacity:.7}to{transform:translateY(0);opacity:1}}
 #back-btn{display:none;align-items:center;padding:0 12px;cursor:pointer;color:#00FF9C;font-size:10px;letter-spacing:.1em;border-right:1px solid #0d0d0d;height:100%;flex-shrink:0;user-select:none;gap:4px;white-space:nowrap;touch-action:manipulation;text-shadow:0 0 6px rgba(0,255,156,0.3)}
@@ -294,6 +301,7 @@ BLACKTOKEN
     <span class="blbl">CMD:</span>
     <button class="bbtn buy-btn" onclick="autoExec('bt.buy')">&#9670; BUY $BLACK</button>
     <button class="bbtn" onclick="autoExec('bt.launch')">&#128640; LAUNCH</button>
+    <button class="bbtn" style="color:#FFD60A;border-color:#FFD60A33" onclick="autoExec('bt.relaunch')">&#9670; RELAUNCH</button>
     <button class="bbtn" onclick="autoExec('bt.connect')">&#9670; CONNECT</button>
     <button class="bbtn" onclick="autoExec('bt.scan')">&#9654; SCAN</button>
     <button class="bbtn" onclick="autoExec('bt.price BLACKTOKEN')">$ PRICE</button>
@@ -1170,7 +1178,7 @@ async function cmdOrynth(){
       '<div class="orynth-title">PROJECT RECOGNITION</div>'+
       '<div class="orynth-badge-wrap">'+
         '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener">'+
-          '<img src="https://orynth.dev/api/badge/blacktoken?theme=light&style=default" alt="Featured on Orynth" width="260" height="80" style="display:block">'+
+          '<img src="https://orynth.dev/api/badge/blacktoken?theme=light&style=default" alt="Featured on Orynth" width="260" height="80" style="display:block;max-width:100%;height:auto">'+
         '</a>'+
       '</div>'+
       '<div class="orynth-divider"></div>'+
