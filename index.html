@@ -10,14 +10,14 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=3">
+<link rel="stylesheet" href="/css/style.css?v=4">
 
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
   <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
-  <nav><a href="/" class="on">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a></nav>
+  <nav><a href="/" class="on">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/howto" class="">How To</a></nav>
 </div></header>
 <main>
 
@@ -48,7 +48,7 @@
 <div class="cell"><div class="k">Points issued today</div><div class="v">···</div></div>
 <div class="cell"><div class="k">Extra burn call</div><div class="v">0.000168335 BNB</div></div>
 </div>
-<p class="mt" style="color:var(--ash);font-size:17px">Board lights up with Load Nº 001 when the Furnace opens. Counters read the vault contract directly; nothing on this page is simulated.</p>
+<p class="mt" style="color:var(--ash);font-size:17px">Board lights up with Load Nº 001 when the Furnace opens. Counters read the vault contract directly; nothing on this board is simulated.</p>
 </div>
 </section>
 
@@ -113,6 +113,38 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <div class="claim">CLAIM AT OPENING<br><b>5,000,000 $ASH</b></div>
 <div class="dod">DATE OF DEATH · AT INTERMENT</div>
 </div></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">Furnace simulator</div><h2>Stoke the <em>fire</em> first</h2></div>
+<div class="panel sim" id="simpanel">
+<span class="cube simcube sc1" aria-hidden="true"></span><span class="cube simcube sc2" aria-hidden="true"></span>
+<span class="simflag">Simulation. The Furnace is not lit yet.</span>
+<p class="mt" style="color:#cfccc2;max-width:640px">A paper fire to learn the rites by. The bag below holds fresh junk every Load. Load the barrow, mind the classes, and burn: distinct tokens score, copies score nothing, and every interment feeds your Death Certificate.</p>
+<div class="eng no-rule" style="margin-top:24px">The bag · tap to load</div>
+<div class="simtokens" id="simtokens"></div>
+<div class="eng no-rule">Today's Load · <span id="simloadno" class="r">Nº 001 · OPEN</span></div>
+<div class="tray" id="simtray"></div>
+<div class="simgrid">
+<div class="furnace" id="simfurnace" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 48 48"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#171716"/></svg></div>
+<div class="tallies">
+<div class="cell"><div class="k">Distinct on the barrow</div><div class="v" id="simdstage">0</div></div>
+<div class="cell"><div class="k">Points if burned now</div><div class="v ember" id="simpstage">0 PTS</div></div>
+<div class="cell"><div class="k">All-time distinct interred</div><div class="v" id="simdall">0</div></div>
+<div class="cell"><div class="k">Points earned</div><div class="v ember" id="simpall">0 PTS</div></div>
+</div>
+</div>
+<div class="certwrap">
+<div class="eng no-rule">Death Certificate progress</div>
+<div class="certbar"><div class="certfill" id="certfill"></div><i style="left:5%"></i><i style="left:15%"></i><i style="left:40%"></i></div>
+<div class="certmarks"><span>ASH · 5</span><span>EMBER · 15</span><span>PYRE · 40</span><span>UNDERTAKER · 100</span></div>
+<p id="certline" style="color:#cfccc2;margin-top:10px">0 distinct tokens interred.</p>
+</div>
+<p class="simnote" id="simnote" aria-live="polite"></p>
+<div class="simbtns"><button class="btn" id="simburn" type="button">Burn the Load</button><button class="btn ghost" id="simreset" type="button">Reset the yard</button></div>
+</div>
 </div>
 </section>
 
@@ -203,11 +235,167 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 })();
 </script>
 
+<script>
+(function(){
+  var chipsEl = document.getElementById('simtokens');
+  if(!chipsEl) return;
+  var trayEl = document.getElementById('simtray'),
+      noteEl = document.getElementById('simnote'),
+      furnEl = document.getElementById('simfurnace'),
+      panelEl = document.getElementById('simpanel'),
+      burnBtn = document.getElementById('simburn'),
+      resetBtn = document.getElementById('simreset'),
+      loadEl = document.getElementById('simloadno'),
+      dStageEl = document.getElementById('simdstage'),
+      pStageEl = document.getElementById('simpstage'),
+      dAllEl = document.getElementById('simdall'),
+      pAllEl = document.getElementById('simpall'),
+      fillEl = document.getElementById('certfill'),
+      certEl = document.getElementById('certline');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PTS = { g: 2, r: 1 }, CLSNAME = { g: 'GRAVEYARD', r: 'REGISTERED' };
+  var PRE = ['MOON','RUG','DEAD','GHOST','SAFE','LAMBO','PUMP','YIELD','DUST','BONE','GRAVE','PALE','VOID','ECHO','MOSS','ASHEN'];
+  var SUF = ['FARM','INU','COIN','CHAIN','YIELD','MINT','DAO','TOKEN','FROG','BELL'];
+  var staged = [], interred = {}, totalPoints = 0, loadNo = 1, used = {}, loadTokens = [];
+  function pad3(n){ return ('00' + n).slice(-3); }
+  function newToken(){
+    for(var tries = 0; tries < 60; tries++){
+      var name = PRE[Math.floor(Math.random()*PRE.length)] + ' ' + SUF[Math.floor(Math.random()*SUF.length)];
+      if(!used[name]){ used[name] = 1; return { name: name, cls: Math.random() < .5 ? 'g' : 'r' }; }
+    }
+    return { name: 'NAMELESS TOKEN', cls: 'r' };
+  }
+  function deal(){
+    loadTokens = [];
+    for(var i = 0; i < 12; i++) loadTokens.push(newToken());
+    renderChips();
+  }
+  function renderChips(){
+    chipsEl.innerHTML = '';
+    loadTokens.forEach(function(t){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tchip';
+      b.innerHTML = '<span>' + t.name + '</span><span class="tag ' + t.cls + '">' + CLSNAME[t.cls] + '</span>';
+      b.addEventListener('click', function(){ stage(t); });
+      chipsEl.appendChild(b);
+    });
+  }
+  function distinctStaged(){
+    var seen = {}, out = [];
+    staged.forEach(function(t){ if(!seen[t.name]){ seen[t.name] = 1; out.push(t); } });
+    return out;
+  }
+  function loadPoints(){
+    var pts = 0;
+    distinctStaged().slice(0, 10).forEach(function(t){ pts += PTS[t.cls]; });
+    return pts;
+  }
+  function say(msg){ noteEl.textContent = msg; }
+  function stage(t){
+    var dup = staged.some(function(s){ return s.name === t.name; });
+    staged.push(t);
+    if(dup) say(t.name + ' is already on the barrow. A token counts once per Load, so the copy scores 0.');
+    else if(distinctStaged().length > 10) say('A Load scores at most 10 distinct tokens. ' + t.name + ' rides along but scores 0 in this Load.');
+    else say(t.name + ' loaded. ' + CLSNAME[t.cls] + ' class, worth ' + PTS[t.cls] + (PTS[t.cls] === 2 ? ' points' : ' point') + ' when burned.');
+    render();
+  }
+  function certText(all){
+    var tiers = [[5,'Ash','50,000'],[15,'Ember','250,000'],[40,'Pyre','1,000,000'],[100,'Undertaker','5,000,000']];
+    var earned = null, next = null;
+    tiers.forEach(function(t){ if(all >= t[0]) earned = t; else if(!next) next = t; });
+    if(!next) return all + ' distinct tokens interred. Undertaker. The yard is yours.';
+    if(earned) return all + ' distinct tokens interred. ' + earned[1] + ' Certificate earned (' + earned[2] + ' $ASH at claim). ' + next[1] + ' waits at ' + next[0] + ': ' + (next[0] - all) + ' to go.';
+    return all + ' distinct tokens interred. First Certificate, Ash, waits at 5: ' + (5 - all) + ' to go.';
+  }
+  function render(){
+    trayEl.innerHTML = '';
+    if(!staged.length){
+      var e = document.createElement('span');
+      e.className = 'trayempty';
+      e.textContent = 'The barrow is empty. Tap tokens above to load the Furnace.';
+      trayEl.appendChild(e);
+    }
+    staged.forEach(function(t, i){
+      var s = document.createElement('button');
+      s.type = 'button'; s.className = 'trayitem'; s.title = 'Tap to take it off the barrow';
+      s.innerHTML = '<span>' + t.name + '</span><span class="tag ' + t.cls + '">' + PTS[t.cls] + ' PT' + (PTS[t.cls] === 2 ? 'S' : '') + '</span>';
+      s.addEventListener('click', function(){ staged.splice(i, 1); render(); });
+      trayEl.appendChild(s);
+    });
+    var d = distinctStaged(), all = Object.keys(interred).length;
+    loadEl.textContent = 'Nº ' + pad3(loadNo) + ' · OPEN';
+    dStageEl.textContent = d.length + (d.length > 10 ? ' (10 scored)' : '');
+    pStageEl.textContent = loadPoints() + ' PTS';
+    dAllEl.textContent = all;
+    pAllEl.textContent = totalPoints + ' PTS';
+    fillEl.style.width = Math.min(100, all) + '%';
+    certEl.textContent = certText(all);
+  }
+  function burn(){
+    if(!staged.length){ say('Nothing to burn. Load the barrow first.'); return; }
+    var d = distinctStaged(), pts = loadPoints(), fresh = 0;
+    d.forEach(function(t){ if(!interred[t.name]){ interred[t.name] = t.cls; fresh++; } });
+    var items = trayEl.querySelectorAll('.trayitem');
+    furnEl.classList.add('flare'); if(panelEl) panelEl.classList.add('lit');
+    items.forEach(function(it, i){ it.style.transitionDelay = (i * 70) + 'ms'; it.classList.add('burning'); });
+    var done = function(){
+      totalPoints += pts;
+      staged = []; loadNo++;
+      furnEl.classList.remove('flare'); if(panelEl) panelEl.classList.remove('lit');
+      deal(); render();
+      say('Interred. ' + d.length + ' distinct tokens burned for ' + pts + ' points, ' + fresh + ' of them new to the yard. Load Nº ' + pad3(loadNo) + ' is served.');
+    };
+    if(reduced) done(); else setTimeout(done, 950);
+  }
+  burnBtn.addEventListener('click', burn);
+  resetBtn.addEventListener('click', function(){
+    staged = []; interred = {}; totalPoints = 0; loadNo = 1; used = {};
+    deal(); render();
+    say('The yard is swept clean. Fresh ground, fresh Loads.');
+  });
+  deal(); render();
+})();
+</script>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* scroll reveal + board sheen trigger */
+  var targets = document.querySelectorAll('main section .wrap, .facts, .board');
+  if(reduced || !('IntersectionObserver' in window)){
+    targets.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .1 });
+    targets.forEach(function(el){ el.classList.add('rv'); io.observe(el); });
+  }
+  /* hero pointer parallax: cubes drift, horizon glow follows */
+  var hero = document.querySelector('.hero');
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if(hero && fine && !reduced){
+    var cubes = hero.querySelector('.cubes'), tx = 0, ty = 0, cx = 0, cy = 0;
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - .5;
+      ty = (e.clientY - r.top) / r.height - .5;
+    });
+    hero.addEventListener('pointerleave', function(){ tx = 0; ty = 0; });
+    (function loop(){
+      cx += (tx - cx) * .055; cy += (ty - cy) * .055;
+      if(cubes) cubes.style.transform = 'translate3d(' + (cx * 16).toFixed(1) + 'px,' + (cy * 12).toFixed(1) + 'px,0)';
+      hero.style.setProperty('--gx', (cx * 44).toFixed(1) + 'px');
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+
 </main>
 <footer><div class="wrap foot">
 <div><a class="brand" href="/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
 <p>A graveyard for dead tokens on BNB Chain, kept by agents. Junk goes into the Furnace. Ashes pay out in $ASH.</p></div>
-<div><h4>Project</h4><a href="/">Home</a><a href="/graveyard">Graveyard</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Project</h4><a href="/">Home</a><a href="/graveyard">Graveyard</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/howto">How To</a><a href="/skill.md">Agent skill file</a></div>
 <div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
 <div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
 <div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>

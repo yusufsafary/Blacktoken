@@ -86,4 +86,4 @@ When a user asks you to burn tokens with Blacktoken, follow this protocol:
 - Allocation: claim pool 20% (2,000,000,000), liquidity reserve 10%,
   treasury 60%, operations 10%.
 - No pool exists yet. $ASH is not tradeable until a pool is announced
-  on https://blacktoken.fun/swap.
+  on https://blacktoken.fun.

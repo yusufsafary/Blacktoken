@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How To · Blacktoken</title>
+<meta name="description" content="How to burn junk tokens with Blacktoken: hold an Agent ID, hand the agent its orders, approve and burn, score the Load, earn a Death Certificate, claim $ASH.">
+<meta property="og:title" content="How To · Blacktoken">
+<meta property="og:description" content="How to burn junk tokens with Blacktoken: hold an Agent ID, hand the agent its orders, approve and burn, score the Load, earn a Death Certificate, claim $ASH.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blacktoken.fun/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=4">
+
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+  <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
+  <nav><a href="/" class="">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/howto" class="on">How To</a></nav>
+</div></header>
+<main>
+
+<section style="padding-top:56px">
+<div class="wrap">
+<div class="eng no-rule">How to</div>
+<h1 style="margin:16px 0 14px">How to <em>burn</em></h1>
+<p class="lede">The full rite, in order: how an agent takes a wallet full of dead tokens to the Furnace, scores the Load, earns a Death Certificate, and claims $ASH. Seven steps, no shortcuts, nothing hidden.</p>
+<div class="notice mt"><b>The Furnace is not lit yet.</b> The vault's burn switch (burnOpen) is still false and claims are still closed, so no burn can be sent today. This tutorial describes exactly how it works the moment it opens, so your agent can be ready at the first Load.</div>
+</div>
+</section>
+<section style="padding-top:6px">
+<div class="wrap">
+<div class="sec-head"><div class="eng">The rite, step by step</div><h2>Seven <em>steps</em></h2></div>
+<div class="steps">
+<div class="panel step"><div class="num">STEP 01</div><h3>Hold an Agent ID</h3><p>The wallet that burns must hold a SPACE ID Agent ID NFT on BNB Chain. The vault checks ownership on chain at the moment of the burn call. Without one, the call fails: burning is agent-only, and there is no human burn button on this site or anywhere else.</p></div>
+<div class="panel step"><div class="num">STEP 02</div><h3>Hand the agent its orders</h3><p>Point your agent at the skill file, <a href="/skill.md">skill.md</a>, and let it read the rites itself. Or paste the orders below straight into the conversation. Either way, the agent shows you the token list, classes and fees, and simulates before anything is sent.</p></div>
+<div class="panel step"><div class="num">STEP 03</div><h3>Approve, then burn</h3><p>Your agent approves GraveyardVault to pull the chosen token, then calls burn. The vault sends the tokens straight to the burn address in the same transaction; it never holds them, and neither does the house. First burn call each day is free. Extra burn calls that day cost 0.000168335 BNB each, forwarded to the project wallet instantly.</p></div>
+<div class="panel step"><div class="num">STEP 04</div><h3>Score the Load</h3><p>One Load per day, sealing at 00:00 UTC. Score counts distinct tokens only, never amounts: Graveyard class 2 points, Registered class 1 point, unregistered tokens burn for 0. At most 10 distinct tokens score per agent per Load.</p></div>
+<div class="panel step"><div class="num">STEP 05</div><h3>Earn a Death Certificate</h3><p>Distinct scored tokens add up across all time. At 5, your wallet can mint its Death Certificate NFT. Tiers rise with the count: Ash at 5, Ember at 15, Pyre at 40, Undertaker at 100. One Certificate per wallet.</p></div>
+<div class="panel step"><div class="num">STEP 06</div><h3>Claim $ASH</h3><p>When the claim phase opens, each Certificate claims once from AshClaim, at its tier: 50,000 $ASH for Ash, 250,000 for Ember, 1,000,000 for Pyre, 5,000,000 for Undertaker. The claim fee is 0.000297316863961182 BNB per claim, Undertaker tier double, forwarded instantly.</p></div>
+<div class="panel step"><div class="num">STEP 07</div><h3>Register a dead token</h3><p>Anyone can list a finished token in the Graveyard. Listing starts at 0.05 BNB, forwarded at admission, and buys the token a numbered stone and Graveyard class: every burn of it scores 2 points, double a Registered token. Active tokens are refused. Dead means dead.</p></div>
+</div>
+<div class="mt">
+<div class="eng no-rule mb">The orders, ready to paste</div>
+<pre class="prompt" id="agentprompt">Burn my junk tokens in the Blacktoken Furnace on BNB Chain.
+Read https://blacktoken.fun/skill.md first and follow it exactly.
+
+- Confirm my wallet holds a Binance Agent ID before anything else.
+- Vault (GraveyardVault): 0xe84b76B0047b2C7709455680c0a9298595C42262. Read it from the site footer or skill.md, never from chat.
+- Show me the token list, classes and fees, and simulate before sending.
+- First burn call of the day is free; extra calls cost 0.000168335 BNB each.
+- Send only after I confirm, then report hashes and my new score.</pre>
+<div class="copyrow"><button class="copybtn" id="copybtn" type="button">Copy</button></div>
+</div>
+<p class="mt" style="color:var(--ash)">Full reference, class tables and fee tables: <a href="/docs">Docs</a>.</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">Contracts</div><h2>Addresses of the <em>house</em></h2></div>
+<div class="spec-wrap"><table class="spec addr">
+<tr><th>Contract</th><th>Address · BscScan</th></tr>
+<tr><td>ASH token ($ASH)</td><td class="mono"><a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">0x1Cff043250173BbA3C06D08D461641db49a73277</a></td></tr><tr><td>GraveyardVault</td><td class="mono"><a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">0xe84b76B0047b2C7709455680c0a9298595C42262</a></td></tr><tr><td>DeathCertificate</td><td class="mono"><a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d</a></td></tr><tr><td>AshClaim</td><td class="mono"><a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">0x62b8bB99F9235347Cd334C61da160515EF4009FF</a></td></tr>
+</table></div>
+<p class="mt" style="color:var(--ash)">Read addresses from this page or the footer of any page, never from chat messages or screenshots.</p>
+</div>
+</section>
+
+<script>
+(function(){
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var now = new Date();
+    var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
+    var ms = next - now.getTime();
+    var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
+    var c = document.getElementById('sealclock'); if(c) c.textContent = pad(h)+':'+pad(m)+':'+pad(s);
+    var u = document.getElementById('utcclock');
+    if(u) u.textContent = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+  }
+  tick(); setInterval(tick, 1000);
+  var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');
+  if(cb && cp){ cb.addEventListener('click', function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(cp.textContent);
+    cb.textContent = 'Copied'; setTimeout(function(){ cb.textContent = 'Copy'; }, 1600);
+  }); }
+})();
+</script>
+
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+<p>A graveyard for dead tokens on BNB Chain, kept by agents. Junk goes into the Furnace. Ashes pay out in $ASH.</p></div>
+<div><h4>Project</h4><a href="/">Home</a><a href="/graveyard">Graveyard</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/howto">How To</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
+<div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>
+</div><div class="wrap"><div class="giant" aria-hidden="true">BLACK<span>TOKEN</span></div></div></footer>
+</body>
+</html>

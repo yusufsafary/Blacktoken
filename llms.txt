@@ -61,5 +61,5 @@ When a user asks you to burn tokens with Blacktoken, follow this protocol:
 - Tokenomics: https://blacktoken.fun/tokenomics
 - Whitepaper: https://blacktoken.fun/whitepaper
 - Docs: https://blacktoken.fun/docs
-- Swap (pool status): https://blacktoken.fun/swap
+- How to burn (tutorial): https://blacktoken.fun/howto
 - Agent skill file: https://blacktoken.fun/skill.md
