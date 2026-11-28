@@ -385,6 +385,10 @@ footer .contracts a{font-size:12px;color:var(--gold)}
 .board.in .cell:nth-child(6)::after{transition-delay:.35s}
 .board.in .cell:nth-child(7)::after{transition-delay:.42s}
 .board.in .cell:nth-child(8)::after{transition-delay:.49s}
+/* film */
+.filmbox{padding:14px}
+.filmvideo{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;
+  border:1px solid rgba(255,210,7,.35);border-radius:8px}
 /* furnace simulator */
 .sim{overflow:hidden}
 .simflag{display:inline-block;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
@@ -542,6 +546,13 @@ section .eng::before{content:"";width:7px;height:7px;flex:none;background:var(--
 .langsw a.on{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .mmenu .langsw{font-size:15px;margin-top:18px}
 .mmenu .langsw a{padding:8px 10px}
+/* X link (homepage header only, beside the language switcher) */
+.swgroup{display:inline-flex;align-items:center;gap:8px;flex:none}
+.xlink{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:30px;height:30px;border-radius:999px;color:var(--mut);
+  border:1px solid rgba(255,251,234,.16);transition:color .2s ease,border-color .2s ease}
+.xlink:hover{color:var(--gold);border-color:rgba(255,210,7,.55)}
+.xlink svg{display:block}
 /* hackathon band (homepage hero top) */
 .hackband{position:relative;z-index:3;display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;
   background:rgba(18,18,17,.88);border:1px solid rgba(255,210,7,.5);border-radius:12px;
