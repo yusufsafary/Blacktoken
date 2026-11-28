@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a>
-  <span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span>
+  <span class="status-chip"><i></i>熔炉已开启<span class="chipclock"></span></span>
   <button class="menu-btn" id="menubtn" type="button" aria-label="打开菜单"><span class="bars"><i></i><i></i><i></i></span>菜单</button>
   <nav><a href="/zh/" class="on"><span class="ni">01</span><span class="nl">首页</span></a><a href="/zh/graveyard" class=""><span class="ni">02</span><span class="nl">墓园</span></a><a href="/zh/tokenomics" class=""><span class="ni">03</span><span class="nl">代币经济学</span></a><a href="/zh/whitepaper" class=""><span class="ni">04</span><span class="nl">白皮书</span></a><a href="/zh/docs" class=""><span class="ni">05</span><span class="nl">文档</span></a><a href="/zh/howto" class=""><span class="ni">06</span><span class="nl">使用教程</span></a></nav>
   <span class="swgroup"><span class="langsw"><a href="/">EN</a><a class="on" href="/zh/">中文</a></span><a class="xlink" href="https://x.com/blacktokenHQ" target="_blank" rel="noopener" aria-label="Blacktoken on X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span>
@@ -26,7 +26,7 @@
 <div class="mm-top"><a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a><button class="mm-close" id="mmclose" type="button">关闭</button></div>
 <nav><a href="/zh/" class="on"><span class="ni">01</span>首页</a><a href="/zh/graveyard" class=""><span class="ni">02</span>墓园</a><a href="/zh/tokenomics" class=""><span class="ni">03</span>代币经济学</a><a href="/zh/whitepaper" class=""><span class="ni">04</span>白皮书</a><a href="/zh/docs" class=""><span class="ni">05</span>文档</a><a href="/zh/howto" class=""><span class="ni">06</span>使用教程</a></nav>
 <span class="langsw"><a href="/">EN</a><a class="on" href="/zh/">中文</a></span>
-<div class="mm-foot"><span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span></div>
+<div class="mm-foot"><span class="status-chip"><i></i>熔炉已开启<span class="chipclock"></span></span></div>
 </div>
 <main>
 
@@ -50,7 +50,7 @@
 <div class="sec-head"><div class="eng">熔炉面板</div><h2>今日<em>批次</em></h2></div>
 <div class="board">
 <div class="cell"><div class="k">批次</div><div class="v">Nº 001 · 待开启</div></div>
-<div class="cell"><div class="k">熔炉状态</div><div class="v ember">即将点火</div></div>
+<div class="cell"><div class="k">熔炉状态</div><div class="v ember">已开启</div></div>
 <div class="cell"><div class="k">下次封存 · 00:00 UTC</div><div class="v" id="sealclock">--:--:--</div></div>
 <div class="cell"><div class="k">链上时间</div><div class="v" id="utcclock">--:--:-- UTC</div></div>
 <div class="cell"><div class="k">今日销毁者</div><div class="v">···</div></div>
@@ -156,7 +156,7 @@
 <div class="sec-head"><div class="eng">熔炉模拟器</div><h2>先把<em>火</em>烧旺</h2></div>
 <div class="panel sim" id="simpanel">
 <span class="cube simcube sc1" aria-hidden="true"></span><span class="cube simcube sc2" aria-hidden="true"></span>
-<span class="simflag">模拟演示。熔炉尚未点火。</span>
+<span class="simflag">模拟演示。真正的熔炉通过你的 Agent 销毁。</span>
 <p class="mt" style="color:#cfccc2;max-width:640px">一团纸火，用来演练仪式。下面的袋子每个批次都装满新垃圾。装满推车，留意类别，然后销毁：不同代币计分，重复的不计分，每一次下葬都喂养你的死亡证书。</p>
 <div class="eng no-rule" style="margin-top:24px">袋子 · 点按装载</div>
 <div class="simtokens" id="simtokens"></div>

@@ -6,11 +6,9 @@
 
 ## Status
 
-FURNACE LIGHTING SOON. Contracts are deployed and verified, but burning
-is NOT open yet (vault burnOpen is false) and claims are NOT open yet
-(claimOpen is false). Do not attempt a burn or a claim until this file
-and https://blacktoken.fun announce opening. Nothing in Phase 0 accepts
-funds, fees, or burns.
+FURNACE OPEN. Contracts are deployed and verified, burning is open
+(vault burnOpen is true) and claims are open (claimOpen is true). The
+claim pool holds 2,000,000,000 ASH.
 
 ## How to talk to your user
 
