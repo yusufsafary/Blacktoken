@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=5">
+<link rel="stylesheet" href="/css/style.css?v=6">
 
 </head>
 <body>
@@ -78,19 +78,47 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pad(n){return (n<10?'0':'')+n}
-  function set(el, txt){
-    if(!el || el.textContent === txt) return;
-    el.textContent = txt;
-    if(!reduced){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+  function buildOdo(el, txt){
+    el.textContent = '';
+    el._slots = [];
+    txt.split('').forEach(function(ch){
+      if(ch >= '0' && ch <= '9'){
+        var slot = document.createElement('span'); slot.className = 'odo';
+        var strip = document.createElement('span'); strip.className = 'odo-strip';
+        for(var d = 0; d < 10; d++){ var s = document.createElement('span'); s.textContent = d; strip.appendChild(s); }
+        slot.appendChild(strip); el.appendChild(slot); el._slots.push(strip);
+      } else {
+        var st = document.createElement('span'); st.textContent = ch; el.appendChild(st); el._slots.push(null);
+      }
+    });
   }
+  function setOdo(el, txt){
+    if(!el) return;
+    if(!el._slots) buildOdo(el, txt);
+    var k = 0;
+    txt.split('').forEach(function(ch){
+      var strip = el._slots[k++];
+      if(strip && ch >= '0' && ch <= '9')
+        strip.style.transform = 'translateY(' + (-parseInt(ch, 10)) + 'em)';
+    });
+  }
+  var sealEl = document.getElementById('sealclock'),
+      utcEl = document.getElementById('utcclock'),
+      lfEl = document.getElementById('loadfill'),
+      lpEl = document.getElementById('loadpct');
   function tick(){
     var now = new Date();
     var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
     var ms = next - now.getTime();
     var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
-    set(document.getElementById('sealclock'), pad(h)+':'+pad(m)+':'+pad(s));
-    set(document.getElementById('utcclock'),
-        pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
+    setOdo(sealEl, pad(h)+':'+pad(m)+':'+pad(s));
+    setOdo(utcEl, pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
+    if(lfEl){
+      var start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0,0,0);
+      var pct = (now.getTime() - start) / 86400000 * 100;
+      lfEl.style.width = pct.toFixed(2) + '%';
+      if(lpEl) lpEl.textContent = pct.toFixed(1) + '%';
+    }
   }
   tick(); setInterval(tick, 1000);
   var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');

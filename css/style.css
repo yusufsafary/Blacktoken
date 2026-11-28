@@ -132,7 +132,8 @@ section{padding:64px 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;z-index:0;
   background:linear-gradient(180deg, rgba(240,195,0,0), rgba(240,195,0,.14) 58%, rgba(255,210,7,.30));
   border-top:1px solid rgba(255,210,7,.22)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.hero canvas{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:58%;pointer-events:none;z-index:1;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
 .cubes{position:absolute;inset:0;z-index:1;pointer-events:none}
 .cube{position:absolute;display:block;background:linear-gradient(145deg,#1b1b19,#0e0e0d);
   border:1px solid rgba(255,253,240,.13);border-radius:12px;
@@ -438,6 +439,101 @@ footer .contracts a{font-size:12px;color:var(--gold)}
 .simnote{min-height:26px;margin:20px 0 0;color:var(--gold2);font-size:16px}
 .simbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .simbtns button{cursor:pointer}
+/* v6: scrollbar, eyebrow pulse, odometer, load bar */
+html{scrollbar-width:thin;scrollbar-color:var(--deep) #0b0b0a}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0b0b0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--deep),#8a6d00);border-radius:6px;border:2px solid #0b0b0a}
+section .eng::before{content:"";width:7px;height:7px;flex:none;background:var(--gold);
+  animation:engpulse 2.8s ease-in-out infinite}
+@keyframes engpulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+.odo{display:inline-block;height:1em;line-height:1;overflow:hidden;vertical-align:-.07em}
+.odo-strip{display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.35,.7,.3,1)}
+.odo-strip>span{display:block;height:1em;line-height:1;flex:none}
+#sealclock,#utcclock{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:480px){#sealclock,#utcclock{font-size:15.5px}}
+.loadbar{margin-top:16px}
+.loadbar-top{display:flex;justify-content:space-between;gap:12px;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mut)}
+.loadbar-top #loadpct{color:var(--gold)}
+.loadtrack{height:8px;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;margin-top:8px}
+.loadfill{height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--gold),var(--gold3))}
+/* v6: rites procession line */
+.riteline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.riteline path{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;
+  filter:drop-shadow(0 0 5px rgba(255,210,7,.5));transition:stroke-dashoffset .6s ease}
+.srow{z-index:1}
+/* v6: graveyard night wall */
+#gywall{perspective:1100px}
+#gywall .stone{cursor:pointer;transition:opacity .18s ease,transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+#gywall .stone{transform:rotateY(-2.5deg)}
+#gywall .stone:nth-child(2){transform:rotateY(2.5deg)}
+#gywall .stone:nth-child(3){transform:rotateY(-2.5deg)}
+#gywall .stone.ghost{opacity:0;transform:scale(.94)}
+#gywall .stone::after{content:"";position:absolute;left:50%;bottom:10px;width:120px;height:54px;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(closest-side, rgba(255,210,7,.5), rgba(255,210,7,.12) 55%, transparent 72%)}
+#gywall .stone:hover::after,#gywall .stone.lit::after{opacity:1;animation:candle 1.6s ease-in-out infinite alternate}
+@keyframes candle{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-51.5%) scale(1.07)}}
+@media(hover:hover) and (min-width:701px){
+  #gywall .stone:hover{transform:translateY(-6px) rotateY(0)}
+}
+/* v6: certificate column + framed certificate card */
+.tierx{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.tierx{grid-template-columns:56px minmax(0,1fr)}}
+.txcol{position:relative;background:var(--panel2);border:1px solid var(--line);
+  border-radius:999px;height:16px;min-width:0}
+@media(min-width:860px){.txcol{height:auto}}
+.txcolfill{position:absolute;left:0;top:0;bottom:0;width:var(--fv,5%);border-radius:999px;
+  background:linear-gradient(90deg,var(--deep),var(--gold),var(--gold3));transition:width .5s ease,height .5s ease}
+@media(min-width:860px){.txcolfill{top:auto;right:0;width:auto;height:var(--fv,5%);
+  background:linear-gradient(0deg,var(--deep),var(--gold),var(--gold3))}}
+.txmk{position:absolute;left:var(--p);top:-3px;bottom:-3px;width:2px;background:rgba(255,251,234,.35)}
+@media(min-width:860px){.txmk{left:-3px;right:-3px;top:auto;bottom:var(--p);width:auto;height:2px}}
+.txmk.lit{background:var(--gold);box-shadow:0 0 10px 2px rgba(255,210,7,.55)}
+.txcard{border:1px solid rgba(255,210,7,.35);outline:1px solid rgba(255,210,7,.18);
+  outline-offset:5px;border-radius:10px;padding:20px;margin-top:22px;position:relative;
+  background:rgba(255,210,7,.03)}
+.txseal{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,var(--gold3),var(--deep));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(255,210,7,.35)}
+/* v6: furnace room (drag, flame, heat, seal) */
+.tchip{touch-action:none;cursor:grab}
+.dragghost{position:fixed;z-index:200;pointer-events:none;opacity:.94;margin:0;
+  box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.furnace{position:relative}
+.furnace.dragover{border-color:var(--gold);box-shadow:0 0 44px 10px rgba(255,210,7,.4)}
+#simflame{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:132px;height:118px;z-index:0;pointer-events:none}
+.furnace svg{position:relative;z-index:1}
+.heatrow{display:flex;align-items:center;gap:12px;margin-top:14px}
+.heatrow .hk{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mut);flex:none}
+.heattrack{flex:1;height:8px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:999px;overflow:hidden;min-width:0}
+.heatfill{height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#7a5f00,var(--deep),var(--gold));transition:width .45s ease}
+.certwrap{position:relative}
+.sealstamp{position:absolute;right:0;top:auto;bottom:-14px;width:84px;height:84px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 50% 36%,var(--gold3),var(--gold) 55%,var(--deep));
+  color:#161501;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:'Hubot Sans',sans-serif;font-weight:800;font-size:14.5px;letter-spacing:.04em;
+  box-shadow:inset 0 0 0 3px rgba(22,21,1,.28),inset 0 0 0 7px rgba(255,227,106,.5),0 12px 26px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transform:scale(2.4) rotate(-18deg)}
+.sealstamp.slam{animation:slam 1.9s ease forwards}
+@keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-18deg)}
+  12%{opacity:1;transform:scale(1) rotate(-10deg)}
+  70%{opacity:1;transform:scale(1) rotate(-10deg)}
+  100%{opacity:0;transform:scale(1) rotate(-10deg) translateY(6px)}}
+/* v6: prompt terminal typing */
+.prompt.typing .tc{opacity:0}
+.prompt.typing .tc.on{opacity:1}
+.tcur{display:inline-block;width:.58em;height:1.02em;background:var(--gold);
+  vertical-align:-.14em;margin-left:1px;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{0%,54%{opacity:1}55%,100%{opacity:0}}
 @media (prefers-reduced-motion: reduce){
   .rv{opacity:1;transform:none;transition:none}
   .board .cell::after{display:none}
@@ -452,4 +548,13 @@ footer .contracts a{font-size:12px;color:var(--gold)}
   .to-top{transition:none}
   .nav-in{transition:none}
   .cube{animation:none}
+  section .eng::before{animation:none}
+  .odo-strip{transition:none}
+  .riteline path{transition:none}
+  #gywall .stone{transition:none;transform:none}
+  #gywall .stone::after{animation:none}
+  .sealstamp{animation:none}
+  .tcur{animation:none}
+  .txcolfill,.heatfill,.loadfill{transition:none}
+  .dragghost{display:none}
 }

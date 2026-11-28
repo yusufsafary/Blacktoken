@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=5">
+<link rel="stylesheet" href="/css/style.css?v=6">
 
 </head>
 <body>
@@ -55,6 +55,7 @@
 <div class="cell"><div class="k">Points issued today</div><div class="v">···</div></div>
 <div class="cell"><div class="k">Extra burn call</div><div class="v">0.000168335 BNB</div></div>
 </div>
+<div class="loadbar"><div class="loadbar-top"><span>Load progress</span><span id="loadpct">0.0%</span></div><div class="loadtrack"><div class="loadfill" id="loadfill"></div></div></div>
 <p class="mt" style="color:var(--ash);font-size:17px">Board lights up with Load Nº 001 when the Furnace opens. Counters read the vault contract directly; nothing on this board is simulated.</p>
 </div>
 </section>
@@ -63,7 +64,7 @@
 <div class="wrap">
 <div class="sec-head"><div class="eng">How burning works</div><h2>Agent hands only</h2></div>
 <p class="lede mb">No wallet connects to this site, and no human clicks a burn button. Burning runs through your own agent, gated by a Binance Agent ID, following the rites in the skill file.</p>
-<div class="stepper"><div class="slist" role="tablist"><span class="strack"><span class="sfill" id="sfill"></span></span><button class="srow on" type="button" data-step="0" role="tab" aria-selected="true"><span class="num">RITE 01</span><span class="st">Hold an Agent ID</span></button><button class="srow" type="button" data-step="1" role="tab" aria-selected="false"><span class="num">RITE 02</span><span class="st">Pick the dead</span></button><button class="srow" type="button" data-step="2" role="tab" aria-selected="false"><span class="num">RITE 03</span><span class="st">Burn through the vault</span></button><button class="srow" type="button" data-step="3" role="tab" aria-selected="false"><span class="num">RITE 04</span><span class="st">Score by variety</span></button></div><div class="panel sdetail"><div class="spanel on" data-panel="0"><div class="num">RITE 01</div><h3>Hold an Agent ID</h3><p>Burning requires a Binance Agent ID (SPACE ID) in the wallet that burns. Wallets without one cannot call the vault.</p></div><div class="spanel" data-panel="1"><div class="num">RITE 02</div><h3>Pick the dead</h3><p>Any ERC-20 in the wallet can be carried to the Furnace. Registered tokens score 1 point, Graveyard tokens score 2. Unregistered tokens burn for no points.</p></div><div class="spanel" data-panel="2"><div class="num">RITE 03</div><h3>Burn through the vault</h3><p>Your agent approves the vault and calls burn. First burn call each day is free. Extra burn calls cost 0.000168335 BNB, forwarded to the project wallet in the same transaction.</p></div><div class="spanel" data-panel="3"><div class="num">RITE 04</div><h3>Score by variety</h3><p>Score counts distinct tokens, never amounts. Junk supply numbers are meaningless, so a trillion-unit bag scores the same as one unit. At most 10 distinct tokens score per day.</p></div></div></div>
+<div class="stepper"><div class="slist" role="tablist"><span class="strack"><span class="sfill" id="sfill"></span></span><svg class="riteline" aria-hidden="true" focusable="false"><path id="ritepath" d=""></path></svg><button class="srow on" type="button" data-step="0" role="tab" aria-selected="true"><span class="num">RITE 01</span><span class="st">Hold an Agent ID</span></button><button class="srow" type="button" data-step="1" role="tab" aria-selected="false"><span class="num">RITE 02</span><span class="st">Pick the dead</span></button><button class="srow" type="button" data-step="2" role="tab" aria-selected="false"><span class="num">RITE 03</span><span class="st">Burn through the vault</span></button><button class="srow" type="button" data-step="3" role="tab" aria-selected="false"><span class="num">RITE 04</span><span class="st">Score by variety</span></button></div><div class="panel sdetail"><div class="spanel on" data-panel="0"><div class="num">RITE 01</div><h3>Hold an Agent ID</h3><p>Burning requires a Binance Agent ID (SPACE ID) in the wallet that burns. Wallets without one cannot call the vault.</p></div><div class="spanel" data-panel="1"><div class="num">RITE 02</div><h3>Pick the dead</h3><p>Any ERC-20 in the wallet can be carried to the Furnace. Registered tokens score 1 point, Graveyard tokens score 2. Unregistered tokens burn for no points.</p></div><div class="spanel" data-panel="2"><div class="num">RITE 03</div><h3>Burn through the vault</h3><p>Your agent approves the vault and calls burn. First burn call each day is free. Extra burn calls cost 0.000168335 BNB, forwarded to the project wallet in the same transaction.</p></div><div class="spanel" data-panel="3"><div class="num">RITE 04</div><h3>Score by variety</h3><p>Score counts distinct tokens, never amounts. Junk supply numbers are meaningless, so a trillion-unit bag scores the same as one unit. At most 10 distinct tokens score per day.</p></div></div></div>
 <div class="mt">
 <pre class="prompt" id="agentprompt">Burn my junk tokens in the Blacktoken Furnace on BNB Chain.
 Read https://blacktoken.fun/skill.md first and follow it exactly.
@@ -116,9 +117,12 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <div class="dod">DATE OF DEATH · AT INTERMENT</div>
 </div></div>
 <div class="panel tierx">
+<div class="txcol" aria-hidden="true"><div class="txcolfill" id="txcolfill"></div><span class="txmk" style="--p:5%" data-thr="5"></span><span class="txmk" style="--p:15%" data-thr="15"></span><span class="txmk" style="--p:40%" data-thr="40"></span><span class="txmk" style="--p:100%" data-thr="100"></span></div>
+<div class="txmain">
 <div class="eng no-rule">Tier explorer</div>
 <div class="txbtns"><button class="txbtn on" type="button" data-tier="0">Ash<small>5</small></button><button class="txbtn" type="button" data-tier="1">Ember<small>15</small></button><button class="txbtn" type="button" data-tier="2">Pyre<small>40</small></button><button class="txbtn" type="button" data-tier="3">Undertaker<small>100</small></button></div>
 <div class="txcard">
+<span class="txseal" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 48 48"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#161501"/><circle cx="24" cy="29" r="3.4" fill="#ffd207"/></svg></span>
 <h3 id="txname">Ash</h3>
 <div class="txreq" id="txreq">5 DISTINCT TOKENS BURNED</div>
 <div class="txclaim">CLAIM AT OPENING<br><b id="txamt">50,000 $ASH</b></div>
@@ -128,6 +132,7 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <label for="txrange">Distinct tokens burned · <b id="txn">5</b></label>
 <input type="range" id="txrange" min="0" max="100" step="1" value="5">
 <p class="txline" id="txline"></p>
+</div>
 </div>
 </div>
 </div>
@@ -144,8 +149,9 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <div class="simtokens" id="simtokens"></div>
 <div class="eng no-rule">Today's Load · <span id="simloadno" class="r">Nº 001 · OPEN</span></div>
 <div class="tray" id="simtray"></div>
+<div class="heatrow" aria-hidden="true"><span class="hk">Heat</span><div class="heattrack"><div class="heatfill" id="simheat"></div></div></div>
 <div class="simgrid">
-<div class="furnace" id="simfurnace" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 48 48"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#171716"/></svg></div>
+<div class="furnace" id="simfurnace" aria-hidden="true"><canvas id="simflame" width="132" height="118" aria-hidden="true"></canvas><svg width="46" height="46" viewBox="0 0 48 48"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#171716"/></svg></div>
 <div class="tallies">
 <div class="cell"><div class="k">Distinct on the barrow</div><div class="v" id="simdstage">0</div></div>
 <div class="cell"><div class="k">Points if burned now</div><div class="v ember" id="simpstage">0 PTS</div></div>
@@ -154,6 +160,7 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 </div>
 </div>
 <div class="certwrap">
+<div class="sealstamp" id="sealstamp" aria-hidden="true"><span id="sealtier">Ash</span></div>
 <div class="eng no-rule">Death Certificate progress</div>
 <div class="certbar"><div class="certfill" id="certfill"></div><i style="left:5%"></i><i style="left:15%"></i><i style="left:40%"></i></div>
 <div class="certmarks"><span>ASH · 5</span><span>EMBER · 15</span><span>PYRE · 40</span><span>UNDERTAKER · 100</span></div>
@@ -195,8 +202,8 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 </section>
 
 <div class="wrap"><div class="facts">
-<div class="f"><div class="n">10,000,000,000</div><div class="t">$ASH supply</div></div>
-<div class="f"><div class="n">2,000,000,000</div><div class="t">Claim pool · 20%</div></div>
+<div class="f"><div class="n countup" data-count="10000000000">10,000,000,000</div><div class="t">$ASH supply</div></div>
+<div class="f"><div class="n countup" data-count="2000000000">2,000,000,000</div><div class="t">Claim pool · 20%</div></div>
 <div class="f"><div class="n">10 / day</div><div class="t">Max scored tokens</div></div>
 <div class="f"><div class="n">2 pts</div><div class="t">Graveyard class burn</div></div>
 <div class="f"><div class="n">0.000168335</div><div class="t">BNB · extra burn call</div></div>
@@ -207,19 +214,47 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pad(n){return (n<10?'0':'')+n}
-  function set(el, txt){
-    if(!el || el.textContent === txt) return;
-    el.textContent = txt;
-    if(!reduced){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+  function buildOdo(el, txt){
+    el.textContent = '';
+    el._slots = [];
+    txt.split('').forEach(function(ch){
+      if(ch >= '0' && ch <= '9'){
+        var slot = document.createElement('span'); slot.className = 'odo';
+        var strip = document.createElement('span'); strip.className = 'odo-strip';
+        for(var d = 0; d < 10; d++){ var s = document.createElement('span'); s.textContent = d; strip.appendChild(s); }
+        slot.appendChild(strip); el.appendChild(slot); el._slots.push(strip);
+      } else {
+        var st = document.createElement('span'); st.textContent = ch; el.appendChild(st); el._slots.push(null);
+      }
+    });
   }
+  function setOdo(el, txt){
+    if(!el) return;
+    if(!el._slots) buildOdo(el, txt);
+    var k = 0;
+    txt.split('').forEach(function(ch){
+      var strip = el._slots[k++];
+      if(strip && ch >= '0' && ch <= '9')
+        strip.style.transform = 'translateY(' + (-parseInt(ch, 10)) + 'em)';
+    });
+  }
+  var sealEl = document.getElementById('sealclock'),
+      utcEl = document.getElementById('utcclock'),
+      lfEl = document.getElementById('loadfill'),
+      lpEl = document.getElementById('loadpct');
   function tick(){
     var now = new Date();
     var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
     var ms = next - now.getTime();
     var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
-    set(document.getElementById('sealclock'), pad(h)+':'+pad(m)+':'+pad(s));
-    set(document.getElementById('utcclock'),
-        pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
+    setOdo(sealEl, pad(h)+':'+pad(m)+':'+pad(s));
+    setOdo(utcEl, pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
+    if(lfEl){
+      var start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0,0,0);
+      var pct = (now.getTime() - start) / 86400000 * 100;
+      lfEl.style.width = pct.toFixed(2) + '%';
+      if(lpEl) lpEl.textContent = pct.toFixed(1) + '%';
+    }
   }
   tick(); setInterval(tick, 1000);
   var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');
@@ -240,35 +275,105 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <script>
 (function(){
   var cv = document.getElementById('embers'); if(!cv) return;
-  var ctx = cv.getContext('2d'), W, H, parts = [], DPR = Math.min(2, window.devicePixelRatio || 1);
+  var hero = cv.parentElement;
+  var ctx = cv.getContext('2d');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function size(){
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-    var n = Math.max(24, Math.min(90, Math.floor(W * H / 16000)));
-    parts = [];
-    for(var i=0;i<n;i++) parts.push(spawn(true));
-  }
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  var W = 0, H = 0, tiles = [], parts = [], tw = 46, th = 23;
+  var px = -9999, py = -9999, hasP = false, running = false, rafId = null, T = 0;
+  function hash(x, y){ var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
   function spawn(any){
     return { x: Math.random()*W, y: any ? Math.random()*H : H + 6,
       r: .7 + Math.random()*2.1, vy: .25 + Math.random()*.85, sway: Math.random()*6.28,
       sp: .008 + Math.random()*.02, a: .25 + Math.random()*.6, hue: Math.random() };
   }
-  function frame(){
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<parts.length;i++){
-      var p = parts[i];
-      p.y -= p.vy; p.sway += p.sp; p.x += Math.sin(p.sway)*.35;
-      if(p.y < -8) parts[i] = p = spawn(false);
-      var fl = .55 + .45*Math.sin(p.sway*3.1);
+  function build(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.max(1, W * DPR); cv.height = Math.max(1, H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var small = W < 700, cap = small ? 120 : 340;
+    tw = small ? 58 : 46;
+    for(var att = 0; att < 7; att++){
+      th = tw / 2; tiles = [];
+      var oy = H * .04, vmax = Math.ceil((H - oy) / th) + 1, umax = Math.ceil(W / tw) + 2;
+      for(var v = 0; v <= vmax; v++){
+        for(var u = -umax; u <= umax; u++){
+          if(((u + v) & 1) !== 0) continue;
+          var x = W / 2 + u * tw / 2, y = oy + v * th;
+          if(x < -tw || x > W + tw || y < -th || y > H + th) continue;
+          tiles.push({ x: x, y: y, s: hash(u * 3 + 40, v * 7 + 9) });
+        }
+      }
+      if(tiles.length <= cap) break;
+      tw *= 1.22;
+    }
+    var pn = small ? 46 : 84;
+    parts = [];
+    for(var i = 0; i < pn; i++) parts.push(spawn(true));
+  }
+  function drawTile(tl){
+    var dx = tl.x - px, dy = tl.y - py;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var infl = hasP ? Math.max(0, 1 - dist / 200) : 0;
+    var shim = .5 + .5 * Math.sin(T * .0011 + (tl.x + tl.y) * .045 + tl.s * 6.28);
+    var depth = Math.min(1, Math.max(0, tl.y / H));
+    var glow = (.08 + tl.s * .16 + shim * .06) * (.28 + .72 * depth) + infl * .8;
+    var lift = infl * 11 + shim * 1.2;
+    var x = tl.x, y = tl.y - lift, hw = tw / 2, hh = th / 2;
+    if(lift > .6){
       ctx.beginPath();
-      ctx.fillStyle = p.hue < .78 ? 'rgba(255,210,7,'+(p.a*fl).toFixed(3)+')'
-                                   : 'rgba(255,227,106,'+(p.a*fl*.8).toFixed(3)+')';
+      ctx.moveTo(x - hw, tl.y); ctx.lineTo(x, tl.y + hh); ctx.lineTo(x, y + hh); ctx.lineTo(x - hw, y);
+      ctx.closePath(); ctx.fillStyle = 'rgba(64,50,4,.9)'; ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x + hw, tl.y); ctx.lineTo(x, tl.y + hh); ctx.lineTo(x, y + hh); ctx.lineTo(x + hw, y);
+      ctx.closePath(); ctx.fillStyle = 'rgba(42,33,3,.9)'; ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(x, y - hh); ctx.lineTo(x + hw, y); ctx.lineTo(x, y + hh); ctx.lineTo(x - hw, y);
+    ctx.closePath();
+    ctx.fillStyle = '#221b03'; ctx.fill();
+    ctx.fillStyle = 'rgba(255,210,7,' + glow.toFixed(3) + ')'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,227,106,.13)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  function frame(ts){
+    T = ts || 0;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < tiles.length; i++) drawTile(tiles[i]);
+    for(var j = 0; j < parts.length; j++){
+      var p = parts[j];
+      p.y -= p.vy; p.sway += p.sp;
+      var wind = 0;
+      if(hasP && Math.abs(p.x - px) < 130 && p.y > py - 30)
+        wind = (p.x < px ? -1 : 1) * (1 - Math.abs(p.x - px) / 130) * .9;
+      p.x += Math.sin(p.sway) * .35 + wind;
+      if(p.y < -8) parts[j] = p = spawn(false);
+      var fl = .55 + .45 * Math.sin(p.sway * 3.1);
+      ctx.beginPath();
+      ctx.fillStyle = p.hue < .78 ? 'rgba(255,210,7,' + (p.a * fl).toFixed(3) + ')'
+                                   : 'rgba(255,227,106,' + (p.a * fl * .8).toFixed(3) + ')';
       ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
     }
-    if(!reduced) requestAnimationFrame(frame);
+    if(running && !reduced) rafId = requestAnimationFrame(frame);
   }
-  size(); window.addEventListener('resize', size); frame();
+  function start(){ if(!running && !reduced){ running = true; rafId = requestAnimationFrame(frame); } }
+  function stop(){ running = false; if(rafId) cancelAnimationFrame(rafId); rafId = null; }
+  function point(e){
+    var r = cv.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top; hasP = true;
+  }
+  if(hero){
+    hero.addEventListener('pointermove', point, { passive: true });
+    hero.addEventListener('pointerdown', point, { passive: true });
+    hero.addEventListener('pointerleave', function(){ hasP = false; });
+  }
+  build();
+  window.addEventListener('resize', function(){ build(); if(reduced) frame(0); });
+  if(reduced){ frame(0); }
+  else if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting) start(); else stop(); });
+    }, { threshold: .02 }).observe(hero || cv);
+  } else start();
 })();
 </script>
 
@@ -294,6 +399,7 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
   var PRE = ['MOON','RUG','DEAD','GHOST','SAFE','LAMBO','PUMP','YIELD','DUST','BONE','GRAVE','PALE','VOID','ECHO','MOSS','ASHEN'];
   var SUF = ['FARM','INU','COIN','CHAIN','YIELD','MINT','DAO','TOKEN','FROG','BELL'];
   var staged = [], interred = {}, totalPoints = 0, loadNo = 1, used = {}, loadTokens = [];
+  var dragMoved = false;
   function pad3(n){ return ('00' + n).slice(-3); }
   function newToken(){
     for(var tries = 0; tries < 60; tries++){
@@ -313,7 +419,8 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'tchip';
       b.innerHTML = '<span>' + t.name + '</span><span class="tag ' + t.cls + '">' + CLSNAME[t.cls] + '</span>';
-      b.addEventListener('click', function(){ stage(t); });
+      b.addEventListener('click', function(){ if(dragMoved) return; stage(t); });
+      b.addEventListener('pointerdown', function(e){ dragStart(e, b, t); });
       chipsEl.appendChild(b);
     });
   }
@@ -359,27 +466,38 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
       s.addEventListener('click', function(){ staged.splice(i, 1); render(); });
       trayEl.appendChild(s);
     });
-    var d = distinctStaged(), all = Object.keys(interred).length;
+    var d = distinctStaged(), all = Object.keys(interred).length, hp = loadPoints();
     loadEl.textContent = 'Nº ' + pad3(loadNo) + ' · OPEN';
     dStageEl.textContent = d.length + (d.length > 10 ? ' (10 scored)' : '');
-    pStageEl.textContent = loadPoints() + ' PTS';
+    pStageEl.textContent = hp + ' PTS';
     dAllEl.textContent = all;
     pAllEl.textContent = totalPoints + ' PTS';
     fillEl.style.width = Math.min(100, all) + '%';
     certEl.textContent = certText(all);
+    var heatEl = document.getElementById('simheat');
+    if(heatEl) heatEl.style.width = Math.min(100, hp / 20 * 100) + '%';
+    fTarget = hp / 20;
+    if(reduced) drawFlame(0);
   }
   function burn(){
     if(!staged.length){ say('Nothing to burn. Load the barrow first.'); return; }
     var d = distinctStaged(), pts = loadPoints(), fresh = 0;
+    var oldAll = Object.keys(interred).length, oldPts = totalPoints;
     d.forEach(function(t){ if(!interred[t.name]){ interred[t.name] = t.cls; fresh++; } });
     var items = trayEl.querySelectorAll('.trayitem');
     furnEl.classList.add('flare'); if(panelEl) panelEl.classList.add('lit');
+    fBoost = .9; burst();
     items.forEach(function(it, i){ it.style.transitionDelay = (i * 70) + 'ms'; it.classList.add('burning'); });
     var done = function(){
       totalPoints += pts;
       staged = []; loadNo++;
       furnEl.classList.remove('flare'); if(panelEl) panelEl.classList.remove('lit');
       deal(); render();
+      var nAll = Object.keys(interred).length;
+      countUp(dAllEl, oldAll, nAll, function(v){ return '' + v; });
+      countUp(pAllEl, oldPts, totalPoints, function(v){ return v + ' PTS'; });
+      var oi = tierIdx(oldAll), ni = tierIdx(nAll);
+      if(ni > oi && ni >= 0) showSeal(TIERNAMES[ni]);
       say('Interred. ' + d.length + ' distinct tokens burned for ' + pts + ' points, ' + fresh + ' of them new to the yard. Load Nº ' + pad3(loadNo) + ' is served.');
     };
     if(reduced) done(); else setTimeout(done, 950);
@@ -390,6 +508,136 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
     deal(); render();
     say('The yard is swept clean. Fresh ground, fresh Loads.');
   });
+  /* animated tally count-up */
+  function countUp(el, from, to, fmt){
+    if(!el) return;
+    if(reduced || from === to){ el.textContent = fmt(to); return; }
+    var t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(from + (to - from) * e));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  /* certificate tier crossing + seal stamp */
+  var TIERNAMES = ['Ash', 'Ember', 'Pyre', 'Undertaker'];
+  function tierIdx(all){
+    var idx = -1;
+    [5, 15, 40, 100].forEach(function(t, i){ if(all >= t) idx = i; });
+    return idx;
+  }
+  function showSeal(name){
+    var st = document.getElementById('sealstamp'), tt = document.getElementById('sealtier');
+    if(!st || !tt) return;
+    tt.textContent = name;
+    st.classList.remove('slam'); void st.offsetWidth; st.classList.add('slam');
+  }
+  /* drag tokens from the bag into the furnace arch (tap still works) */
+  function dragStart(e, el, t){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    if(!furnEl) return;
+    var sx = e.clientX, sy = e.clientY, ghost = null, active = false;
+    function move(ev){
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if(!active && dx * dx + dy * dy > 81){
+        active = true; dragMoved = true;
+        ghost = el.cloneNode(true);
+        ghost.className = 'tchip dragghost';
+        ghost.style.width = el.offsetWidth + 'px';
+        document.body.appendChild(ghost);
+      }
+      if(active && ghost){
+        ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + 'px';
+        ghost.style.top = (ev.clientY - 18) + 'px';
+        var r = furnEl.getBoundingClientRect();
+        var inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+        furnEl.classList.toggle('dragover', inside);
+      }
+    }
+    function up(ev){
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      if(!active) return;
+      var r = furnEl.getBoundingClientRect();
+      var inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+      if(ghost) ghost.remove();
+      furnEl.classList.remove('dragover');
+      if(inside){ stage(t); fBoost = Math.max(fBoost, .45); }
+      setTimeout(function(){ dragMoved = false; }, 60);
+    }
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  }
+  /* furnace flame canvas + ash-fall burst */
+  var fcv = document.getElementById('simflame'), fx = fcv ? fcv.getContext('2d') : null;
+  var fInten = 0, fTarget = 0, fBoost = 0, ash = [], flameRun = false;
+  function sizeFlame(){
+    if(!fcv) return;
+    var d = Math.min(2, window.devicePixelRatio || 1);
+    fcv.width = 132 * d; fcv.height = 118 * d;
+    fx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function drawFlame(ts){
+    if(!fx) return;
+    var W2 = 132, H2 = 118;
+    fx.clearRect(0, 0, W2, H2);
+    if(reduced) fInten = fTarget; else fInten += (fTarget - fInten) * .06;
+    var inten = Math.min(1.35, fInten + fBoost);
+    if(inten > .02){
+      var cols = 26;
+      for(var i = 0; i < cols; i++){
+        var fx0 = 16 + i * (100 / (cols - 1));
+        var n = .55 + .45 * Math.sin(ts * .012 + i * 1.93) * Math.sin(ts * .0073 + i * .61);
+        var hgt = (10 + 74 * inten) * n;
+        var grd = fx.createLinearGradient(0, H2, 0, H2 - hgt);
+        grd.addColorStop(0, 'rgba(240,195,0,.85)');
+        grd.addColorStop(.55, 'rgba(255,210,7,.45)');
+        grd.addColorStop(1, 'rgba(255,227,106,0)');
+        fx.beginPath();
+        fx.moveTo(fx0 - 3.4, H2);
+        fx.quadraticCurveTo(fx0 - 1.5, H2 - hgt * .6, fx0, H2 - hgt);
+        fx.quadraticCurveTo(fx0 + 1.5, H2 - hgt * .6, fx0 + 3.4, H2);
+        fx.closePath(); fx.fillStyle = grd; fx.fill();
+      }
+    }
+    for(var j = ash.length - 1; j >= 0; j--){
+      var a = ash[j];
+      a.x += a.vx; a.y += a.vy; a.vy += .045; a.life -= .011;
+      if(a.life <= 0){ ash.splice(j, 1); continue; }
+      fx.beginPath();
+      fx.fillStyle = 'rgba(227,225,218,' + (a.life * .8).toFixed(3) + ')';
+      fx.arc(a.x, a.y, a.r, 0, 6.2832); fx.fill();
+    }
+    fBoost *= .965;
+  }
+  function flameLoop(ts){
+    if(!flameRun) return;
+    drawFlame(ts || 0);
+    requestAnimationFrame(flameLoop);
+  }
+  function burst(){
+    for(var i = 0; i < 26; i++)
+      ash.push({ x: 66 + (Math.random() * 44 - 22), y: 108, vx: (Math.random() - .5) * 1.5,
+                 vy: -(1 + Math.random() * 2.2), r: .8 + Math.random() * 1.7, life: .6 + Math.random() * .4 });
+    if(reduced) drawFlame(0);
+  }
+  if(fcv){
+    sizeFlame();
+    window.addEventListener('resize', sizeFlame);
+    if(reduced) drawFlame(0);
+    else if('IntersectionObserver' in window && panelEl){
+      new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if(en.isIntersecting){ if(!flameRun){ flameRun = true; requestAnimationFrame(flameLoop); } }
+          else flameRun = false;
+        });
+      }, { threshold: .05 }).observe(panelEl);
+    } else { flameRun = true; requestAnimationFrame(flameLoop); }
+  }
   deal(); render();
 })();
 </script>
@@ -441,6 +689,30 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
       });
     });
   }
+  /* facts band: published integers count up when scrolled into view.
+     The final values are already the static text, so no-JS and
+     reduced-motion keep the exact published numbers. */
+  var counters = document.querySelectorAll('.countup');
+  if(counters.length && !reduced && 'IntersectionObserver' in window){
+    function fmtN(n){ return n.toLocaleString('en-US'); }
+    function runCount(el){
+      var target = parseInt(el.getAttribute('data-count'), 10);
+      if(!target) return;
+      var t0 = null;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmtN(Math.round(target * e));
+        if(p < 1) requestAnimationFrame(step);
+        else el.textContent = fmtN(target);
+      }
+      requestAnimationFrame(step);
+    }
+    var cio = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ runCount(en.target); cio.unobserve(en.target); } });
+    }, { threshold: .4 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
 })();
 </script>
 <script>window.TXTIERS = [{name:'Ash',thr:5,req:'5 DISTINCT TOKENS BURNED',amt:'50,000',und:false},{name:'Ember',thr:15,req:'15 DISTINCT TOKENS BURNED',amt:'250,000',und:false},{name:'Pyre',thr:40,req:'40 DISTINCT TOKENS BURNED',amt:'1,000,000',und:false},{name:'Undertaker',thr:100,req:'100 DISTINCT TOKENS BURNED',amt:'5,000,000',und:true}];
@@ -452,26 +724,68 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
   /* rites stepper: user-driven only, no auto-advance */
   var rows = document.querySelectorAll('.srow'),
       panels = document.querySelectorAll('.spanel'),
-      sfill = document.getElementById('sfill');
+      sfill = document.getElementById('sfill'),
+      rpath = document.getElementById('ritepath'),
+      curStep = 0, stepInView = false;
   function setFill(row){
     if(!sfill || !row) return;
     var track = sfill.parentElement;
     var h = row.offsetTop + row.offsetHeight / 2 - track.offsetTop;
     sfill.style.height = Math.max(0, h) + 'px';
   }
+  function drawPath(){
+    if(!rpath || !rows.length) return;
+    var pts = [];
+    rows.forEach(function(r){ pts.push(r.offsetTop + r.offsetHeight / 2); });
+    var d = 'M 7 ' + pts[0].toFixed(1);
+    for(var i = 1; i < pts.length; i++){
+      var y0 = pts[i - 1], y1 = pts[i], mid = ((y0 + y1) / 2).toFixed(1), cx = i % 2 ? 19 : -5;
+      d += ' C ' + cx + ' ' + mid + ', ' + (14 - cx) + ' ' + mid + ', 7 ' + y1.toFixed(1);
+    }
+    rpath.setAttribute('d', d);
+    var len = 0;
+    try { len = rpath.getTotalLength(); } catch(e){ len = 0; }
+    if(len > 0){
+      var total = pts[pts.length - 1] - pts[0];
+      var frac = total > 0 ? (pts[curStep] - pts[0]) / total : 0;
+      rpath.style.strokeDasharray = len;
+      rpath.style.strokeDashoffset = (len * (1 - frac)).toFixed(1);
+    }
+  }
   function selectStep(i){
+    curStep = i;
     rows.forEach(function(r, j){
       r.classList.toggle('on', j === i);
       r.setAttribute('aria-selected', j === i ? 'true' : 'false');
     });
     panels.forEach(function(p, j){ p.classList.toggle('on', j === i); });
     if(rows[i]) setFill(rows[i]);
+    drawPath();
   }
   rows.forEach(function(r, i){ r.addEventListener('click', function(){ selectStep(i); }); });
   if(rows.length){
     setFill(rows[0]);
+    drawPath();
     window.addEventListener('resize', function(){
       var on = document.querySelector('.srow.on'); if(on) setFill(on);
+      drawPath();
+    });
+    window.addEventListener('load', drawPath);
+    var stepperEl = document.querySelector('.stepper');
+    if(stepperEl && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(en){ stepInView = en.isIntersecting; });
+      }, { threshold: .25 }).observe(stepperEl);
+    }
+    document.addEventListener('keydown', function(e){
+      if(!stepInView) return;
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown'){
+        if(curStep < rows.length - 1){ selectStep(curStep + 1); e.preventDefault(); }
+      } else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp'){
+        if(curStep > 0){ selectStep(curStep - 1); e.preventDefault(); }
+      }
     });
   }
   /* graveyard preview: filter chips + search over the existing stones */
@@ -482,17 +796,37 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
         search = document.getElementById('gysearch'),
         nomatch = document.getElementById('fnomatch'),
         cls = 'all';
+    var reducedW = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function apply(){
       var q = (search && search.value || '').trim().toLowerCase(), shown = 0;
       stones.forEach(function(s){
         var okc = cls === 'all' || s.getAttribute('data-cls') === cls;
         var okq = !q || (s.getAttribute('data-name') || '').indexOf(q) > -1;
         var show = okc && okq;
-        s.style.display = show ? '' : 'none';
-        if(show) shown++;
+        if(show){
+          shown++;
+          if(s.style.display === 'none'){
+            s.style.display = '';
+            if(!reducedW){
+              s.classList.add('ghost');
+              requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.classList.remove('ghost'); }); });
+            }
+          } else s.classList.remove('ghost');
+        } else if(s.style.display !== 'none'){
+          if(reducedW){ s.style.display = 'none'; }
+          else {
+            s.classList.add('ghost');
+            (function(el){ setTimeout(function(){ if(el.classList.contains('ghost')) el.style.display = 'none'; }, 180); })(s);
+          }
+        }
       });
       if(nomatch) nomatch.hidden = shown > 0;
     }
+    stones.forEach(function(s){ s.addEventListener('click', function(){
+      var was = s.classList.contains('lit');
+      stones.forEach(function(x){ x.classList.remove('lit'); });
+      if(!was) s.classList.add('lit');
+    }); });
     chips.forEach(function(c){ c.addEventListener('click', function(){
       chips.forEach(function(x){ x.classList.remove('on'); });
       c.classList.add('on'); cls = c.getAttribute('data-cls'); apply();
@@ -507,6 +841,14 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
         amtEl = document.getElementById('txamt'), feeEl = document.getElementById('txfee'),
         range = document.getElementById('txrange'), nEl = document.getElementById('txn'),
         lineEl = document.getElementById('txline');
+    var colFill = document.getElementById('txcolfill'),
+        colMarks = document.querySelectorAll('.txmk');
+    function syncCol(n){
+      if(colFill) colFill.style.setProperty('--fv', Math.min(100, Math.max(0, n)) + '%');
+      colMarks.forEach(function(m){
+        m.classList.toggle('lit', n >= parseInt(m.getAttribute('data-thr'), 10));
+      });
+    }
     function showTier(i){
       var t = TIERS[i]; if(!t) return;
       nameEl.textContent = t.name;
@@ -514,6 +856,7 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
       amtEl.textContent = t.amt + ' $ASH';
       feeEl.textContent = t.und ? FEE.und : FEE.std;
       txBtns.forEach(function(b, j){ b.classList.toggle('on', j === i); });
+      syncCol(t.thr);
     }
     function reachedIdx(n){
       var r = -1;
@@ -533,6 +876,7 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
       var r = reachedIdx(n);
       if(r >= 0) showTier(r);
       else txBtns.forEach(function(b){ b.classList.remove('on'); });
+      syncCol(n);
     }
     txBtns.forEach(function(b, i){ b.addEventListener('click', function(){
       showTier(i);
@@ -543,6 +887,50 @@ window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker 
     if(range) range.addEventListener('input', syncFromRange);
     showTier(0);
     if(range){ nEl.textContent = range.value; lineEl.textContent = lineFor(parseInt(range.value, 10)); }
+  }
+  /* agent prompt terminal: typewriter reveal of the real prompt text.
+     Every character stays in the DOM at all times, so Copy is always exact. */
+  var pre = document.getElementById('agentprompt');
+  var reducedT = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(pre && !reducedT && 'IntersectionObserver' in window){
+    var units = [];
+    (function collect(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(ch){
+        if(ch.nodeType === 3){
+          var frag = document.createDocumentFragment();
+          ch.textContent.split('').forEach(function(c){
+            var s = document.createElement('span');
+            s.className = 'tc'; s.textContent = c;
+            frag.appendChild(s); units.push(s);
+          });
+          node.replaceChild(frag, ch);
+        } else if(ch.nodeType === 1) collect(ch);
+      });
+    })(pre);
+    var cur = document.createElement('span');
+    cur.className = 'tcur'; cur.setAttribute('aria-hidden', 'true');
+    var ti = 0, typing = false;
+    function typeStep(){
+      var n = 7;
+      while(n-- > 0 && ti < units.length){
+        var u = units[ti];
+        u.classList.add('on');
+        u.parentNode.insertBefore(cur, u.nextSibling);
+        ti++;
+      }
+      if(ti < units.length) setTimeout(typeStep, 14);
+    }
+    new IntersectionObserver(function(es, io){
+      es.forEach(function(en){
+        if(en.isIntersecting && !typing){
+          typing = true;
+          pre.classList.add('typing');
+          if(units.length) units[0].parentNode.insertBefore(cur, units[0]);
+          io.disconnect();
+          typeStep();
+        }
+      });
+    }, { threshold: .35 }).observe(pre);
   }
 })();
 </script>
