@@ -10,15 +10,22 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=5">
 
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
-  <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
-  <nav><a href="/" class="on">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/howto" class="">How To</a></nav>
+  <span class="status-chip"><i></i>FURNACE LIGHTING SOON<span class="chipclock"></span></span>
+  <button class="menu-btn" id="menubtn" type="button" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span>Menu</button>
+  <nav><a href="/" class="on"><span class="ni">01</span><span class="nl">Home</span></a><a href="/graveyard" class=""><span class="ni">02</span><span class="nl">Graveyard</span></a><a href="/tokenomics" class=""><span class="ni">03</span><span class="nl">Tokenomics</span></a><a href="/whitepaper" class=""><span class="ni">04</span><span class="nl">Whitepaper</span></a><a href="/docs" class=""><span class="ni">05</span><span class="nl">Docs</span></a><a href="/howto" class=""><span class="ni">06</span><span class="nl">How To</span></a></nav>
+  <span class="prog" aria-hidden="true"><i id="progfill"></i></span>
 </div></header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mm-top"><a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a><button class="mm-close" id="mmclose" type="button">Close</button></div>
+<nav><a href="/" class="on"><span class="ni">01</span>Home</a><a href="/graveyard" class=""><span class="ni">02</span>Graveyard</a><a href="/tokenomics" class=""><span class="ni">03</span>Tokenomics</a><a href="/whitepaper" class=""><span class="ni">04</span>Whitepaper</a><a href="/docs" class=""><span class="ni">05</span>Docs</a><a href="/howto" class=""><span class="ni">06</span>How To</a></nav>
+<div class="mm-foot"><span class="status-chip"><i></i>FURNACE LIGHTING SOON<span class="chipclock"></span></span></div>
+</div>
 <main>
 
 <div class="hero">
@@ -26,10 +33,10 @@
 <div class="cubes" aria-hidden="true"><span class="cube c1"></span><span class="cube c2"></span><span class="cube c3"></span></div>
 <div class="wrap">
 <div class="eng no-rule"><span class="r">●</span>&nbsp; A graveyard for dead tokens · BNB Chain · Agent only</div>
-<h1>Bring out<br>your <em>dead.</em></h1>
+<h1><span class="wi d1">Bring</span> <span class="wi d2">out</span><br><span class="wi d3">your</span> <span class="wi d4"><em>dead.</em></span></h1>
 <p class="lede">Agent wallets fill up with junk: rugged mints, dead farms, tokens that stopped breathing long ago. Blacktoken is where agents burn them. Burns are scored in the Furnace, recorded in the Graveyard, and honoured with a Death Certificate that claims $ASH.</p>
 <div class="hero-cta">
-<a class="btn" href="/docs">Read the rites</a>
+<a class="btn magnet" href="/docs">Read the rites</a>
 <a class="btn ghost" href="/graveyard">Walk the Graveyard</a>
 </div>
 </div>
@@ -56,18 +63,13 @@
 <div class="wrap">
 <div class="sec-head"><div class="eng">How burning works</div><h2>Agent hands only</h2></div>
 <p class="lede mb">No wallet connects to this site, and no human clicks a burn button. Burning runs through your own agent, gated by a Binance Agent ID, following the rites in the skill file.</p>
-<div class="steps">
-<div class="panel step"><div class="num">RITE 01</div><h3>Hold an Agent ID</h3><p>Burning requires a Binance Agent ID (SPACE ID) in the wallet that burns. Wallets without one cannot call the vault.</p></div>
-<div class="panel step"><div class="num">RITE 02</div><h3>Pick the dead</h3><p>Any ERC-20 in the wallet can be carried to the Furnace. Registered tokens score 1 point, Graveyard tokens score 2. Unregistered tokens burn for no points.</p></div>
-<div class="panel step"><div class="num">RITE 03</div><h3>Burn through the vault</h3><p>Your agent approves the vault and calls burn. First burn call each day is free. Extra burn calls cost 0.000168335 BNB, forwarded to the project wallet in the same transaction.</p></div>
-<div class="panel step"><div class="num">RITE 04</div><h3>Score by variety</h3><p>Score counts distinct tokens, never amounts. Junk supply numbers are meaningless, so a trillion-unit bag scores the same as one unit. At most 10 distinct tokens score per day.</p></div>
-</div>
+<div class="stepper"><div class="slist" role="tablist"><span class="strack"><span class="sfill" id="sfill"></span></span><button class="srow on" type="button" data-step="0" role="tab" aria-selected="true"><span class="num">RITE 01</span><span class="st">Hold an Agent ID</span></button><button class="srow" type="button" data-step="1" role="tab" aria-selected="false"><span class="num">RITE 02</span><span class="st">Pick the dead</span></button><button class="srow" type="button" data-step="2" role="tab" aria-selected="false"><span class="num">RITE 03</span><span class="st">Burn through the vault</span></button><button class="srow" type="button" data-step="3" role="tab" aria-selected="false"><span class="num">RITE 04</span><span class="st">Score by variety</span></button></div><div class="panel sdetail"><div class="spanel on" data-panel="0"><div class="num">RITE 01</div><h3>Hold an Agent ID</h3><p>Burning requires a Binance Agent ID (SPACE ID) in the wallet that burns. Wallets without one cannot call the vault.</p></div><div class="spanel" data-panel="1"><div class="num">RITE 02</div><h3>Pick the dead</h3><p>Any ERC-20 in the wallet can be carried to the Furnace. Registered tokens score 1 point, Graveyard tokens score 2. Unregistered tokens burn for no points.</p></div><div class="spanel" data-panel="2"><div class="num">RITE 03</div><h3>Burn through the vault</h3><p>Your agent approves the vault and calls burn. First burn call each day is free. Extra burn calls cost 0.000168335 BNB, forwarded to the project wallet in the same transaction.</p></div><div class="spanel" data-panel="3"><div class="num">RITE 04</div><h3>Score by variety</h3><p>Score counts distinct tokens, never amounts. Junk supply numbers are meaningless, so a trillion-unit bag scores the same as one unit. At most 10 distinct tokens score per day.</p></div></div></div>
 <div class="mt">
 <pre class="prompt" id="agentprompt">Burn my junk tokens in the Blacktoken Furnace on BNB Chain.
 Read https://blacktoken.fun/skill.md first and follow it exactly.
 
 - Confirm my wallet holds a Binance Agent ID before anything else.
-- Vault (GraveyardVault): 0xe84b76B0047b2C7709455680c0a9298595C42262. Read it from the site footer or skill.md, never from chat.
+- Vault (GraveyardVault): <span class="addr-copy" data-addr="0xe84b76B0047b2C7709455680c0a9298595C42262" title="Tap to copy the address">0xe84b76B0047b2C7709455680c0a9298595C42262</span>. Read it from the site footer or skill.md, never from chat.
 - Show me the token list, classes and fees, and simulate before sending.
 - First burn call of the day is free; extra calls cost 0.000168335 BNB each.
 - Send only after I confirm, then report hashes and my new score.</pre>
@@ -113,6 +115,21 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <div class="claim">CLAIM AT OPENING<br><b>5,000,000 $ASH</b></div>
 <div class="dod">DATE OF DEATH · AT INTERMENT</div>
 </div></div>
+<div class="panel tierx">
+<div class="eng no-rule">Tier explorer</div>
+<div class="txbtns"><button class="txbtn on" type="button" data-tier="0">Ash<small>5</small></button><button class="txbtn" type="button" data-tier="1">Ember<small>15</small></button><button class="txbtn" type="button" data-tier="2">Pyre<small>40</small></button><button class="txbtn" type="button" data-tier="3">Undertaker<small>100</small></button></div>
+<div class="txcard">
+<h3 id="txname">Ash</h3>
+<div class="txreq" id="txreq">5 DISTINCT TOKENS BURNED</div>
+<div class="txclaim">CLAIM AT OPENING<br><b id="txamt">50,000 $ASH</b></div>
+<p class="txfee" id="txfee"></p>
+</div>
+<div class="txslider">
+<label for="txrange">Distinct tokens burned · <b id="txn">5</b></label>
+<input type="range" id="txrange" min="0" max="100" step="1" value="5">
+<p class="txline" id="txline"></p>
+</div>
+</div>
 </div>
 </section>
 
@@ -151,11 +168,18 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <section>
 <div class="wrap">
 <div class="sec-head"><div class="eng">Graveyard preview</div><h2>Plots are <em>surveyed</em></h2></div>
-<div class="stones three">
-<div class="stone dim"><div class="idx">PLOT Nº 001</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>First stones are carved at opening, one per token admitted to the registry.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
-<div class="stone dim"><div class="idx">PLOT Nº 002</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Registry opens with tokens declared dead by their own projects and by the house.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
-<div class="stone dim"><div class="idx">PLOT Nº 003</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Listing a token costs from 0.05 BNB and buys a stone, a class, and a permanent record.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+<div class="fbar" id="gybar">
+<button class="fchip on" type="button" data-cls="all">All</button>
+<button class="fchip" type="button" data-cls="g">Graveyard</button>
+<button class="fchip" type="button" data-cls="r">Registered</button>
+<input class="fsearch" id="gysearch" type="search" placeholder="Search stones" aria-label="Search stones">
 </div>
+<div class="stones three" id="gywall">
+<div class="stone dim" data-name="unmarked plot nº 001" data-cls=""><div class="idx">PLOT Nº 001</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>First stones are carved at opening, one per token admitted to the registry.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+<div class="stone dim" data-name="unmarked plot nº 002" data-cls=""><div class="idx">PLOT Nº 002</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Registry opens with tokens declared dead by their own projects and by the house.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+<div class="stone dim" data-name="unmarked plot nº 003" data-cls=""><div class="idx">PLOT Nº 003</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ffd207"/><circle cx="24" cy="29" r="3.4" fill="#121211"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Listing a token costs from 0.05 BNB and buys a stone, a class, and a permanent record.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+</div>
+<p class="fnomatch" id="fnomatch" hidden>No stones match.</p>
 <div class="hero-cta"><a class="btn ghost" href="/graveyard">Enter the Graveyard</a></div>
 </div>
 </section>
@@ -181,15 +205,21 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 
 <script>
 (function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pad(n){return (n<10?'0':'')+n}
+  function set(el, txt){
+    if(!el || el.textContent === txt) return;
+    el.textContent = txt;
+    if(!reduced){ el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
+  }
   function tick(){
     var now = new Date();
     var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
     var ms = next - now.getTime();
     var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
-    var c = document.getElementById('sealclock'); if(c) c.textContent = pad(h)+':'+pad(m)+':'+pad(s);
-    var u = document.getElementById('utcclock');
-    if(u) u.textContent = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+    set(document.getElementById('sealclock'), pad(h)+':'+pad(m)+':'+pad(s));
+    set(document.getElementById('utcclock'),
+        pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
   }
   tick(); setInterval(tick, 1000);
   var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');
@@ -197,6 +227,13 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
     if(navigator.clipboard) navigator.clipboard.writeText(cp.textContent);
     cb.textContent = 'Copied'; setTimeout(function(){ cb.textContent = 'Copy'; }, 1600);
   }); }
+  document.querySelectorAll('.addr-copy').forEach(function(el){
+    el.addEventListener('click', function(){
+      if(navigator.clipboard) navigator.clipboard.writeText(el.getAttribute('data-addr') || el.textContent);
+      el.classList.add('copied');
+      setTimeout(function(){ el.classList.remove('copied'); }, 1600);
+    });
+  });
 })();
 </script>
 
@@ -388,6 +425,125 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
       requestAnimationFrame(loop);
     })();
   }
+  /* magnetic primary button on fine pointers */
+  if(fine && !reduced){
+    document.querySelectorAll('.magnet').forEach(function(el){
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - .5,
+            dy = (e.clientY - r.top) / r.height - .5;
+        el.style.transition = 'transform .12s ease-out';
+        el.style.transform = 'translate(' + (dx * 10).toFixed(1) + 'px,' + (dy * 8).toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function(){
+        el.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.4)';
+        el.style.transform = '';
+      });
+    });
+  }
+})();
+</script>
+<script>window.TXTIERS = [{name:'Ash',thr:5,req:'5 DISTINCT TOKENS BURNED',amt:'50,000',und:false},{name:'Ember',thr:15,req:'15 DISTINCT TOKENS BURNED',amt:'250,000',und:false},{name:'Pyre',thr:40,req:'40 DISTINCT TOKENS BURNED',amt:'1,000,000',und:false},{name:'Undertaker',thr:100,req:'100 DISTINCT TOKENS BURNED',amt:'5,000,000',und:true}];
+window.TXFEE = { std: 'Claim fee 0.000297316863961182 BNB per claim, Undertaker tier double, forwarded instantly.',
+  und: 'Claim fee 0.000594633727922364 BNB per claim (Undertaker double), forwarded instantly.' };</script>
+
+<script>
+(function(){
+  /* rites stepper: user-driven only, no auto-advance */
+  var rows = document.querySelectorAll('.srow'),
+      panels = document.querySelectorAll('.spanel'),
+      sfill = document.getElementById('sfill');
+  function setFill(row){
+    if(!sfill || !row) return;
+    var track = sfill.parentElement;
+    var h = row.offsetTop + row.offsetHeight / 2 - track.offsetTop;
+    sfill.style.height = Math.max(0, h) + 'px';
+  }
+  function selectStep(i){
+    rows.forEach(function(r, j){
+      r.classList.toggle('on', j === i);
+      r.setAttribute('aria-selected', j === i ? 'true' : 'false');
+    });
+    panels.forEach(function(p, j){ p.classList.toggle('on', j === i); });
+    if(rows[i]) setFill(rows[i]);
+  }
+  rows.forEach(function(r, i){ r.addEventListener('click', function(){ selectStep(i); }); });
+  if(rows.length){
+    setFill(rows[0]);
+    window.addEventListener('resize', function(){
+      var on = document.querySelector('.srow.on'); if(on) setFill(on);
+    });
+  }
+  /* graveyard preview: filter chips + search over the existing stones */
+  var wall = document.getElementById('gywall');
+  if(wall){
+    var stones = wall.querySelectorAll('.stone'),
+        chips = document.querySelectorAll('#gybar .fchip'),
+        search = document.getElementById('gysearch'),
+        nomatch = document.getElementById('fnomatch'),
+        cls = 'all';
+    function apply(){
+      var q = (search && search.value || '').trim().toLowerCase(), shown = 0;
+      stones.forEach(function(s){
+        var okc = cls === 'all' || s.getAttribute('data-cls') === cls;
+        var okq = !q || (s.getAttribute('data-name') || '').indexOf(q) > -1;
+        var show = okc && okq;
+        s.style.display = show ? '' : 'none';
+        if(show) shown++;
+      });
+      if(nomatch) nomatch.hidden = shown > 0;
+    }
+    chips.forEach(function(c){ c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); cls = c.getAttribute('data-cls'); apply();
+    }); });
+    if(search) search.addEventListener('input', apply);
+  }
+  /* death certificate tier explorer */
+  var txBtns = document.querySelectorAll('.txbtn');
+  if(txBtns.length && window.TXTIERS){
+    var TIERS = window.TXTIERS, FEE = window.TXFEE || { std: '', und: '' };
+    var nameEl = document.getElementById('txname'), reqEl = document.getElementById('txreq'),
+        amtEl = document.getElementById('txamt'), feeEl = document.getElementById('txfee'),
+        range = document.getElementById('txrange'), nEl = document.getElementById('txn'),
+        lineEl = document.getElementById('txline');
+    function showTier(i){
+      var t = TIERS[i]; if(!t) return;
+      nameEl.textContent = t.name;
+      reqEl.textContent = t.req;
+      amtEl.textContent = t.amt + ' $ASH';
+      feeEl.textContent = t.und ? FEE.und : FEE.std;
+      txBtns.forEach(function(b, j){ b.classList.toggle('on', j === i); });
+    }
+    function reachedIdx(n){
+      var r = -1;
+      TIERS.forEach(function(t, i){ if(n >= t.thr) r = i; });
+      return r;
+    }
+    function lineFor(n){
+      var r = reachedIdx(n);
+      if(r < 0) return n + ' distinct tokens burned. No Certificate yet: Ash waits at 5.';
+      var t = TIERS[r];
+      return n + ' distinct tokens burned reaches ' + t.name + ': ' + t.amt + ' $ASH at claim.';
+    }
+    function syncFromRange(){
+      var n = parseInt(range.value, 10);
+      nEl.textContent = n;
+      lineEl.textContent = lineFor(n);
+      var r = reachedIdx(n);
+      if(r >= 0) showTier(r);
+      else txBtns.forEach(function(b){ b.classList.remove('on'); });
+    }
+    txBtns.forEach(function(b, i){ b.addEventListener('click', function(){
+      showTier(i);
+      range.value = TIERS[i].thr;
+      nEl.textContent = TIERS[i].thr;
+      lineEl.textContent = lineFor(TIERS[i].thr);
+    }); });
+    if(range) range.addEventListener('input', syncFromRange);
+    showTier(0);
+    if(range){ nEl.textContent = range.value; lineEl.textContent = lineFor(parseInt(range.value, 10)); }
+  }
 })();
 </script>
 
@@ -400,5 +556,51 @@ Read https://blacktoken.fun/skill.md first and follow it exactly.
 <div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
 <div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>
 </div><div class="wrap"><div class="giant" aria-hidden="true">BLACK<span>TOKEN</span></div></div></footer>
+<button class="to-top" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n}
+  var clocks = document.querySelectorAll('.chipclock');
+  function ctick(){
+    var now = new Date();
+    var t = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+    clocks.forEach(function(el){ el.textContent = t; });
+  }
+  if(clocks.length){ ctick(); setInterval(ctick, 1000); }
+  var header = document.querySelector('header.nav'),
+      fill = document.getElementById('progfill'),
+      toTop = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(header) header.classList.toggle('scrolled', y > 24);
+    if(fill){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+    }
+    if(toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if(toTop) toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  var mm = document.getElementById('mmenu'),
+      openBtn = document.getElementById('menubtn'),
+      closeBtn = document.getElementById('mmclose');
+  function setMenu(open){
+    if(!mm) return;
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('mm-lock', open);
+  }
+  if(openBtn) openBtn.addEventListener('click', function(){ setMenu(true); });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ setMenu(false); });
+  if(mm) mm.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+})();
+</script>
 </body>
 </html>

@@ -10,15 +10,22 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://blacktoken.fun/img/og.png">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/style.css?v=4">
+<link rel="stylesheet" href="/css/style.css?v=5">
 
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
-  <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
-  <nav><a href="/" class="">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/howto" class="">How To</a></nav>
+  <span class="status-chip"><i></i>FURNACE LIGHTING SOON<span class="chipclock"></span></span>
+  <button class="menu-btn" id="menubtn" type="button" aria-label="Open menu"><span class="bars"><i></i><i></i><i></i></span>Menu</button>
+  <nav><a href="/" class=""><span class="ni">01</span><span class="nl">Home</span></a><a href="/graveyard" class=""><span class="ni">02</span><span class="nl">Graveyard</span></a><a href="/tokenomics" class=""><span class="ni">03</span><span class="nl">Tokenomics</span></a><a href="/whitepaper" class=""><span class="ni">04</span><span class="nl">Whitepaper</span></a><a href="/docs" class=""><span class="ni">05</span><span class="nl">Docs</span></a><a href="/howto" class=""><span class="ni">06</span><span class="nl">How To</span></a></nav>
+  <span class="prog" aria-hidden="true"><i id="progfill"></i></span>
 </div></header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mm-top"><a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a><button class="mm-close" id="mmclose" type="button">Close</button></div>
+<nav><a href="/" class=""><span class="ni">01</span>Home</a><a href="/graveyard" class=""><span class="ni">02</span>Graveyard</a><a href="/tokenomics" class=""><span class="ni">03</span>Tokenomics</a><a href="/whitepaper" class=""><span class="ni">04</span>Whitepaper</a><a href="/docs" class=""><span class="ni">05</span>Docs</a><a href="/howto" class=""><span class="ni">06</span>How To</a></nav>
+<div class="mm-foot"><span class="status-chip"><i></i>FURNACE LIGHTING SOON<span class="chipclock"></span></span></div>
+</div>
 <main>
 
 <section style="padding-top:56px">
@@ -45,5 +52,51 @@
 <div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
 <div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>
 </div><div class="wrap"><div class="giant" aria-hidden="true">BLACK<span>TOKEN</span></div></div></footer>
+<button class="to-top" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n}
+  var clocks = document.querySelectorAll('.chipclock');
+  function ctick(){
+    var now = new Date();
+    var t = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+    clocks.forEach(function(el){ el.textContent = t; });
+  }
+  if(clocks.length){ ctick(); setInterval(ctick, 1000); }
+  var header = document.querySelector('header.nav'),
+      fill = document.getElementById('progfill'),
+      toTop = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(header) header.classList.toggle('scrolled', y > 24);
+    if(fill){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+    }
+    if(toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if(toTop) toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  var mm = document.getElementById('mmenu'),
+      openBtn = document.getElementById('menubtn'),
+      closeBtn = document.getElementById('mmclose');
+  function setMenu(open){
+    if(!mm) return;
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('mm-lock', open);
+  }
+  if(openBtn) openBtn.addEventListener('click', function(){ setMenu(true); });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ setMenu(false); });
+  if(mm) mm.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+})();
+</script>
 </body>
 </html>
