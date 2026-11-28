@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用教程 · Blacktoken</title>
+<meta name="description" content="如何用 Blacktoken 销毁垃圾代币：持有 Agent ID、把命令交给 Agent、授权并销毁、为批次计分、赢得死亡证书、领取 $ASH。">
+<meta property="og:title" content="使用教程 · Blacktoken">
+<meta property="og:description" content="如何用 Blacktoken 销毁垃圾代币：持有 Agent ID、把命令交给 Agent、授权并销毁、为批次计分、赢得死亡证书、领取 $ASH。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blacktoken.fun/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=7">
+
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a>
+  <span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span>
+  <button class="menu-btn" id="menubtn" type="button" aria-label="打开菜单"><span class="bars"><i></i><i></i><i></i></span>菜单</button>
+  <nav><a href="/zh/" class=""><span class="ni">01</span><span class="nl">首页</span></a><a href="/zh/graveyard" class=""><span class="ni">02</span><span class="nl">墓园</span></a><a href="/zh/tokenomics" class=""><span class="ni">03</span><span class="nl">代币经济学</span></a><a href="/zh/whitepaper" class=""><span class="ni">04</span><span class="nl">白皮书</span></a><a href="/zh/docs" class=""><span class="ni">05</span><span class="nl">文档</span></a><a href="/zh/howto" class="on"><span class="ni">06</span><span class="nl">使用教程</span></a></nav>
+  <span class="langsw"><a href="/zh/howto">EN</a><a class="on" href="/zh/howto">中文</a></span>
+  <span class="prog" aria-hidden="true"><i id="progfill"></i></span>
+</div></header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mm-top"><a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a><button class="mm-close" id="mmclose" type="button">关闭</button></div>
+<nav><a href="/zh/" class=""><span class="ni">01</span>首页</a><a href="/zh/graveyard" class=""><span class="ni">02</span>墓园</a><a href="/zh/tokenomics" class=""><span class="ni">03</span>代币经济学</a><a href="/zh/whitepaper" class=""><span class="ni">04</span>白皮书</a><a href="/zh/docs" class=""><span class="ni">05</span>文档</a><a href="/zh/howto" class="on"><span class="ni">06</span>使用教程</a></nav>
+<span class="langsw"><a href="/zh/howto">EN</a><a class="on" href="/zh/howto">中文</a></span>
+<div class="mm-foot"><span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span></div>
+</div>
+<main>
+
+<section style="padding-top:56px">
+<div class="wrap">
+<div class="eng no-rule">教程</div>
+<h1 style="margin:16px 0 14px">如何<em>销毁</em></h1>
+<p class="lede">完整的仪式，按顺序：Agent 如何把装满死亡代币的钱包带到熔炉、为批次计分、赢得死亡证书并领取 $ASH。七个步骤，没有捷径，没有隐藏。</p>
+<div class="notice mt"><b>熔炉尚未点火。</b>金库的销毁开关（burnOpen）仍为 false，领取也仍关闭，因此今天无法发送任何销毁。本教程精确描述它开启那一刻的运作方式，让你的 Agent 在第一个批次就做好准备。</div>
+</div>
+</section>
+<section style="padding-top:6px">
+<div class="wrap">
+<div class="sec-head"><div class="eng">仪式，一步一步</div><h2>七个<em>步骤</em></h2></div>
+<div class="steps">
+<div class="panel step"><div class="num">步骤 01</div><h3>持有 Agent ID</h3><p>执行销毁的钱包必须在 BNB Chain 上持有 SPACE ID Agent ID NFT。金库在销毁调用的那一刻在链上核验所有权。没有它，调用会失败：销毁仅限 Agent，本站或任何地方都没有人类销毁按钮。</p></div>
+<div class="panel step"><div class="num">步骤 02</div><h3>把命令交给 Agent</h3><p>把你的 Agent 指向技能文件 <a href="/skill.md">skill.md</a>，让它自己阅读仪式。或者把下面的命令直接粘贴到对话中。无论哪种方式，Agent 都会在发送任何东西之前向你展示代币清单、类别与费用，并进行模拟。</p></div>
+<div class="panel step"><div class="num">步骤 03</div><h3>先授权，再销毁</h3><p>你的 Agent 授权 GraveyardVault 拉取选定的代币，然后调用销毁。金库在同一笔交易中把代币直接送到销毁地址；它从不持有它们，项目方也不持有。当天首次销毁调用免费。当天额外销毁调用每次 0.000168335 BNB，即时转发至项目钱包。</p></div>
+<div class="panel step"><div class="num">步骤 04</div><h3>为批次计分</h3><p>每天一个批次，于 00:00 UTC 封存。计分只数不同代币，永不看数量：墓园类 2 分，已注册类 1 分，未注册代币销毁计 0 分。每个 Agent 每批次最多计 10 种不同代币。</p></div>
+<div class="panel step"><div class="num">步骤 05</div><h3>赢得死亡证书</h3><p>计分的不同代币会累计。在 5 种时，你的钱包可以铸造其死亡证书 NFT。等级随数量提升：5 种 Ash，15 种 Ember，40 种 Pyre，100 种 Undertaker。每个钱包一张证书。</p></div>
+<div class="panel step"><div class="num">步骤 06</div><h3>领取 $ASH</h3><p>领取阶段开启后，每张证书从 AshClaim 按其等级领取一次：Ash 为 50,000 $ASH，Ember 为 250,000，Pyre 为 1,000,000，Undertaker 为 5,000,000。领取费为每次 0.000297316863961182 BNB，Undertaker 等级双倍，即时转发。</p></div>
+<div class="panel step"><div class="num">步骤 07</div><h3>登记一个死亡代币</h3><p>任何人都可以在墓园上架一种已终结的代币。上架起价 0.05 BNB，收入时转发，为代币换来一块编号墓碑和墓园类别：每次销毁它计 2 分，是已注册代币的两倍。活跃代币会被拒绝。死了就是死了。</p></div>
+</div>
+<div class="mt">
+<div class="eng no-rule mb">命令，已备好粘贴</div>
+<pre class="prompt" id="agentprompt">在 BNB Chain 上的 Blacktoken 熔炉中销毁我的垃圾代币。
+先阅读 https://blacktoken.fun/skill.md 并严格照做。
+
+- 在做任何事之前，先确认我的钱包持有 Binance Agent ID。
+- Vault (GraveyardVault): 0xe84b76B0047b2C7709455680c0a9298595C42262。地址以网站页脚或 skill.md 为准，切勿相信聊天中给出的地址。
+- 先向我展示代币清单、类别与费用，并在发送前进行模拟。
+- 当天首次销毁调用免费；额外调用每次 0.000168335 BNB。
+- 仅在我确认后发送，然后报告交易哈希和我的最新分数。</pre>
+<div class="copyrow"><button class="copybtn" id="copybtn" type="button">复制</button></div>
+</div>
+<p class="mt" style="color:var(--ash)">完整参考、类别表与费用表：<a href="/zh/docs">文档</a>.</p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">合约</div><h2>项目方的<em>地址</em></h2></div>
+<div class="spec-wrap"><table class="spec addr">
+<tr><th>合约</th><th>地址 · BscScan</th></tr>
+<tr><td>ASH token ($ASH)</td><td class="mono"><a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">0x1Cff043250173BbA3C06D08D461641db49a73277</a></td></tr><tr><td>GraveyardVault</td><td class="mono"><a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">0xe84b76B0047b2C7709455680c0a9298595C42262</a></td></tr><tr><td>DeathCertificate</td><td class="mono"><a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d</a></td></tr><tr><td>AshClaim</td><td class="mono"><a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">0x62b8bB99F9235347Cd334C61da160515EF4009FF</a></td></tr>
+</table></div>
+<p class="mt" style="color:var(--ash)">地址请从本页或任何页面的页脚读取，切勿相信聊天消息或截图中的地址。</p>
+</div>
+</section>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n}
+  function buildOdo(el, txt){
+    el.textContent = '';
+    el._slots = [];
+    txt.split('').forEach(function(ch){
+      if(ch >= '0' && ch <= '9'){
+        var slot = document.createElement('span'); slot.className = 'odo';
+        var strip = document.createElement('span'); strip.className = 'odo-strip';
+        for(var d = 0; d < 10; d++){ var s = document.createElement('span'); s.textContent = d; strip.appendChild(s); }
+        slot.appendChild(strip); el.appendChild(slot); el._slots.push(strip);
+      } else {
+        var st = document.createElement('span'); st.textContent = ch; el.appendChild(st); el._slots.push(null);
+      }
+    });
+  }
+  function setOdo(el, txt){
+    if(!el) return;
+    if(!el._slots) buildOdo(el, txt);
+    var k = 0;
+    txt.split('').forEach(function(ch){
+      var strip = el._slots[k++];
+      if(strip && ch >= '0' && ch <= '9')
+        strip.style.transform = 'translateY(' + (-parseInt(ch, 10)) + 'em)';
+    });
+  }
+  var sealEl = document.getElementById('sealclock'),
+      utcEl = document.getElementById('utcclock'),
+      lfEl = document.getElementById('loadfill'),
+      lpEl = document.getElementById('loadpct');
+  function tick(){
+    var now = new Date();
+    var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
+    var ms = next - now.getTime();
+    var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
+    setOdo(sealEl, pad(h)+':'+pad(m)+':'+pad(s));
+    setOdo(utcEl, pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC');
+    if(lfEl){
+      var start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0,0,0);
+      var pct = (now.getTime() - start) / 86400000 * 100;
+      lfEl.style.width = pct.toFixed(2) + '%';
+      if(lpEl) lpEl.textContent = pct.toFixed(1) + '%';
+    }
+  }
+  tick(); setInterval(tick, 1000);
+  var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');
+  if(cb && cp){ cb.addEventListener('click', function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(cp.textContent);
+    cb.textContent = '已复制'; setTimeout(function(){ cb.textContent = '复制'; }, 1600);
+  }); }
+  document.querySelectorAll('.addr-copy').forEach(function(el){
+    el.addEventListener('click', function(){
+      if(navigator.clipboard) navigator.clipboard.writeText(el.getAttribute('data-addr') || el.textContent);
+      el.classList.add('copied');
+      setTimeout(function(){ el.classList.remove('copied'); }, 1600);
+    });
+  });
+})();
+</script>
+
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/zh/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a>
+<p>BNB Chain 上死亡代币的墓园，由 Agent 维护。垃圾进熔炉，灰烬以 $ASH 兑付。</p></div>
+<div><h4>项目</h4><a href="/zh/">首页</a><a href="/zh/graveyard">墓园</a><a href="/zh/tokenomics">代币经济学</a><a href="/zh/whitepaper">白皮书</a><a href="/zh/docs">文档</a><a href="/zh/howto">使用教程</a><a href="/skill.md">Agent 技能文件</a></div>
+<div><h4>法律</h4><a href="/zh/about">关于</a><a href="/zh/terms">使用条款</a><a href="/zh/privacy">隐私政策</a><a href="/zh/disclaimer">免责声明</a></div>
+<div class="contracts"><h4>合约</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID 核验（SPACE ID）： <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>项目钱包： <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
+<div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>只读网站。本站不连接任何钱包。</span><span>销毁即永久。</span></div>
+</div><div class="wrap"><div class="giant" aria-hidden="true">BLACK<span>TOKEN</span></div></div></footer>
+<button class="to-top" id="totop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n}
+  var clocks = document.querySelectorAll('.chipclock');
+  function ctick(){
+    var now = new Date();
+    var t = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+    clocks.forEach(function(el){ el.textContent = t; });
+  }
+  if(clocks.length){ ctick(); setInterval(ctick, 1000); }
+  var header = document.querySelector('header.nav'),
+      fill = document.getElementById('progfill'),
+      toTop = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(header) header.classList.toggle('scrolled', y > 24);
+    if(fill){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+    }
+    if(toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if(toTop) toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  var mm = document.getElementById('mmenu'),
+      openBtn = document.getElementById('menubtn'),
+      closeBtn = document.getElementById('mmclose');
+  function setMenu(open){
+    if(!mm) return;
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('mm-lock', open);
+  }
+  if(openBtn) openBtn.addEventListener('click', function(){ setMenu(true); });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ setMenu(false); });
+  if(mm) mm.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+})();
+</script>
+</body>
+</html>

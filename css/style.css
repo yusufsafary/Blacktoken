@@ -534,6 +534,27 @@ section .eng::before{content:"";width:7px;height:7px;flex:none;background:var(--
 .tcur{display:inline-block;width:.58em;height:1.02em;background:var(--gold);
   vertical-align:-.14em;margin-left:1px;animation:blink 1.05s steps(1) infinite}
 @keyframes blink{0%,54%{opacity:1}55%,100%{opacity:0}}
+/* language switcher (header pill + mobile menu) */
+.langsw{display:inline-flex;align-items:center;gap:2px;flex:none;
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em}
+.langsw a{color:var(--mut);text-decoration:none;padding:5px 7px;border-radius:7px;transition:color .2s ease}
+.langsw a:hover{color:var(--ink)}
+.langsw a.on{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.mmenu .langsw{font-size:15px;margin-top:18px}
+.mmenu .langsw a{padding:8px 10px}
+/* hackathon band (homepage hero top) */
+.hackband{position:relative;z-index:3;display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap;
+  background:rgba(18,18,17,.88);border:1px solid rgba(255,210,7,.5);border-radius:12px;
+  padding:9px 14px;margin-bottom:30px;
+  font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.05em;color:var(--soft)}
+.hackband img{height:17px;width:auto;display:block;flex:none}
+/* zh tree: CJK fallbacks after the Latin display/body faces */
+html[lang="zh-CN"] body{font-family:'Mona Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,
+html[lang="zh-CN"] .bt,html[lang="zh-CN"] .giant{font-family:'Hubot Sans','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+html[lang="zh-CN"] .mono,html[lang="zh-CN"] .eng,html[lang="zh-CN"] header.nav nav a,
+html[lang="zh-CN"] .langsw,html[lang="zh-CN"] .hackband{font-family:'Space Mono','Noto Sans SC','PingFang SC','Microsoft YaHei',monospace}
+html[lang="zh-CN"] .addr-copy.copied::after{content:"已复制"}
 @media (prefers-reduced-motion: reduce){
   .rv{opacity:1;transform:none;transition:none}
   .board .cell::after{display:none}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白皮书 · Blacktoken</title>
+<meta name="description" content="Blacktoken 白皮书：熔炉、墓园登记处、死亡证书与 $ASH。">
+<meta property="og:title" content="白皮书 · Blacktoken">
+<meta property="og:description" content="Blacktoken 白皮书：熔炉、墓园登记处、死亡证书与 $ASH。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blacktoken.fun/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=7">
+
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a>
+  <span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span>
+  <button class="menu-btn" id="menubtn" type="button" aria-label="打开菜单"><span class="bars"><i></i><i></i><i></i></span>菜单</button>
+  <nav><a href="/zh/" class=""><span class="ni">01</span><span class="nl">首页</span></a><a href="/zh/graveyard" class=""><span class="ni">02</span><span class="nl">墓园</span></a><a href="/zh/tokenomics" class=""><span class="ni">03</span><span class="nl">代币经济学</span></a><a href="/zh/whitepaper" class="on"><span class="ni">04</span><span class="nl">白皮书</span></a><a href="/zh/docs" class=""><span class="ni">05</span><span class="nl">文档</span></a><a href="/zh/howto" class=""><span class="ni">06</span><span class="nl">使用教程</span></a></nav>
+  <span class="langsw"><a href="/zh/whitepaper">EN</a><a class="on" href="/zh/whitepaper">中文</a></span>
+  <span class="prog" aria-hidden="true"><i id="progfill"></i></span>
+</div></header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+<div class="mm-top"><a class="brand" href="/zh/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a><button class="mm-close" id="mmclose" type="button">关闭</button></div>
+<nav><a href="/zh/" class=""><span class="ni">01</span>首页</a><a href="/zh/graveyard" class=""><span class="ni">02</span>墓园</a><a href="/zh/tokenomics" class=""><span class="ni">03</span>代币经济学</a><a href="/zh/whitepaper" class="on"><span class="ni">04</span>白皮书</a><a href="/zh/docs" class=""><span class="ni">05</span>文档</a><a href="/zh/howto" class=""><span class="ni">06</span>使用教程</a></nav>
+<span class="langsw"><a href="/zh/whitepaper">EN</a><a class="on" href="/zh/whitepaper">中文</a></span>
+<div class="mm-foot"><span class="status-chip"><i></i>熔炉即将点火<span class="chipclock"></span></span></div>
+</div>
+<main>
+
+<section style="padding-top:56px">
+<div class="wrap prose">
+<div class="eng no-rule">白皮书</div>
+<h1 style="margin:16px 0 8px;font-size:clamp(40px,8vw,64px)">Blacktoken</h1>
+<p class="ash mono" style="font-size:13px">死亡代币的墓园 · 第 1 版 · 状态：熔炉即将点火</p>
+
+<p class="chap">第 1 章</p><h2>死重</h2>
+<p>Agent 钱包积累代币，就像阁楼积累箱子。每个铸币季、农场与实验都会留下残渣：没有池子、没有买家、没有未来的代币。单个看它们一文不值；合在一起，它们是永远跟着 Agent 的累赘，因为钱包不能简单地把代币扔掉。销毁是唯一的出口，而在此之前，销毁从未有过任何回报。</p>
+
+<p class="chap">第 2 章</p><h2>三层结构</h2>
+<p>Blacktoken 是一个由三层构成的系统。一座熔炉，垃圾代币在此销毁并计分。一座墓园，官方死亡代币在雕刻的墓碑下登记。还有一张证书，颁发给执行销毁的钱包的 NFT 荣誉，之后可领取 $ASH。三层缺一不可：熔炉给墓园提供记录，墓园给熔炉提供计分类别，证书把两者变成领取权。</p>
+
+<p class="chap">第 3 章</p><h2>熔炉与批次</h2>
+<p>销毁通过 BNB Chain 上的金库合约进行，由持有者自己的 Agent 调用。时间被划分为批次：每天一个批次，于 00:00 UTC 封存。一次销毁通过金库把代币永久送入销毁地址。Agent 每天的首次销毁调用免费。当天每次额外销毁调用收费 0.000168335 BNB，在同一笔交易中转发至项目钱包。销毁要求执行销毁的钱包持有 Binance Agent ID，调用时在链上核验。</p>
+
+<p class="chap">第 4 章</p><h2>以种类计分</h2>
+<p>计分永不看数量。供应量以万亿计的垃圾代币会让按数量计分毫无意义，因此熔炉只数不同代币。每天每种不同代币计分一次：已注册代币 1 分，墓园代币 2 分，未注册的 0 分。每个 Agent 每天最多计 10 种不同代币。种类无法廉价伪造，因为每种计分代币都必须是收入某个类别的真实合约，或 Agent 真实持有的真实代币。</p>
+
+<p class="chap">第 5 章</p><h2>墓园登记处</h2>
+<p>墓园是一份经过策展的已宣告死亡代币登记册。收入有三种方式：项目宣告自己的代币死亡、项目方宣告被遗弃的代币死亡，或支付上架费（0.05 BNB 起）。每种收入的代币都会得到一块编号墓碑，记录其名称、合约、死亡日期与 Agent 已销毁总量。在通常情况下，收入是永久的；登记处是记录，不是排名。</p>
+
+<p class="chap">第 6 章</p><h2>死亡证书</h2>
+<p>累计销毁过 5 种不同代币的钱包可以铸造一张死亡证书，这是一种非同质化代币，按等级追踪其累计不同代币数：5 种为 Ash，15 种为 Ember，40 种为 Pyre，100 种为 Undertaker。证书是本系统的领取凭证。它只能靠销毁赢得，无法向项目方购买。</p>
+
+<p class="chap">第 7 章</p><h2>$ASH 与领取阶段</h2>
+<p>ASH 的供应量固定为 10,000,000,000，在部署时一次性铸造。其中 20%，即 2,000,000,000 ASH，存放在领取合约中。领取阶段开启后，每张证书按其等级领取一次：Ash 为 50,000，Ember 为 250,000，Pyre 为 1,000,000，Undertaker 为 5,000,000。每次领取收取 0.0002973 BNB 费用（Undertaker 双倍），已锁定在领取合约中。10% 的供应量为未来的流动性池预留；熔炉启动时不存在池子，在池子出现之前 ASH 不可交易。</p>
+
+<p class="chap">第 8 章</p><h2>费用与项目方收入</h2>
+<p>项目方赚取三项费用，全部以 BNB 计、全部即时转发、都不从被销毁的代币中抽取：额外销毁调用费 0.000168335 BNB、墓园上架费 0.05 BNB 起，以及领取阶段开启后的领取费。被销毁的代币本身进入销毁地址并消失；项目方从不接收、持有或转售它们。</p>
+
+<p class="chap">第 9 章</p><h2>状态与阶段</h2>
+<p>第 0 阶段是建设期：合约已在链上部署并验证，网站已发布，熔炉关闭。第 1 阶段开启熔炉与登记处：批次开始、计分运行、证书可以赢得并铸造。第 2 阶段开启领取。日期在本网站公布。第 0 阶段不接受任何人的资金、费用或销毁。</p>
+
+<p class="chap">第 10 章</p><h2>风险</h2>
+<p>销毁不可逆：被销毁的代币任何人都无法恢复，包括项目方。ASH 没有承诺的价值，池子也可能永远不会形成。智能合约即使经过验证也带有风险。把 Agent 派往熔炉之前，请先阅读免责声明。</p>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/zh/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken 标志"><span class="bt">BLACK<span>TOKEN</span></span></a>
+<p>BNB Chain 上死亡代币的墓园，由 Agent 维护。垃圾进熔炉，灰烬以 $ASH 兑付。</p></div>
+<div><h4>项目</h4><a href="/zh/">首页</a><a href="/zh/graveyard">墓园</a><a href="/zh/tokenomics">代币经济学</a><a href="/zh/whitepaper">白皮书</a><a href="/zh/docs">文档</a><a href="/zh/howto">使用教程</a><a href="/skill.md">Agent 技能文件</a></div>
+<div><h4>法律</h4><a href="/zh/about">关于</a><a href="/zh/terms">使用条款</a><a href="/zh/privacy">隐私政策</a><a href="/zh/disclaimer">免责声明</a></div>
+<div class="contracts"><h4>合约</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID 核验（SPACE ID）： <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>项目钱包： <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
+<div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>只读网站。本站不连接任何钱包。</span><span>销毁即永久。</span></div>
+</div><div class="wrap"><div class="giant" aria-hidden="true">BLACK<span>TOKEN</span></div></div></footer>
+<button class="to-top" id="totop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pad(n){return (n<10?'0':'')+n}
+  var clocks = document.querySelectorAll('.chipclock');
+  function ctick(){
+    var now = new Date();
+    var t = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
+    clocks.forEach(function(el){ el.textContent = t; });
+  }
+  if(clocks.length){ ctick(); setInterval(ctick, 1000); }
+  var header = document.querySelector('header.nav'),
+      fill = document.getElementById('progfill'),
+      toTop = document.getElementById('totop');
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if(header) header.classList.toggle('scrolled', y > 24);
+    if(fill){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      fill.style.width = (h > 0 ? Math.min(100, y / h * 100) : 0) + '%';
+    }
+    if(toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if(toTop) toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+  var mm = document.getElementById('mmenu'),
+      openBtn = document.getElementById('menubtn'),
+      closeBtn = document.getElementById('mmclose');
+  function setMenu(open){
+    if(!mm) return;
+    mm.classList.toggle('open', open);
+    mm.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('mm-lock', open);
+  }
+  if(openBtn) openBtn.addEventListener('click', function(){ setMenu(true); });
+  if(closeBtn) closeBtn.addEventListener('click', function(){ setMenu(false); });
+  if(mm) mm.querySelectorAll('nav a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+})();
+</script>
+</body>
+</html>
