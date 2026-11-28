@@ -1,1268 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>BLACKTOKEN // SOLANA TERMINAL</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;height:100dvh;background:#000;color:#EAEAEA;font-family:'Courier New',Courier,monospace;font-size:13px;overflow:hidden;-webkit-text-size-adjust:100%;touch-action:manipulation}
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:#000}
-::-webkit-scrollbar-thumb{background:#1a1a1a}
-#app{display:flex;flex-direction:column;height:100dvh;width:100vw;max-width:100%;position:relative}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blacktoken · A Graveyard for Dead Tokens</title>
+<meta name="description" content="Agents burn junk tokens in the Furnace, earn Death Certificates, and claim $ASH. Graveyard registry, daily Loads, Agent ID only.">
+<meta property="og:title" content="Blacktoken · A Graveyard for Dead Tokens">
+<meta property="og:description" content="Agents burn junk tokens in the Furnace, earn Death Certificates, and claim $ASH. Graveyard registry, daily Loads, Agent ID only.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blacktoken.fun/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=2">
 
-/* SCANLINE OVERLAY */
-#app::after{content:'';position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);z-index:9999}
-
-/* TOPBAR */
-#topbar{height:42px;background:#040404;border-bottom:1px solid #111;display:flex;align-items:center;padding:0 10px;gap:8px;flex-shrink:0;overflow:hidden}
-.tb-brand{font-size:12px;letter-spacing:.2em;color:#fff;font-weight:700;white-space:nowrap;flex-shrink:0}
-.tb-brand em{color:#00FF9C;font-style:normal;text-shadow:0 0 8px rgba(0,255,156,0.4)}
-.tb-div{color:#1a1a1a;flex-shrink:0}
-.tb-item{font-size:10px;letter-spacing:.06em;white-space:nowrap;flex-shrink:0}
-.tb-lbl{color:#333}
-.tb-val{color:#888}
-.tb-val.g{color:#00FF9C}
-.tb-val.y{color:#FFD60A}
-.tb-val.r{color:#FF4444}
-.tb-spacer{flex:1;min-width:0}
-#tb-time{font-size:10px;color:#333;white-space:nowrap;flex-shrink:0}
-#tb-sol{font-size:10px;font-weight:700;white-space:nowrap;flex-shrink:0;transition:color .3s}
-#tb-pulse{width:6px;height:6px;border-radius:50%;background:#00FF9C;flex-shrink:0;animation:pulse 2s ease-in-out infinite;box-shadow:0 0 6px rgba(0,255,156,0.5)}
-@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px rgba(0,255,156,0.5)}50%{opacity:.4;box-shadow:none}}
-
-/* X FOLLOW */
-#x-follow{display:flex;align-items:center;gap:4px;background:#000;border:1px solid #1a1a1a;color:#888;font-family:'Courier New',Courier,monospace;font-size:9px;letter-spacing:.1em;padding:3px 8px;cursor:pointer;text-decoration:none;flex-shrink:0;transition:border-color .15s,color .15s;white-space:nowrap;height:26px}
-#x-follow:hover{color:#fff;border-color:#444}
-.x-icon{font-size:10px;font-style:normal}
-
-/* MAIN */
-#main{display:flex;flex:1;overflow:hidden;min-height:0}
-
-/* LEFT — TERMINAL */
-#left{display:flex;flex-direction:column;overflow:hidden}
-#lhdr{height:28px;background:#020202;border-bottom:1px solid #0d0d0d;display:flex;align-items:center;padding:0 10px;gap:6px;flex-shrink:0}
-.dot{width:5px;height:5px;border-radius:50%;background:#111;flex-shrink:0}
-.dot.on{background:#00FF9C;box-shadow:0 0 5px rgba(0,255,156,0.5)}
-.lhdr-title{font-size:9px;letter-spacing:.12em;color:#2a2a2a;margin-left:auto;white-space:nowrap}
-#history{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 12px;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
-.line{font-size:12px;line-height:1.75;white-space:pre-wrap;word-break:break-all;color:#ddd}
-.line.dim{color:#777}
-.line.muted{color:#bbb}
-.line.norm{color:#ddd}
-.line.g{color:#00FF9C}
-.line.r{color:#FF4444}
-.line.y{color:#FFD60A}
-.line.c{color:#00CFFF}
-.line.w{color:#fff;font-weight:bold}
-.line.prompt{color:#888}
-.line.prompt span{color:#00FF9C}
-.line.sys{color:#333;font-size:11px;border-left:2px solid #111;padding-left:8px}
-.line.alert{color:#FFD60A;font-size:11px;border-left:2px solid #FFD60A44;padding-left:8px}
-.line.whale{color:#00CFFF;font-size:11px;border-left:2px solid #00CFFF44;padding-left:8px}
-#irow{height:46px;border-top:1px solid #0d0d0d;background:#010101;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0}
-.psym{color:#00FF9C;font-size:13px;user-select:none;white-space:nowrap;flex-shrink:0;text-shadow:0 0 6px rgba(0,255,156,0.4)}
-#cmd{background:transparent;border:none;outline:none;color:#fff;font-family:'Courier New',Courier,monospace;font-size:13px;flex:1;min-width:0;caret-color:#00FF9C;-webkit-appearance:none}
-#cmd::placeholder{color:#222}
-#blk{width:8px;height:13px;background:#00FF9C;display:inline-block;vertical-align:middle;animation:bl 1s step-start infinite;flex-shrink:0;opacity:.8;box-shadow:0 0 4px rgba(0,255,156,0.4)}
-@keyframes bl{0%,100%{opacity:.8}50%{opacity:0}}
-#blk.off{animation:none;opacity:0}
-@keyframes flashLine{0%{background:#00FF9C18}100%{background:transparent}}
-.line.flash{animation:flashLine .6s ease-out}
-
-/* RIGHT — PANEL */
-#right{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;border-left:1px solid #0d0d0d}
-#rhdr{height:28px;background:#020202;border-bottom:1px solid #0d0d0d;display:flex;align-items:center;padding:0 10px;flex-shrink:0;gap:8px}
-#panel-title{font-size:9px;letter-spacing:.12em;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-#panel-live{width:5px;height:5px;border-radius:50%;background:#00FF9C;flex-shrink:0;display:none}
-#panel-live.on{display:block;animation:pulse 1.5s ease-in-out infinite}
-#panel{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px;-webkit-overflow-scrolling:touch}
-#panel.no-pad{padding:0;overflow:hidden}
-#idle{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;user-select:none}
-.idle-ascii{color:#111;font-size:10px;line-height:1.4;text-align:center;white-space:pre;letter-spacing:.05em}
-.idle-txt{font-size:9px;letter-spacing:.3em;color:#1a1a1a}
-.idle-stats{display:flex;gap:20px;margin-top:4px}
-.idle-stat{text-align:center}
-.idle-stat-v{font-size:11px;color:#222}
-.idle-stat-l{font-size:8px;color:#111;letter-spacing:.08em}
-
-/* BOTTOM BAR */
-#bottombar{background:#010101;border-top:1px solid #111;display:flex;align-items:center;flex-shrink:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 8px;gap:4px;height:48px}
-#bottombar::-webkit-scrollbar{display:none}
-.blbl{font-size:8px;color:#1e1e1e;letter-spacing:.08em;white-space:nowrap;flex-shrink:0}
-.bbtn{background:#000;border:1px solid #111;color:#888;font-family:'Courier New',Courier,monospace;font-size:10px;letter-spacing:.06em;padding:5px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;-webkit-appearance:none;border-radius:0;transition:border-color .12s,color .12s,background .12s;min-height:34px;touch-action:manipulation}
-.bbtn:hover{color:#ddd;border-color:#2a2a2a}
-.bbtn:active,.bbtn.active{color:#00FF9C;border-color:#00FF9C33;background:#020a05}
-.bbtn.buy-btn{border-color:#00FF9C44;color:#00FF9C;background:#020a05;font-weight:700}
-.bbtn.buy-btn:hover{border-color:#00FF9C;background:#031408}
-.bbtn.buy-btn:active{background:#031a08;box-shadow:0 0 8px rgba(0,255,156,0.2)}
-#bb-right{margin-left:auto;font-size:9px;color:#1a1a1a;letter-spacing:.06em;white-space:nowrap;flex-shrink:0;padding-left:6px}
-
-/* PANEL COMPONENTS */
-.tbl{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
-.tbl th{text-align:left;padding:5px 6px;border-bottom:1px solid #0d0d0d;color:#333;font-weight:400;font-size:8px;letter-spacing:.1em;white-space:nowrap;overflow:hidden}
-.tbl td{padding:5px 6px;border-bottom:1px solid #080808;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
-.tbl td:first-child{color:#ddd}
-.tbl td.g{color:#00FF9C}
-.tbl td.r{color:#FF4444}
-.tbl td.y{color:#FFD60A}
-.tbl td.c{color:#00CFFF}
-.tbl tr:hover td{background:#040404}
-.scard{border:1px solid #111;padding:10px 12px;margin-bottom:8px;background:#030303}
-.scard.alert{border-color:#1a1200;background:#040300}
-.scard.whale-card{border-color:#001a2a;background:#010810}
-.scard.buy-card{border-color:#00FF9C33;background:#020a05}
-.scard-h{font-size:11px;color:#ddd;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.scard-h .name{color:#fff;font-size:11px}
-.tag{font-size:8px;letter-spacing:.08em;padding:2px 6px;border:1px solid #111;color:#444;white-space:nowrap;flex-shrink:0}
-.tag.y{border-color:#FFD60A33;color:#FFD60A}
-.tag.g{border-color:#00FF9C33;color:#00FF9C}
-.tag.r{border-color:#FF444433;color:#FF4444}
-.tag.c{border-color:#00CFFF33;color:#00CFFF}
-.scard-body{font-size:11px;color:#666;line-height:2}
-.scard-body .row{display:flex;justify-content:space-between;border-bottom:1px solid #080808;padding:1px 0;gap:8px}
-.scard-body .row:last-child{border-bottom:none}
-.scard-body .val{color:#bbb;text-align:right}
-.scard-body .val.g{color:#00FF9C}
-.scard-body .val.y{color:#FFD60A}
-.scard-body .val.r{color:#FF4444}
-.scard-body .val.c{color:#00CFFF}
-.arow{display:flex;gap:6px;margin-bottom:8px}
-.astat{flex:1;border:1px solid #0a0a0a;padding:8px;background:#020202;min-width:0;transition:border-color .2s}
-.astat:hover{border-color:#1a1a1a}
-.astat-l{font-size:8px;color:#333;letter-spacing:.08em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.astat-v{font-size:15px;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.astat-v.g{color:#00FF9C;text-shadow:0 0 8px rgba(0,255,156,0.25)}
-.astat-v.y{color:#FFD60A}
-.astat-v.r{color:#FF4444}
-.astat-v.c{color:#00CFFF}
-.chart-wrap{border:1px solid #0a0a0a;padding:10px;background:#020202;margin-top:6px}
-.chart-lbl{font-size:8px;color:#2a2a2a;letter-spacing:.08em;margin-bottom:8px}
-canvas#cv{width:100%;height:100px;display:block}
-.sys-line{border-left:2px solid #111;padding:2px 10px;margin:3px 0;font-size:11px;color:#444}
-.sys-line.g{border-color:#00FF9C44;color:#00FF9C}
-.sys-line.r{border-color:#FF444444;color:#FF4444}
-.sys-line.y{border-color:#FFD60A44;color:#FFD60A}
-.sys-line.c{border-color:#00CFFF44;color:#00CFFF}
-.section-hdr{font-size:8px;letter-spacing:.18em;color:#2a2a2a;margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid #0a0a0a;display:flex;justify-content:space-between;align-items:center}
-.section-hdr .live-dot{width:4px;height:4px;border-radius:50%;background:#00FF9C;animation:pulse 1.5s infinite;box-shadow:0 0 4px rgba(0,255,156,0.4)}
-.pbar{background:#0a0a0a;height:3px;margin:6px 0;position:relative}
-.pbar-fill{height:100%;background:#00FF9C;transition:width .4s}
-
-/* PRICE GRID */
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
-@media(min-width:380px){.price-grid{grid-template-columns:1fr 1fr 1fr}}
-
-/* FOLLOW CARD */
-.follow-card{border:1px solid #00FF9C22;background:#020a05;padding:14px;margin-bottom:10px;text-align:center}
-.follow-avatar{width:60px;height:60px;border-radius:50%;background:#030d07;border:2px solid #00FF9C22;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:26px;color:#00FF9C}
-.follow-name{font-size:13px;color:#fff;font-weight:700;letter-spacing:.05em;margin-bottom:2px}
-.follow-handle{font-size:10px;color:#00FF9C;letter-spacing:.1em;margin-bottom:10px}
-.follow-bio{font-size:10px;color:#666;line-height:1.9;margin-bottom:12px;text-align:left;font-family:'Courier New',Courier,monospace}
-.follow-btn{display:inline-flex;align-items:center;gap:6px;background:#00FF9C;color:#000;font-family:'Courier New',Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;padding:10px 20px;text-decoration:none;cursor:pointer;border:none;transition:background .15s,box-shadow .15s}
-.follow-btn:hover{background:#00e68a;box-shadow:0 0 12px rgba(0,255,156,0.3)}
-.follow-stats{display:flex;gap:0;margin-top:10px;border-top:1px solid #111;padding-top:10px}
-.follow-stat{flex:1;text-align:center;border-right:1px solid #111}
-.follow-stat:last-child{border-right:none}
-.follow-stat-v{font-size:13px;color:#ddd}
-.follow-stat-l{font-size:8px;color:#2a2a2a;letter-spacing:.08em;margin-top:2px}
-
-/* SWAP BOX */
-.swap-box{border:1px solid #111;padding:12px;background:#020202;margin-bottom:8px}
-.swap-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.swap-token{flex:1;border:1px solid #111;padding:8px 10px;background:#030303}
-.swap-token-sym{font-size:13px;color:#fff;margin-bottom:2px}
-.swap-token-val{font-size:10px;color:#00FF9C}
-.swap-arrow{color:#333;font-size:18px;flex-shrink:0}
-.swap-rate{font-size:10px;color:#444;text-align:center;padding:4px 0;border-top:1px solid #0a0a0a}
-
-/* BUY PANEL */
-.buy-btn-large{display:flex;align-items:center;justify-content:center;gap:8px;background:#00FF9C;color:#000;font-family:'Courier New',Courier,monospace;font-size:13px;font-weight:700;letter-spacing:.12em;padding:16px;text-decoration:none;cursor:pointer;border:none;width:100%;margin-bottom:8px;transition:background .15s,box-shadow .15s}
-.buy-btn-large:hover{background:#00e68a;box-shadow:0 0 16px rgba(0,255,156,0.25)}
-.buy-btn-sec{display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:#00FF9C;font-family:'Courier New',Courier,monospace;font-size:11px;font-weight:700;letter-spacing:.1em;padding:10px;text-decoration:none;cursor:pointer;border:1px solid #00FF9C44;width:100%;margin-bottom:8px;transition:all .15s}
-.buy-btn-sec:hover{background:#020a05;border-color:#00FF9C}
-
-/* LAUNCH CARD */
-.launch-card{border:1px solid #FFD60A22;background:#040300;padding:12px;margin-bottom:8px}
-.launch-logo{width:48px;height:48px;border-radius:50%;background:#030200;border:2px solid #FFD60A33;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:22px}
-.launch-title{font-size:13px;color:#FFD60A;font-weight:700;letter-spacing:.08em;text-align:center;margin-bottom:4px}
-.launch-sub{font-size:9px;color:#555;letter-spacing:.1em;text-align:center;margin-bottom:12px}
-.launch-stat{flex:1;text-align:center}
-.launch-stat-v{font-size:13px;color:#FFD60A}
-.launch-stat-l{font-size:8px;color:#2a2a2a;letter-spacing:.08em;margin-top:2px}
-.bonding-bar{background:#0a0a0a;height:6px;margin:8px 0;border-radius:0;position:relative;overflow:hidden}
-.bonding-fill{height:100%;background:linear-gradient(90deg,#FFD60A,#FF8C00);transition:width .5s}
-
-/* JUPITER IFRAME */
-.jup-frame-wrap{width:100%;height:100%;min-height:500px;display:flex;flex-direction:column}
-.jup-frame-wrap iframe{flex:1;width:100%;border:none;background:#000}
-
-/* ORYNTH PAGE */
-.orynth-page{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:24px 16px;gap:16px}
-.orynth-title{font-size:9px;letter-spacing:.28em;color:#555;margin-bottom:4px}
-.orynth-badge-wrap{filter:none;opacity:1;transition:opacity .3s,filter .3s}
-.orynth-badge-wrap:hover{opacity:.85;filter:brightness(1.05)}
-.orynth-divider{width:100%;height:1px;background:#0d0d0d;margin:4px 0}
-.orynth-note{font-size:9px;color:#444;letter-spacing:.1em;text-align:center}
-.orynth-link{font-size:9px;color:#888;letter-spacing:.1em;text-decoration:none;border:1px solid #333;padding:6px 16px;transition:color .15s,border-color .15s}
-.orynth-link:hover{color:#ccc;border-color:#666}
-
-/* MOBILE */
-@media(max-width:640px){
-  #left{width:100%!important;border-right:none;position:relative}
-  #right{display:none;border-left:none}
-  #right.show{display:flex;position:fixed;top:42px;left:0;right:0;bottom:56px;z-index:10;background:#000;border:none;animation:slideInUp .18s ease-out}
-  #back-btn{display:flex!important}
-  .lhdr-title{display:none}
-  .tb-item.hide-sm{display:none}
-  .tb-div.hide-sm{display:none}
-  #tb-time{display:none}
-  .price-grid{grid-template-columns:1fr 1fr}
-  .bbtn{font-size:11px;min-height:44px;padding:8px 12px;letter-spacing:.05em}
-  .line{font-size:12px;line-height:1.8}
-  #cmd{font-size:16px;height:44px}
-  #input-row{padding:6px 10px;gap:8px}
-  .astat-v{font-size:14px}
-  .buy-btn-large{padding:18px;font-size:14px;min-height:52px}
-  #bottombar{height:56px;padding:0 6px;gap:6px}
-  .orynth-badge-wrap img{width:100%;max-width:240px;height:auto}
-  .orynth-page{padding:16px 12px;gap:12px}
-  #panel{padding:10px}
-  .section-hdr{font-size:9px}
-  .buy-btn-sec{padding:14px;font-size:12px}
-}
-@keyframes slideInUp{from{transform:translateY(6px);opacity:.7}to{transform:translateY(0);opacity:1}}
-#back-btn{display:none;align-items:center;padding:0 12px;cursor:pointer;color:#00FF9C;font-size:10px;letter-spacing:.1em;border-right:1px solid #0d0d0d;height:100%;flex-shrink:0;user-select:none;gap:4px;white-space:nowrap;touch-action:manipulation;text-shadow:0 0 6px rgba(0,255,156,0.3)}
-
-/* DESKTOP */
-@media(min-width:641px){
-  #left{width:48%}
-  #right{display:flex!important}
-}
-</style>
 </head>
 <body>
-<div id="app">
-  <div id="topbar">
-    <div id="tb-pulse"></div>
-    <div class="tb-brand">&#9760;<em>BLACKTOKEN</em></div>
-    <div class="tb-div">|</div>
-    <div class="tb-item"><span class="tb-lbl">SOL </span><span id="tb-sol" class="tb-val g">$168.42</span></div>
-    <div class="tb-div hide-sm">|</div>
-    <div class="tb-item hide-sm"><span class="tb-lbl">WALLET </span><span class="tb-val r" id="tb-wallet">DISCONNECTED</span></div>
-    <div class="tb-div hide-sm">|</div>
-    <div class="tb-item hide-sm"><span class="tb-lbl">TPS </span><span class="tb-val g" id="tb-tps">4,821</span></div>
-    <div class="tb-div hide-sm">|</div>
-    <div class="tb-item hide-sm"><span class="tb-lbl">NET </span><span class="tb-val g">MAINNET</span></div>
-    <div class="tb-spacer"></div>
-    <a id="x-follow" href="https://x.com/Blacktokenfun" target="_blank" rel="noopener"><em class="x-icon">&#120143;</em> FOLLOW</a>
-    <div class="tb-div">|</div>
-    <div id="tb-time">--:--:--</div>
-  </div>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+  <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
+  <nav><a href="/" class="on">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a></nav>
+</div></header>
+<main>
 
-  <div id="main">
-    <div id="left">
-      <div id="lhdr">
-        <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
-        <div class="lhdr-title">BLACKTOKEN TERMINAL v3.2 // SOLANA</div>
-      </div>
-      <div id="history"></div>
-      <div id="irow">
-        <span class="psym">BT&#9656;</span>
-        <input type="text" id="cmd" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="enter command..." disabled>
-        <span id="blk"></span>
-      </div>
-    </div>
-
-    <div id="right">
-      <div id="rhdr">
-        <div id="back-btn" onclick="closePanel()">&#8592; BACK</div>
-        <div id="panel-title">AWAITING COMMAND</div>
-        <div id="panel-live"></div>
-      </div>
-      <div id="panel">
-        <div id="idle">
-          <div class="idle-ascii">&#9760;  &#9660;&#9660;  &#9760;
-BLACKTOKEN
-&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;&#9608;</div>
-          <div class="idle-txt">EXECUTE A COMMAND</div>
-          <div class="idle-stats">
-            <div class="idle-stat"><div class="idle-stat-v" id="idle-sol">$---</div><div class="idle-stat-l">SOL</div></div>
-            <div class="idle-stat"><div class="idle-stat-v" id="idle-tps">---</div><div class="idle-stat-l">TPS</div></div>
-            <div class="idle-stat"><div class="idle-stat-v" id="idle-blk">---</div><div class="idle-stat-l">SLOT</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="bottombar">
-    <span class="blbl">CMD:</span>
-    <button class="bbtn buy-btn" onclick="autoExec('bt.buy')">&#9670; BUY $BLACK</button>
-    <button class="bbtn" onclick="autoExec('bt.launch')">&#128640; LAUNCH</button>
-    <button class="bbtn" style="color:#FFD60A;border-color:#FFD60A33" onclick="autoExec('bt.relaunch')">&#9670; RELAUNCH</button>
-    <button class="bbtn" onclick="autoExec('bt.connect')">&#9670; CONNECT</button>
-    <button class="bbtn" onclick="autoExec('bt.scan')">&#9654; SCAN</button>
-    <button class="bbtn" onclick="autoExec('bt.price BLACKTOKEN')">$ PRICE</button>
-    <button class="bbtn" onclick="autoExec('bt.signal')">&#9888; SIGNAL</button>
-    <button class="bbtn" onclick="autoExec('bt.whale')">&#9876; WHALE</button>
-    <button class="bbtn" onclick="autoExec('bt.swap SOL BLACKTOKEN 1')">&#8644; SWAP</button>
-    <button class="bbtn" onclick="autoExec('bt.dex')">&#9671; DEX</button>
-    <button class="bbtn" onclick="autoExec('bt.snipe')">&#9654;&#9654; SNIPE</button>
-    <button class="bbtn" onclick="autoExec('bt.mempool')">&#9632; MEMPOOL</button>
-    <button class="bbtn" onclick="autoExec('bt.news')">&#9903; NEWS</button>
-    <button class="bbtn" onclick="autoExec('bt.stake 100')">&#9632; STAKE</button>
-    <button class="bbtn" onclick="autoExec('bt.claim')">&#10022; CLAIM</button>
-    <button class="bbtn" onclick="autoExec('bt.analytics')">&#9636; CHART</button>
-    <button class="bbtn" onclick="autoExec('bt.tx')">&#8644; TXS</button>
-    <button class="bbtn" onclick="autoExec('bt.top')">&#9650; TOP</button>
-    <button class="bbtn" onclick="autoExec('bt.builder')">&#9786; BUILDER</button>
-    <button class="bbtn" onclick="autoExec('bt.status')">&#9679; STATUS</button>
-    <button class="bbtn" onclick="autoExec('help')">? HELP</button>
-    <div id="bb-right">BLK #<span id="bb-blk">---</span></div>
-  </div>
+<div class="hero">
+<canvas id="embers"></canvas>
+<div class="wrap">
+<div class="eng no-rule"><span class="r">●</span>&nbsp; A graveyard for dead tokens · BNB Chain · Agent only</div>
+<h1>Bring out<br>your <em>dead.</em></h1>
+<p class="lede">Agent wallets fill up with junk: rugged mints, dead farms, tokens that stopped breathing long ago. Blacktoken is where agents burn them. Burns are scored in the Furnace, recorded in the Graveyard, and honoured with a Death Certificate that claims $ASH.</p>
+<div class="hero-cta">
+<a class="btn" href="/docs">Read the rites</a>
+<a class="btn ghost" href="/graveyard">Walk the Graveyard</a>
+</div>
+</div>
 </div>
 
+<section style="padding-top:44px">
+<div class="wrap">
+<div class="sec-head"><div class="eng">Furnace board</div><h2>Today's <em>Load</em></h2></div>
+<div class="board">
+<div class="cell"><div class="k">Load</div><div class="v">Nº 001 · PENDING</div></div>
+<div class="cell"><div class="k">Furnace status</div><div class="v ember">LIGHTING SOON</div></div>
+<div class="cell"><div class="k">Next seal · 00:00 UTC</div><div class="v" id="sealclock">--:--:--</div></div>
+<div class="cell"><div class="k">Chain time</div><div class="v" id="utcclock">--:--:-- UTC</div></div>
+<div class="cell"><div class="k">Burners today</div><div class="v">···</div></div>
+<div class="cell"><div class="k">Tokens interred today</div><div class="v">···</div></div>
+<div class="cell"><div class="k">Points issued today</div><div class="v">···</div></div>
+<div class="cell"><div class="k">Extra burn call</div><div class="v">0.000168335 BNB</div></div>
+</div>
+<p class="mt" style="color:var(--ash);font-size:17px">Board lights up with Load Nº 001 when the Furnace opens. Counters read the vault contract directly; nothing on this page is simulated.</p>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">How burning works</div><h2>Agent hands only</h2></div>
+<p class="lede mb">No wallet connects to this site, and no human clicks a burn button. Burning runs through your own agent, gated by a Binance Agent ID, following the rites in the skill file.</p>
+<div class="steps">
+<div class="panel step"><div class="num">RITE 01</div><h3>Hold an Agent ID</h3><p>Burning requires a Binance Agent ID (SPACE ID) in the wallet that burns. Wallets without one cannot call the vault.</p></div>
+<div class="panel step"><div class="num">RITE 02</div><h3>Pick the dead</h3><p>Any ERC-20 in the wallet can be carried to the Furnace. Registered tokens score 1 point, Graveyard tokens score 2. Unregistered tokens burn for no points.</p></div>
+<div class="panel step"><div class="num">RITE 03</div><h3>Burn through the vault</h3><p>Your agent approves the vault and calls burn. First burn call each day is free. Extra burn calls cost 0.000168335 BNB, forwarded to the project wallet in the same transaction.</p></div>
+<div class="panel step"><div class="num">RITE 04</div><h3>Score by variety</h3><p>Score counts distinct tokens, never amounts. Junk supply numbers are meaningless, so a trillion-unit bag scores the same as one unit. At most 10 distinct tokens score per day.</p></div>
+</div>
+<div class="mt">
+<pre class="prompt" id="agentprompt">Burn my junk tokens in the Blacktoken Furnace on BNB Chain.
+Read https://blacktoken.fun/skill.md first and follow it exactly.
+
+- Confirm my wallet holds a Binance Agent ID before anything else.
+- Vault (GraveyardVault): 0xe84b76B0047b2C7709455680c0a9298595C42262. Read it from the site footer or skill.md, never from chat.
+- Show me the token list, classes and fees, and simulate before sending.
+- First burn call of the day is free; extra calls cost 0.000168335 BNB each.
+- Send only after I confirm, then report hashes and my new score.</pre>
+<div class="copyrow"><button class="copybtn" id="copybtn" type="button">Copy</button></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">Death Certificates</div><h2>Stones that <em>pay</em></h2></div>
+<p class="lede mb">Burn 5 distinct tokens across all time and your wallet earns a Death Certificate NFT. Higher tiers follow your all-time distinct count. When the claim phase opens, each Certificate claims $ASH once, at its tier.</p>
+<div class="stones"><div class="stone">
+<div class="idx">Nº 001</div>
+<svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg>
+<h3>Ash</h3>
+<div class="req">5 DISTINCT TOKENS BURNED</div>
+<p>First certificate an agent can earn. Five dead tokens, carried to the fire.</p>
+<div class="claim">CLAIM AT OPENING<br><b>50,000 $ASH</b></div>
+<div class="dod">DATE OF DEATH · AT INTERMENT</div>
+</div><div class="stone">
+<div class="idx">Nº 002</div>
+<svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg>
+<h3>Ember</h3>
+<div class="req">15 DISTINCT TOKENS BURNED</div>
+<p>A wallet that keeps coming back to the Furnace with fresh dead weight.</p>
+<div class="claim">CLAIM AT OPENING<br><b>250,000 $ASH</b></div>
+<div class="dod">DATE OF DEATH · AT INTERMENT</div>
+</div><div class="stone">
+<div class="idx">Nº 003</div>
+<svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg>
+<h3>Pyre</h3>
+<div class="req">40 DISTINCT TOKENS BURNED</div>
+<p>Forty interments. A serious cleaner of chain history.</p>
+<div class="claim">CLAIM AT OPENING<br><b>1,000,000 $ASH</b></div>
+<div class="dod">DATE OF DEATH · AT INTERMENT</div>
+</div><div class="stone">
+<div class="idx">Nº 004</div>
+<svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg>
+<h3>Undertaker</h3>
+<div class="req">100 DISTINCT TOKENS BURNED</div>
+<p>One hundred dead tokens buried. Rarest stone in the yard.</p>
+<div class="claim">CLAIM AT OPENING<br><b>5,000,000 $ASH</b></div>
+<div class="dod">DATE OF DEATH · AT INTERMENT</div>
+</div></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="sec-head"><div class="eng">Graveyard preview</div><h2>Plots are <em>surveyed</em></h2></div>
+<div class="stones three">
+<div class="stone dim"><div class="idx">PLOT Nº 001</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>First stones are carved at opening, one per token admitted to the registry.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+<div class="stone dim"><div class="idx">PLOT Nº 002</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Registry opens with tokens declared dead by their own projects and by the house.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+<div class="stone dim"><div class="idx">PLOT Nº 003</div><svg class="flame" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40 c-6.4-6.8-9.2-11.8-9.2-17.2 0-5 3.2-9.2 9.2-14.8 6 5.6 9.2 9.8 9.2 14.8 0 5.4-2.8 10.4-9.2 17.2 Z" fill="#ff5a1f"/><circle cx="24" cy="29" r="3.4" fill="#16140f"/></svg><h3>Unmarked</h3><div class="req">AWAITING FIRST INTERMENT</div><p>Listing a token costs from 0.05 BNB and buys a stone, a class, and a permanent record.</p><div class="dod">DATE OF DEATH · AT INTERMENT</div></div>
+</div>
+<div class="hero-cta"><a class="btn ghost" href="/graveyard">Enter the Graveyard</a></div>
+</div>
+</section>
+
+<section style="padding-top:10px">
+<div class="wrap">
+<div class="sec-head"><div class="eng">Book of the Dead</div><h2>Ledger opens with <em>Load Nº 001</em></h2></div>
+<div class="ledger-wrap"><table class="ledger">
+<tr><th>Load</th><th>Burner</th><th>Token</th><th>Class</th><th>Amount burned</th><th>Points</th></tr>
+<tr class="empty"><td colspan="6">No entries yet. First burns are inscribed here when the Furnace lights.</td></tr>
+</table></div>
+</div>
+</section>
+
+<div class="wrap"><div class="facts">
+<div class="f"><div class="n">10,000,000,000</div><div class="t">$ASH supply</div></div>
+<div class="f"><div class="n">2,000,000,000</div><div class="t">Claim pool · 20%</div></div>
+<div class="f"><div class="n">10 / day</div><div class="t">Max scored tokens</div></div>
+<div class="f"><div class="n">2 pts</div><div class="t">Graveyard class burn</div></div>
+<div class="f"><div class="n">0.000168335</div><div class="t">BNB · extra burn call</div></div>
+<div class="f"><div class="n">0.05 BNB</div><div class="t">Listing, from</div></div>
+</div></div>
+
 <script>
-var CA='';
-var H=document.getElementById('history');
-var inp=document.getElementById('cmd');
-var blk=document.getElementById('blk');
-var panel=document.getElementById('panel');
-var rightPane=document.getElementById('right');
-var connected=false;
-var walletAddr='';
-var cmdHist=[];
-var histIdx=-1;
-var blockNum=281940211+Math.floor(Math.random()*9999);
-var busy=false;
-var isMobile=window.innerWidth<=640;
-var solPrice=168.42;
-var solDir=1;
-
-var ALL_CMDS=['bt.connect','bt.scan','bt.price','bt.signal','bt.whale','bt.swap','bt.dex','bt.snipe','bt.mempool','bt.news','bt.stake','bt.claim','bt.analytics','bt.tx','bt.top','bt.builder','bt.status','bt.buy','bt.launch','bt.relaunch','bt.orynth','bt.disconnect','bt.clear','clear','help'];
-
-window.addEventListener('resize',function(){isMobile=window.innerWidth<=640;});
-function sleep(ms){return new Promise(function(r){setTimeout(r,ms);})}
-function ts(){return new Date().toTimeString().slice(0,8)}
-function rand(a,b){return a+Math.random()*(b-a)}
-function rInt(a,b){return Math.floor(rand(a,b))}
-function pick(arr){return arr[rInt(0,arr.length)]}
-function fmtSol(n){return n>=1?'$'+n.toFixed(2):'$'+n.toFixed(6)}
-
-/* ── LIVE STATS ── */
-function updateClock(){
-  var t=ts();
-  document.getElementById('tb-time').textContent=t;
-  blockNum+=rInt(1,4);
-  var blkStr=blockNum.toLocaleString();
-  document.getElementById('bb-blk').textContent=blkStr;
-  var tps=(4200+rInt(0,1600)).toLocaleString();
-  document.getElementById('tb-tps').textContent=tps;
-  document.getElementById('idle-tps').textContent=tps;
-  document.getElementById('idle-blk').textContent=blkStr;
-}
-
-function updateSolPrice(){
-  solDir+=(Math.random()-.5)*.3;
-  solDir=Math.max(-1,Math.min(1,solDir));
-  solPrice+=solDir*(Math.random()*0.8);
-  solPrice=Math.max(140,Math.min(220,solPrice));
-  var el=document.getElementById('tb-sol');
-  var idleEl=document.getElementById('idle-sol');
-  var str='$'+solPrice.toFixed(2);
-  el.textContent=str;
-  if(idleEl)idleEl.textContent=str;
-}
-
-setInterval(updateClock,1500);
-setInterval(updateSolPrice,3000);
-updateClock();updateSolPrice();
-
-/* ── AUTO FEED ── */
-var FEED_EVENTS=[
-  function(){appendFeed('whale','[WHALE] 48,200 SOL moved — wallet 9xBk...7mQa → exchange')},
-  function(){appendFeed('alert','[SIGNAL] BONK breakout detected — vol +280% last 15min')},
-  function(){appendFeed('whale','[WHALE] 12,500,000 BONK purchased — Raydium pool')},
-  function(){appendFeed('sys','[NODE] slot '+blockNum.toLocaleString()+' — latency 12ms — validators 1,847')},
-  function(){appendFeed('alert','[SIGNAL] WIF momentum building — RSI 68 — watch closely')},
-  function(){appendFeed('whale','[WHALE] $2.1M USDC → SOL swap detected on Jupiter')},
-  function(){appendFeed('alert','[ALERT] $BLACKTOKEN relaunch incoming — watch orynth.dev')},
-  function(){appendFeed('sys','[RPC] cluster healthy — epoch '+Math.floor(blockNum/432000)+' — 62% complete')},
-  function(){appendFeed('alert','[SIGNAL] MEME accumulation phase — 840 new holders (1h)')},
-  function(){appendFeed('whale','[WHALE] top wallet 7xKp...mN3q active — 3 txs in 5min')},
-  function(){appendFeed('alert','[DEX] SOL/USDC Raydium pool — 24h vol +18% — $44.1M')},
-  function(){appendFeed('whale','[WHALE] 320 JTO unstaked — large validator exit')},
-  function(){appendFeed('alert','[$BLACK] 2.34M BLACKTOKEN purchased — Orynth.dev')},
-  function(){appendFeed('alert','[$BLACK] bonding curve now 2.38% — accumulation phase active')},
-  function(){appendFeed('whale','[WHALE] large $BLACKTOKEN buy detected — Orynth.dev')},
-];
-
-function appendFeed(type,text){
-  var d=document.createElement('div');
-  d.className='line '+type+' flash';
-  d.textContent=text;
-  H.appendChild(d);
-  H.scrollTop=H.scrollHeight;
-  setTimeout(function(){d.classList.remove('flash')},700);
-}
-
-function scheduleFeed(){
-  var delay=rInt(18000,38000);
-  setTimeout(function(){
-    if(FEED_EVENTS.length){pick(FEED_EVENTS)();}
-    scheduleFeed();
-  },delay);
-}
-
-/* ── TERMINAL CORE ── */
-function appendLine(cls,text){
-  var d=document.createElement('div');
-  d.className='line '+cls;
-  d.innerHTML=text;
-  H.appendChild(d);
-  H.scrollTop=H.scrollHeight;
-  return d;
-}
-
-async function typeLine(cls,text,delay){
-  var d=appendLine(cls,'');
-  var chars=Array.from(text);
-  for(var i=0;i<chars.length;i++){
-    d.textContent+=chars[i];
-    H.scrollTop=H.scrollHeight;
-    await sleep(delay||8);
+(function(){
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var now = new Date();
+    var next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()+1, 0,0,0);
+    var ms = next - now.getTime();
+    var h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000);
+    var c = document.getElementById('sealclock'); if(c) c.textContent = pad(h)+':'+pad(m)+':'+pad(s);
+    var u = document.getElementById('utcclock');
+    if(u) u.textContent = pad(now.getUTCHours())+':'+pad(now.getUTCMinutes())+':'+pad(now.getUTCSeconds())+' UTC';
   }
-  return d;
-}
-
-function setPanel(html,title,live){
-  panel.innerHTML=html;
-  document.getElementById('panel-title').textContent=title||'';
-  var lv=document.getElementById('panel-live');
-  if(live){lv.classList.add('on');}else{lv.classList.remove('on');}
-  if(isMobile){rightPane.classList.add('show');}
-  panel.scrollTop=0;
-}
-
-function blankPanel(title){
-  panel.innerHTML='';
-  document.getElementById('panel-title').textContent=title||'';
-  document.getElementById('panel-live').classList.remove('on');
-  if(isMobile){rightPane.classList.add('show');}
-}
-
-function closePanel(){
-  rightPane.classList.remove('show');
-}
-
-/* ── BOOT ── */
-async function boot(){
-  await sleep(200);
-  appendLine('dim','BLACKTOKEN TERMINAL v3.1');
-  await sleep(120);
-  appendLine('dim','initializing solana rpc connection...');
-  await sleep(300);
-  appendLine('g','\u2713 connected to mainnet-beta');
-  await sleep(120);
-  appendLine('dim','loading market feeds...');
-  await sleep(280);
-  appendLine('g','\u2713 feeds online — slot #'+blockNum.toLocaleString());
-  await sleep(120);
-  appendLine('y','\u26a0 $BLACKTOKEN is live — type \'bt.buy\' to acquire');
-  await sleep(100);
-  appendLine('dim','──────────────────────────────');
-  await sleep(100);
-  appendLine('muted','type \'help\' for commands or tap a button below');
-  inp.disabled=false;
-  inp.focus();
-  blk.classList.remove('off');
-  scheduleFeed();
-}
-
-/* ── COMMAND ROUTER ── */
-async function runCmd(raw){
-  if(busy)return;
-  busy=true;
-  blk.classList.add('off');
-  inp.disabled=true;
-  var cmd=raw.trim().toLowerCase();
-  appendLine('prompt','<span>BT&#9656;</span> '+raw);
-  if(cmd==='clear'||cmd==='bt.clear'){H.innerHTML='';}
-  else if(cmd==='help'){await cmdHelp();}
-  else if(cmd.startsWith('bt.connect')){await cmdConnect();}
-  else if(cmd.startsWith('bt.disconnect')){await cmdDisconnect();}
-  else if(cmd.startsWith('bt.scan')){await cmdScan();}
-  else if(cmd.startsWith('bt.price')){var tok=raw.split(' ').slice(1).join(' ')||'BLACKTOKEN';await cmdPrice(tok);}
-  else if(cmd.startsWith('bt.signal')){await cmdSignal();}
-  else if(cmd.startsWith('bt.whale')){await cmdWhale();}
-  else if(cmd.startsWith('bt.swap')){var p=raw.split(' ');await cmdSwap(p[1]||'SOL',p[2]||'BLACKTOKEN',p[3]||'1');}
-  else if(cmd.startsWith('bt.dex')){await cmdDex(raw.split(' ').slice(1).join(' '));}
-  else if(cmd.startsWith('bt.snipe')){await cmdSnipe();}
-  else if(cmd.startsWith('bt.mempool')){await cmdMempool();}
-  else if(cmd.startsWith('bt.news')){await cmdNews();}
-  else if(cmd.startsWith('bt.stake')){await cmdStake(raw.split(' ')[1]);}
-  else if(cmd.startsWith('bt.claim')){await cmdClaim();}
-  else if(cmd.startsWith('bt.analytics')){await cmdAnalytics();}
-  else if(cmd.startsWith('bt.tx')){await cmdTx();}
-  else if(cmd.startsWith('bt.top')){await cmdTop();}
-  else if(cmd.startsWith('bt.builder')){await cmdBuilder();}
-  else if(cmd.startsWith('bt.status')){await cmdStatus();}
-  else if(cmd.startsWith('bt.buy')){await cmdBuy();}
-  else if(cmd.startsWith('bt.launch')){await cmdLaunch();}
-  else if(cmd.startsWith('bt.relaunch')){await cmdRelaunch();}
-  else if(cmd.startsWith('bt.orynth')){await cmdOrynth();}
-  else{await cmdInvalid(raw);}
-  busy=false;
-  inp.disabled=false;
-  blk.classList.remove('off');
-  if(!isMobile||!rightPane.classList.contains('show'))inp.focus();
-}
-
-/* ── HELP ── */
-async function cmdHelp(){
-  await typeLine('g','\u2713 BLACKTOKEN TERMINAL // COMMANDS');
-  var cmds=[
-    ['bt.connect','connect phantom wallet'],
-    ['bt.scan','scan $BLACKTOKEN token'],
-    ['bt.price [token]','get token price'],
-    ['bt.signal','market signals & alerts'],
-    ['bt.whale','whale tracker'],
-    ['bt.swap [from] [to] [amt]','simulate swap'],
-    ['bt.dex [orynth]','dex pools & liquidity'],
-    ['bt.snipe','memecoin sniper'],
-    ['bt.mempool','live mempool feed'],
-    ['bt.news','alpha news feed'],
-    ['bt.stake [amt]','stake SOL simulation'],
-    ['bt.claim','claim staking rewards'],
-    ['bt.analytics','portfolio analytics'],
-    ['bt.tx','transaction history'],
-    ['bt.top','top movers'],
-    ['bt.builder','builder profile'],
-    ['bt.status','system status'],
-    ['bt.buy','buy $BLACKTOKEN'],
-    ['bt.launch','launch info'],
-    ['bt.relaunch','relaunch info & orynth.dev'],
-    ['bt.orynth','project info'],
-    ['clear','clear terminal'],
-  ];
-  setPanel(
-    '<div class="section-hdr">COMMANDS // REFERENCE</div>'+
-    cmds.map(function(c){return '<div class="sys-line" style="display:flex;gap:12px;justify-content:space-between"><span style="color:#00FF9C;white-space:nowrap">'+c[0]+'</span><span style="color:#333;text-align:right">'+c[1]+'</span></div>';}).join('')+
-    '<div class="sys-line y" style="margin-top:8px">\u21e5 TAB to autocomplete</div>',
-    'HELP // COMMANDS'
-  );
-}
-
-/* ── CONNECT ── */
-async function cmdConnect(){
-  if(connected){await typeLine('y','\u26a0 already connected: '+walletAddr);return;}
-  await typeLine('muted','requesting wallet approval...');await sleep(400);
-  await typeLine('muted','verifying signature...');await sleep(500);
-  var addrs=['7xKp...mN3q','9xBk...7mQa','4rTq...Pn2x','2mWz...Kk9v'];
-  walletAddr=pick(addrs);
-  connected=true;
-  document.getElementById('tb-wallet').textContent=walletAddr;
-  document.getElementById('tb-wallet').className='tb-val g';
-  await typeLine('g','\u2713 connected: '+walletAddr);
-  setPanel(
-    '<div class="section-hdr">WALLET // CONNECTED</div>'+
-    '<div class="scard buy-card">'+
-      '<div class="scard-h"><span class="name">PORTFOLIO</span><span class="tag g">LIVE</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>ADDRESS</span><span class="val">'+walletAddr+'</span></div>'+
-        '<div class="row"><span>SOL</span><span class="val g">'+rand(1.2,8.4).toFixed(3)+'</span></div>'+
-        '<div class="row"><span>$BLACKTOKEN</span><span class="val g">'+rInt(100000,9000000).toLocaleString()+'</span></div>'+
-        '<div class="row"><span>USDC</span><span class="val">'+(rand(10,800)).toFixed(2)+'</span></div>'+
-        '<div class="row"><span>NET WORTH</span><span class="val g">~$'+rInt(400,3200).toLocaleString()+'</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="sys-line g">\u2713 wallet synced</div>',
-    'WALLET // '+walletAddr
-  );
-}
-
-/* ── DISCONNECT ── */
-async function cmdDisconnect(){
-  if(!connected){await typeLine('y','\u26a0 no wallet connected');return;}
-  connected=false;walletAddr='';
-  document.getElementById('tb-wallet').textContent='DISCONNECTED';
-  document.getElementById('tb-wallet').className='tb-val r';
-  await typeLine('g','\u2713 wallet disconnected');
-}
-
-/* ── SCAN ── */
-async function cmdScan(){
-  blankPanel('SCAN // LOADING');
-  await typeLine('muted','fetching $BLACKTOKEN on-chain data...');await sleep(300);
-  await typeLine('muted','running contract analysis...');await sleep(380);
-  await typeLine('g','\u2713 scan complete');
-  var score=rInt(80,96);
-  setPanel(
-    '<div class="section-hdr">TOKEN SCAN // $BLACKTOKEN <span class="live-dot"></span></div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">PRICE</div><div class="astat-v g">$0.0537</div></div>'+
-      '<div class="astat"><div class="astat-l">MKT CAP</div><div class="astat-v y">$3.72K</div></div>'+
-      '<div class="astat"><div class="astat-l">SAFETY</div><div class="astat-v g">'+score+'/100</div></div>'+
-    '</div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">HOLDERS</div><div class="astat-v">'+rInt(7,18)+'</div></div>'+
-      '<div class="astat"><div class="astat-l">LIQUIDITY</div><div class="astat-v c">$296</div></div>'+
-      '<div class="astat"><div class="astat-l">24H VOL</div><div class="astat-v">$'+rInt(400,1200)+'</div></div>'+
-    '</div>'+
-    '<div class="scard">'+
-      '<div class="scard-h"><span class="name">SECURITY CHECKS</span><span class="tag g">PASSED</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>MINT AUTH</span><span class="val g">REVOKED</span></div>'+
-        '<div class="row"><span>FREEZE AUTH</span><span class="val g">REVOKED</span></div>'+
-        '<div class="row"><span>LP LOCKED</span><span class="val g">YES</span></div>'+
-        '<div class="row"><span>SUPPLY</span><span class="val">1,000,000,000</span></div>'+
-        '<div class="row"><span>CHAIN</span><span class="val g">SOLANA</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="pbar"><div class="pbar-fill" style="width:'+score+'%"></div></div>'+
-    '<div class="sys-line g">\u2713 $BLACKTOKEN — safety score '+score+'/100</div>'+
-    '<div class="sys-line y">\u26a0 early stage — DYOR</div>',
-    'SCAN // $BLACKTOKEN',true
-  );
-}
-
-/* ── PRICE ── */
-async function cmdPrice(token){
-  var t=token.toUpperCase();
-  blankPanel('PRICE // FETCHING');
-  await typeLine('muted','querying price oracle...');await sleep(300);
-  await typeLine('muted','aggregating dex sources...');await sleep(360);
-  var prices={
-    'SOL':['$'+solPrice.toFixed(2),'+4.2%','g','$3.8B'],
-    'BLACKTOKEN':['$0.0537','+18.1%','g','$8.7'],
-    'BONK':['$0.000020','+12.8%','g','$420M'],
-    'WIF':['$3.97','+7.3%','g','$210M'],
-    'JTO':['$2.01','-1.1%','r','$85M'],
-    'MEME':['$0.00800','+43.1%','g','$28M'],
-  };
-  var d=prices[t]||['$'+rand(0.001,0.1).toFixed(6),(Math.random()>.5?'+':'-')+(rand(1,20)).toFixed(1)+'%','y','---'];
-  await typeLine('g','\u2713 '+t+': '+d[0]+' ('+d[1]+')');
-  var gridItems=[
-    {l:'PRICE',v:d[0],c:d[2]},
-    {l:'24H CHG',v:d[1],c:d[2]},
-    {l:'MKT CAP',v:d[3],c:''},
-    {l:'SOURCE',v:'Jupiter',c:''},
-  ];
-  setPanel(
-    '<div class="section-hdr">PRICE // '+t+' <span class="live-dot"></span></div>'+
-    '<div class="price-grid">'+
-    gridItems.map(function(x){return '<div class="astat"><div class="astat-l">'+x.l+'</div><div class="astat-v '+(x.c||'')+'">'+x.v+'</div></div>';}).join('')+
-    '</div>'+
-    (t==='BLACKTOKEN'||t==='$BLACKTOKEN'?'<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 BUY $BLACKTOKEN</a>':'')+
-    '<div class="sys-line '+(d[2])+'">'+t+' '+d[0]+' // '+d[1]+'</div>'+
-    '<div class="sys-line y">\u26a0 not financial advice</div>',
-    'PRICE // '+t,true
-  );
-}
-
-/* ── SIGNAL ── */
-async function cmdSignal(){
-  blankPanel('SIGNAL // SCANNING');
-  await typeLine('muted','analyzing on-chain patterns...');await sleep(320);
-  await typeLine('muted','cross-referencing whale activity...');await sleep(380);
-  await typeLine('g','\u2713 6 active signals');
-  var sigs=[
-    {t:'$BLACKTOKEN',s:'STRONG BUY',d:'early entry — bonding curve <3%',c:'g'},
-    {t:'SOL',s:'BULLISH',d:'TPS 4.8K — validator count stable',c:'g'},
-    {t:'BONK',s:'WATCH',d:'vol +280% — RSI overextended',c:'y'},
-    {t:'WIF',s:'BULLISH',d:'momentum building — whales accumulating',c:'g'},
-    {t:'JTO',s:'BEARISH',d:'large staker exit — sell pressure',c:'r'},
-    {t:'MEME',s:'HOT',d:'viral play — explosive vol',c:'y'},
-  ];
-  setPanel(
-    '<div class="section-hdr">SIGNALS // LIVE <span class="live-dot"></span></div>'+
-    sigs.map(function(s){return '<div class="scard'+(s.t==='$BLACKTOKEN'?' buy-card':'')+'"><div class="scard-h"><span class="name">'+s.t+'</span><span class="tag '+s.c+'">'+s.s+'</span></div><div style="font-size:11px;color:#555;line-height:1.8">'+s.d+'</div></div>';}).join('')+
-    '<div class="sys-line y">\u26a0 signals are not financial advice</div>',
-    'SIGNALS // LIVE',true
-  );
-  await typeLine('g','\u2713 top signal: $BLACKTOKEN STRONG BUY');
-}
-
-/* ── WHALE ── */
-async function cmdWhale(){
-  blankPanel('WHALE // TRACKING');
-  await typeLine('muted','scanning large wallet movements...');await sleep(320);
-  await typeLine('muted','filtering transactions >$50K...');await sleep(380);
-  await typeLine('c','\u2713 whale activity detected');
-  var whales=[
-    {w:'9xBk...7mQa',action:'BUY $BLACKTOKEN',amt:'$12,400',time:'2m',c:'g'},
-    {w:'7xKp...mN3q',action:'BUY SOL',amt:'$840K',time:'4m',c:'g'},
-    {w:'3mQt...9Pz1',action:'SELL BONK',amt:'$210K',time:'8m',c:'r'},
-    {w:'5vRe...2Wn8',action:'STAKE SOL',amt:'$1.2M',time:'12m',c:'g'},
-    {w:'8kBr...4Lx7',action:'BUY WIF',amt:'$88K',time:'18m',c:'g'},
-    {w:'1nAq...7Yt3',action:'SWAP JTO\u2192SOL',amt:'$64K',time:'24m',c:'y'},
-  ];
-  var rows=whales.map(function(w){return '<tr><td class="c">'+w.w+'</td><td class="'+w.c+'">'+w.action+'</td><td class="'+w.c+'">'+w.amt+'</td><td style="opacity:.4">'+w.time+'</td></tr>';}).join('');
-  setPanel(
-    '<div class="section-hdr">WHALE TRACKER // LIVE <span class="live-dot"></span></div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">ACTIVE</div><div class="astat-v c">6</div></div>'+
-      '<div class="astat"><div class="astat-l">BUY VOL</div><div class="astat-v g">$2.1M</div></div>'+
-      '<div class="astat"><div class="astat-l">SELL VOL</div><div class="astat-v r">$210K</div></div>'+
-    '</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>WALLET</th><th>ACTION</th><th>VALUE</th><th>AGO</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div class="sys-line c">\u25cf net buy pressure — bullish flow</div>',
-    'WHALE // LIVE',true
-  );
-  await typeLine('c','\u2713 6 whales active — net BUY pressure');
-}
-
-/* ── SWAP ── */
-async function cmdSwap(from,to,amt){
-  var f=from.toUpperCase(),t=to.toUpperCase(),a=parseFloat(amt)||1;
-  blankPanel('SWAP // ROUTING');
-  await typeLine('muted','finding best route...');await sleep(300);
-  await typeLine('muted','calculating slippage...');await sleep(360);
-  var rate=t==='BLACKTOKEN'?18420:t==='SOL'?1/solPrice:rand(0.8,1.2);
-  var out=(a*rate);
-  var outStr=out>1000?out.toLocaleString(undefined,{maximumFractionDigits:0}):out.toFixed(4);
-  await typeLine('g','\u2713 route found: '+a+' '+f+' \u2192 '+outStr+' '+t);
-  setPanel(
-    '<div class="section-hdr">SWAP // JUPITER</div>'+
-    '<div class="swap-box">'+
-      '<div class="swap-row">'+
-        '<div class="swap-token"><div class="swap-token-sym">'+f+'</div><div class="swap-token-val">'+a+'</div></div>'+
-        '<div class="swap-arrow">\u21c4</div>'+
-        '<div class="swap-token"><div class="swap-token-sym">'+t+'</div><div class="swap-token-val">'+outStr+'</div></div>'+
-      '</div>'+
-      '<div class="swap-rate">rate: 1 '+f+' = '+rate.toFixed(4)+' '+t+' // slippage 0.5%</div>'+
-    '</div>'+
-    '<a href="'+(t==='BLACKTOKEN'?'https://orynth.dev/projects/blacktoken':'https://jup.ag/swap/'+f+'-'+t)+'" target="_blank" rel="noopener" class="buy-btn-large">\u25c9 '+(t==='BLACKTOKEN'?'BUY ON ORYNTH.DEV':'EXECUTE ON JUPITER')+'</a>'+
-    '<div class="sys-line y">\u26a0 simulation only — confirm on Jupiter</div>',
-    'SWAP // '+f+' \u2192 '+t
-  );
-}
-
-/* ── DEX ── */
-async function cmdDex(filter){
-  blankPanel('DEX // FETCHING');
-  await typeLine('muted','querying raydium, orca, jupiter...');await sleep(320);
-  await typeLine('muted','filtering $BLACKTOKEN pools...');await sleep(380);
-  await typeLine('g','\u2713 dex data loaded');
-  var pools=[
-    {dex:'Orynth.dev',pair:'$BLACK/SOL',liq:'$296',vol:'$8.7',fee:'0.3%',apr:'14.2%',active:true},
-    {dex:'Raydium',pair:'SOL/USDC',liq:'$44.1M',vol:'$8.2M',fee:'0.25%',apr:'22.4%',active:false},
-    {dex:'Orca',pair:'SOL/USDC',liq:'$28.7M',vol:'$5.1M',fee:'0.3%',apr:'18.8%',active:false},
-    {dex:'Jupiter',pair:'BONK/SOL',liq:'$12.4M',vol:'$3.4M',fee:'0.3%',apr:'31.2%',active:false},
-    {dex:'Orca',pair:'WIF/SOL',liq:'$8.2M',vol:'$2.1M',fee:'0.3%',apr:'28.4%',active:false},
-  ];
-  var filtered=filter&&filter.includes('orynth')?pools.filter(function(p){return p.active;}):pools;
-  var rows=filtered.map(function(p){
-    return '<tr><td class="'+(p.active?'g':'')+'">'+p.dex+'</td><td class="'+(p.active?'g':'')+'">'+p.pair+'</td><td>'+p.liq+'</td><td>'+p.vol+'</td><td>'+p.fee+'</td><td class="g">'+p.apr+'</td></tr>';
-  }).join('');
-  setPanel(
-    '<div class="section-hdr">DEX POOLS // SOLANA <span class="live-dot"></span></div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>DEX</th><th>PAIR</th><th>LIQ</th><th>VOL</th><th>FEE</th><th>APR</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div style="margin-top:6px">'+
-      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-sec" style="margin-top:10px">&#128640; BUY $BLACKTOKEN ON ORYNTH.DEV</a>'+
-      '<div class="sys-line y">\u26a0 APR estimated — bt.dex orynth to filter $BLACK pools</div>'+
-    '</div>',
-    'DEX // '+filtered.length+' POOLS',true
-  );
-}
-
-/* ── SNIPE ── */
-async function cmdSnipe(){
-  blankPanel('SNIPE // SCANNING');
-  await typeLine('muted','monitoring new token deployments...');await sleep(320);
-  await typeLine('muted','filtering pump.fun + orynth launches...');await sleep(380);
-  await typeLine('muted','running rug-pull checks...');await sleep(420);
-  await typeLine('y','\u26a0 7 new tokens detected');
-  var tokens=[
-    {name:'BLACKTOKEN',age:'LAUNCHED',liq:'$296',buyers:7,  holders:7,  score:88,cls:'g',verdict:'BUY'},
-    {name:'SOLCAT',    age:'4m',      liq:'$48K', buyers:142,holders:98, score:72,cls:'g',verdict:'WATCH'},
-    {name:'MOONBONK',  age:'12m',     liq:'$22K', buyers:84, holders:61, score:58,cls:'y',verdict:'RISKY'},
-    {name:'DEGEN420',  age:'18m',     liq:'$8K',  buyers:31, holders:28, score:28,cls:'r',verdict:'AVOID'},
-    {name:'SOLFROG',   age:'31m',     liq:'$120K',buyers:480,holders:310,score:84,cls:'g',verdict:'BUY'},
-    {name:'BLACKCAT',  age:'44m',     liq:'$65K', buyers:210,holders:188,score:77,cls:'g',verdict:'WATCH'},
-    {name:'RUGPULL999',age:'2m',      liq:'$3K',  buyers:12, holders:8,  score:5, cls:'r',verdict:'RUG'},
-  ];
-  var rows=tokens.map(function(t){
-    var name=t.name==='BLACKTOKEN'?'<span style="color:#00FF9C;font-weight:bold">'+t.name+'</span>':t.name;
-    return '<tr><td class="'+t.cls+'">'+name+'</td><td style="opacity:.5">'+t.age+'</td><td class="g">'+t.liq+'</td><td>'+t.buyers+'</td><td>'+t.holders+'</td><td class="'+t.cls+'">'+t.score+'</td><td class="'+t.cls+'">'+t.verdict+'</td></tr>';
-  }).join('');
-  setPanel(
-    '<div class="section-hdr">MEMECOIN SNIPER // LIVE <span class="live-dot"></span></div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">TOKENS</div><div class="astat-v y">7</div></div>'+
-      '<div class="astat"><div class="astat-l">SAFE</div><div class="astat-v g">4</div></div>'+
-      '<div class="astat"><div class="astat-l">AVOID</div><div class="astat-v r">2</div></div>'+
-    '</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TOKEN</th><th>AGE</th><th>LIQ</th><th>BUYERS</th><th>HOLDERS</th><th>SCORE</th><th>VERDICT</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div style="margin-top:8px">'+
-      '<div class="sys-line g">\u2713 $BLACKTOKEN — score 88/100 — early entry signal</div>'+
-      '<div class="sys-line r">\u2717 RUGPULL999 — LP only $3K — AVOID</div>'+
-      '<div class="sys-line y">\u26a0 all memecoins are high risk — DYOR</div>'+
-    '</div>',
-    'SNIPE // 7 TOKENS',true
-  );
-  await typeLine('g','\u2713 $BLACKTOKEN score: 88/100 — BUY signal');
-}
-
-/* ── MEMPOOL ── */
-async function cmdMempool(){
-  blankPanel('MEMPOOL // LOADING');
-  await typeLine('muted','connecting to mempool relay...');await sleep(300);
-  await typeLine('muted','filtering pending instructions...');await sleep(380);
-  await typeLine('c','\u2713 12 pending transactions');
-  var txs=[
-    {type:'SWAP',from:'SOL',to:'$BLACKTOKEN',amt:'1 SOL',fee:'0.000005',pri:'HIGH',age:'0.3s'},
-    {type:'SWAP',from:'SOL',to:'BONK',    amt:'2.4 SOL',fee:'0.000005',pri:'HIGH',age:'0.5s'},
-    {type:'SWAP',from:'USDC',to:'WIF',    amt:'$800',   fee:'0.000004',pri:'MED', age:'0.9s'},
-    {type:'STAKE',from:'SOL',to:'mSOL',   amt:'50 SOL', fee:'0.000003',pri:'MED', age:'1.1s'},
-    {type:'NFT', from:'???',to:'SOL',     amt:'4.2 SOL',fee:'0.000012',pri:'HIGH',age:'1.4s'},
-    {type:'SWAP',from:'JTO',to:'SOL',     amt:'1,000',  fee:'0.000004',pri:'LOW', age:'2.1s'},
-    {type:'SWAP',from:'SOL',to:'$BLACKTOKEN',amt:'0.5 SOL',fee:'0.000005',pri:'MED',age:'2.8s'},
-  ];
-  var rows=txs.map(function(t){
-    var pc=t.pri==='HIGH'?'g':t.pri==='MED'?'y':'dim';
-    var isBlack=t.to==='$BLACKTOKEN';
-    return '<tr><td class="g">'+t.type+'</td><td>'+t.from+' \u2192 '+(isBlack?'<span style="color:#00FF9C">'+t.to+'</span>':t.to)+'</td><td>'+t.amt+'</td><td class="'+pc+'">'+t.pri+'</td><td style="opacity:.4">'+t.age+'</td></tr>';
-  }).join('');
-  setPanel(
-    '<div class="section-hdr">MEMPOOL // LIVE FEED <span class="live-dot"></span></div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">PENDING</div><div class="astat-v c">12</div></div>'+
-      '<div class="astat"><div class="astat-l">$BLACK BUYS</div><div class="astat-v g">2</div></div>'+
-      '<div class="astat"><div class="astat-l">AVG FEE</div><div class="astat-v y">0.000005</div></div>'+
-    '</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TYPE</th><th>PAIR</th><th>AMT</th><th>PRI</th><th>AGE</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div class="sys-line c">\u25cf 2 $BLACKTOKEN buys in mempool</div>',
-    'MEMPOOL // LIVE',true
-  );
-  await typeLine('c','\u2713 12 pending — 2 $BLACKTOKEN buys detected');
-}
-
-/* ── NEWS ── */
-async function cmdNews(){
-  blankPanel('NEWS // FETCHING');
-  await typeLine('muted','scraping solana alpha feeds...');await sleep(320);
-  await typeLine('muted','parsing twitter / x signals...');await sleep(380);
-  await typeLine('g','\u2713 7 news items loaded');
-  var items=[
-    {tag:'$BLACK',text:'$BLACKTOKEN RELAUNCH on Orynth.dev — old contract deprecated, new CA TBA',t:'1h',cls:'g'},
-    {tag:'SOLANA',text:'Solana hits 4,800 TPS — network congestion easing after peak period',t:'2h',cls:'g'},
-    {tag:'JUPITER',text:'Jupiter v6 aggregator now handling 40% of all Solana DEX volume',t:'3h',cls:'g'},
-    {tag:'BONK',text:'BONK burns 500B tokens in community vote — supply shock incoming',t:'4h',cls:'y'},
-    {tag:'DeFi',text:'Total Solana DeFi TVL crosses $8B — new all-time high',t:'5h',cls:'g'},
-    {tag:'NFT',text:'Tensor marketplace volume up 22% — NFT liquidity returning',t:'6h',cls:'y'},
-    {tag:'MACRO',text:'BTC consolidation above $88K — altcoin season indicators building',t:'8h',cls:'y'},
-  ];
-  var rows=items.map(function(n){
-    return '<div class="scard'+(n.tag==='$BLACK'?' buy-card':'')+'"><div class="scard-h"><span class="tag '+n.cls+'">'+n.tag+'</span><span style="opacity:.3;font-size:9px">'+n.t+' ago</span></div><div style="font-size:11px;color:#bbb;line-height:1.8">'+n.text+'</div></div>';
-  }).join('');
-  setPanel(
-    '<div class="section-hdr">ALPHA // NEWS FEED <span class="live-dot"></span></div>'+
-    rows+
-    '<div class="sys-line y">\u26a0 DYOR — not financial advice</div>',
-    'NEWS // 7 ITEMS',true
-  );
-  await typeLine('g','\u2713 7 items — $BLACKTOKEN launch featured');
-}
-
-/* ── STAKE ── */
-async function cmdStake(amount){
-  var amt=parseFloat(amount)||100;
-  blankPanel('STAKE // INITIALIZING');
-  if(!connected){await typeLine('y','\u26a0 bt.connect required');return;}
-  await typeLine('muted','connecting to validator pool...');await sleep(300);
-  await typeLine('muted','calculating APY...');await sleep(350);
-  await typeLine('muted','broadcasting stake instruction...');await sleep(400);
-  await typeLine('g','\u2713 stake submitted: '+amt+' SOL');
-  setPanel(
-    '<div class="section-hdr">STAKING // MARINADE</div>'+
-    '<div class="scard">'+
-      '<div class="scard-h"><span class="name">STAKE RECEIPT</span><span class="tag g">SUBMITTED</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>AMOUNT</span><span class="val g">'+amt+' SOL</span></div>'+
-        '<div class="row"><span>RECEIVED</span><span class="val g">'+(amt*0.997).toFixed(3)+' mSOL</span></div>'+
-        '<div class="row"><span>APY</span><span class="val g">7.8%</span></div>'+
-        '<div class="row"><span>DAILY EARN</span><span class="val g">'+(amt*0.078/365).toFixed(6)+' SOL/day</span></div>'+
-        '<div class="row"><span>PROTOCOL</span><span class="val">Marinade Finance</span></div>'+
-        '<div class="row"><span>UNBOND</span><span class="val y">~2-3 days</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="sys-line g">\u2713 staking active — earning 7.8% APY</div>',
-    'STAKE // ACTIVE'
-  );
-}
-
-/* ── CLAIM ── */
-async function cmdClaim(){
-  blankPanel('CLAIM // CALCULATING');
-  if(!connected){await typeLine('y','\u26a0 bt.connect required');return;}
-  await typeLine('muted','scanning reward epochs...');await sleep(300);
-  await typeLine('muted','aggregating pending rewards...');await sleep(380);
-  var r=(rand(0.01,0.08)).toFixed(6);
-  await typeLine('g','\u2713 '+r+' SOL claimable');
-  setPanel(
-    '<div class="section-hdr">CLAIM // REWARDS</div>'+
-    '<div class="scard">'+
-      '<div class="scard-h"><span class="name">STAKING REWARDS</span><span class="tag g">CLAIMABLE</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>PENDING</span><span class="val g">'+r+' SOL</span></div>'+
-        '<div class="row"><span>USD VALUE</span><span class="val g">~$'+(parseFloat(r)*solPrice).toFixed(2)+'</span></div>'+
-        '<div class="row"><span>EPOCHS</span><span class="val">'+rInt(3,8)+'</span></div>'+
-        '<div class="row"><span>PROTOCOL</span><span class="val">Marinade Finance</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="sys-line g">\u2713 rewards claimed — '+r+' SOL \u2192 wallet</div>',
-    'CLAIM // COMPLETE'
-  );
-}
-
-/* ── ANALYTICS ── */
-async function cmdAnalytics(){
-  blankPanel('ANALYTICS // RENDERING');
-  await typeLine('muted','fetching 30d portfolio history...');await sleep(300);
-  await typeLine('muted','computing sharpe ratio...');await sleep(360);
-  await typeLine('g','\u2713 analytics ready');
-  setPanel(
-    '<div class="section-hdr">PORTFOLIO // 30D</div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">TOTAL</div><div class="astat-v g">$'+rInt(3800,5000).toLocaleString()+'</div></div>'+
-      '<div class="astat"><div class="astat-l">30D CHG</div><div class="astat-v g">+18.4%</div></div>'+
-      '<div class="astat"><div class="astat-l">BEST</div><div class="astat-v y">$BLACK</div></div>'+
-    '</div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">STAKED</div><div class="astat-v">12.84 SOL</div></div>'+
-      '<div class="astat"><div class="astat-l">PENDING</div><div class="astat-v g">0.042 SOL</div></div>'+
-      '<div class="astat"><div class="astat-l">SHARPE</div><div class="astat-v g">1.84</div></div>'+
-    '</div>'+
-    '<div class="chart-wrap"><div class="chart-lbl">PORTFOLIO VALUE // 30 DAYS</div><canvas id="cv"></canvas></div>'+
-    '<div style="margin-top:8px">'+
-      '<div class="sys-line g">\u2713 $BLACKTOKEN: best performer +18.1%</div>'+
-      '<div class="sys-line y">\u26a0 past performance \u2260 future results</div>'+
-    '</div>',
-    'ANALYTICS // READY'
-  );
-  setTimeout(drawChart,50);
-}
-
-/* ── TX ── */
-async function cmdTx(){
-  blankPanel('TRANSACTIONS');
-  if(!connected){await typeLine('y','\u26a0 bt.connect required');return;}
-  await typeLine('muted','fetching recent tx history...');await sleep(320);
-  await typeLine('g','\u2713 9 transactions loaded');
-  var txs=[
-    {type:'BUY',  from:'SOL', to:'$BLACKTOKEN',amt:'+2,340,000',time:'3h',  s:'g',dex:'Orynth.dev'},
-    {type:'SWAP',  from:'SOL', to:'BONK',  amt:'+4,200,000',time:'2m',  s:'g',dex:'Raydium'},
-    {type:'STAKE', from:'SOL', to:'mSOL',  amt:'-12.000',   time:'14m', s:'g',dex:'Marinade'},
-    {type:'RECV',  from:'???', to:'SOL',   amt:'+3.500',    time:'1h',  s:'g',dex:'Transfer'},
-    {type:'SWAP',  from:'WIF', to:'SOL',   amt:'+0.842',    time:'3h',  s:'g',dex:'Jupiter'},
-    {type:'SEND',  from:'SOL', to:'???',   amt:'-0.500',    time:'5h',  s:'y',dex:'Transfer'},
-    {type:'CLAIM', from:'mSOL',to:'SOL',   amt:'+0.034',    time:'1d',  s:'g',dex:'Marinade'},
-    {type:'SWAP',  from:'SOL', to:'JTO',   amt:'+320.00',   time:'2d',  s:'g',dex:'Orca'},
-    {type:'FAIL',  from:'SOL', to:'MEME',  amt:'0',         time:'2d',  s:'r',dex:'Raydium'},
-  ];
-  var rows=txs.map(function(t){
-    return '<tr><td class="'+t.s+'">'+t.type+'</td><td>'+t.from+' \u2192 '+t.to+'</td><td class="'+t.s+'">'+t.amt+'</td><td>'+t.dex+'</td><td style="opacity:.4">'+t.time+'</td></tr>';
-  }).join('');
-  setPanel(
-    '<div class="section-hdr">TX HISTORY // '+walletAddr+'</div>'+
-    '<div class="arow">'+
-      '<div class="astat"><div class="astat-l">TOTAL</div><div class="astat-v">9</div></div>'+
-      '<div class="astat"><div class="astat-l">OK</div><div class="astat-v g">8</div></div>'+
-      '<div class="astat"><div class="astat-l">FAILED</div><div class="astat-v r">1</div></div>'+
-    '</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TYPE</th><th>PAIR</th><th>AMT</th><th>DEX</th><th>WHEN</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div class="sys-line g">\u2713 $BLACKTOKEN purchase — 2,340,000 tokens</div>'+
-    '<div class="sys-line r">\u2717 1 failed tx — slippage exceeded</div>',
-    'TXS // HISTORY'
-  );
-  await typeLine('g','\u2713 9 txs — $BLACKTOKEN held in wallet');
-}
-
-/* ── TOP ── */
-async function cmdTop(){
-  blankPanel('TOP MOVERS // LOADING');
-  await typeLine('muted','sorting by 24h performance...');await sleep(340);
-  await typeLine('g','\u2713 market data loaded');
-  var g=[
-    {s:'MEME',c:'+43.1%',p:'$0.00800',v:'$28M'},
-    {s:'BLACKTOKEN',c:'+18.1%',p:'$0.0537',v:'$8.7'},
-    {s:'BONK',c:'+12.8%',p:'$0.000020',v:'$420M'},
-    {s:'WIF', c:'+7.3%', p:'$3.97',v:'$210M'},
-    {s:'SOL', c:'+4.2%', p:'$'+solPrice.toFixed(2),v:'$3.8B'},
-  ];
-  var l=[
-    {s:'ORCA',c:'-3.2%',p:'$4.21',v:'$32M'},
-    {s:'JTO', c:'-1.1%',p:'$2.01',v:'$85M'},
-    {s:'PYTH',c:'-0.4%',p:'$0.361',v:'$62M'},
-  ];
-  var gr=g.map(function(t){
-    var isBlack=t.s==='BLACKTOKEN';
-    return '<tr><td class="g">'+(isBlack?'<span style="font-weight:bold">'+t.s+'</span>':t.s)+'</td><td class="g">'+t.c+'</td><td>'+t.p+'</td><td>'+t.v+'</td></tr>';
-  }).join('');
-  var lr=l.map(function(t){return '<tr><td class="r">'+t.s+'</td><td class="r">'+t.c+'</td><td>'+t.p+'</td><td>'+t.v+'</td></tr>';}).join('');
-  setPanel(
-    '<div class="section-hdr">TOP GAINERS // 24H</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TOKEN</th><th>24H</th><th>PRICE</th><th>VOL</th></tr></thead><tbody>'+gr+'</tbody></table></div>'+
-    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-sec" style="margin:10px 0">&#9670; BUY $BLACKTOKEN +18.1%</a>'+
-    '<div class="section-hdr" style="margin-top:4px">TOP LOSERS // 24H</div>'+
-    '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>TOKEN</th><th>24H</th><th>PRICE</th><th>VOL</th></tr></thead><tbody>'+lr+'</tbody></table></div>'+
-    '<div class="sys-line y" style="margin-top:8px">\u26a0 not financial advice — DYOR</div>',
-    'MOVERS // SOLANA'
-  );
-  await typeLine('g','\u2713 top: MEME +43.1%  $BLACKTOKEN +18.1%  BONK +12.8%');
-}
-
-/* ── BUILDER ── */
-async function cmdBuilder(){
-  blankPanel('BUILDER // LOADING');
-  await typeLine('muted','resolving x.com/Blacktokenfun...');await sleep(280);
-  await typeLine('g','\u2713 builder profile loaded');
-  setPanel(
-    '<div class="section-hdr">BUILDER // $BLACKTOKEN</div>'+
-    '<img src="https://raw.githubusercontent.com/yusufsafary/Blacktoken/main/banner.jpg" alt="$BLACKTOKEN" style="width:100%;display:block;margin-bottom:10px;border:1px solid #0d0d0d" onerror="this.style.display=\'none\'">'+
-    '<div class="follow-card">'+
-      '<div class="follow-avatar">&#9760;</div>'+
-      '<div class="follow-name">$BLACKTOKEN</div>'+
-      '<div class="follow-handle">@Blacktokenfun</div>'+
-      '<div class="follow-bio">'+
-        '<span style="color:#00FF9C">[SYS]</span> solana memecoin — relaunching on Orynth.dev<br>'+
-        '<span style="color:#777">[LOG]</span> hacker terminal for degens<br>'+
-        '<span style="color:#777">[RUN]</span> signals \u2022 dex \u2022 whale \u2022 snipe<br>'+
-        '<span style="color:#00FF9C">[OK] &nbsp;</span> blacktoken.fun'+
-      '</div>'+
-      '<a class="follow-btn" href="https://x.com/Blacktokenfun" target="_blank" rel="noopener">&#10021; FOLLOW ON X</a>'+
-      '<div class="follow-stats">'+
-        '<div class="follow-stat"><div class="follow-stat-v" style="color:#00FF9C">SOL</div><div class="follow-stat-l">CHAIN</div></div>'+
-        '<div class="follow-stat"><div class="follow-stat-v" style="color:#00FF9C">LIVE</div><div class="follow-stat-l">STATUS</div></div>'+
-        '<div class="follow-stat"><div class="follow-stat-v">DEV</div><div class="follow-stat-l">ROLE</div></div>'+
-      '</div>'+
-    '</div>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
-      '<a href="https://x.com/Blacktokenfun" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#10021; FOLLOW ON X</a>'+
-      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #00FF9C44;color:#00FF9C;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#9670; BUY $BLACKTOKEN</a>'+
-      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;border:1px solid #FFD60A33;color:#FFD60A;font-family:\'Courier New\',monospace;font-size:10px;padding:10px;text-decoration:none;letter-spacing:.08em;white-space:nowrap;min-width:120px;transition:all .15s">&#128640; ORYNTH.DEV</a>'+
-    '</div>',
-    'BUILDER // @Blacktokenfun'
-  );
-  await typeLine('g','\u2713 @Blacktokenfun — BLACKTOKEN terminal');
-}
-
-/* ── STATUS ── */
-async function cmdStatus(){
-  blankPanel('STATUS // QUERYING');
-  await typeLine('muted','pinging rpc nodes...');await sleep(300);
-  await typeLine('g','\u2713 all systems operational');
-  setPanel(
-    '<div class="section-hdr">SYSTEM STATUS</div>'+
-    '<div class="scard">'+
-      '<div class="scard-h"><span class="name">NODE HEALTH</span><span class="tag g">OPERATIONAL</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>NETWORK</span><span class="val g">SOLANA MAINNET</span></div>'+
-        '<div class="row"><span>CLUSTER</span><span class="val">mainnet-beta</span></div>'+
-        '<div class="row"><span>TPS</span><span class="val g">'+(4200+rInt(0,1200)).toLocaleString()+'</span></div>'+
-        '<div class="row"><span>SLOT</span><span class="val">#'+blockNum.toLocaleString()+'</span></div>'+
-        '<div class="row"><span>EPOCH</span><span class="val">'+Math.floor(blockNum/432000)+'</span></div>'+
-        '<div class="row"><span>VALIDATORS</span><span class="val">1,847</span></div>'+
-        '<div class="row"><span>SOL PRICE</span><span class="val g">$'+solPrice.toFixed(2)+'</span></div>'+
-        '<div class="row"><span>RPC LATENCY</span><span class="val g">'+rInt(8,28)+'ms</span></div>'+
-        '<div class="row"><span>TERMINAL</span><span class="val g">v3.1 ONLINE</span></div>'+
-        '<div class="row"><span>WALLET</span><span class="val '+(connected?'g':'r')+'">'+(connected?walletAddr:'DISCONNECTED')+'</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="scard buy-card">'+
-      '<div class="scard-h"><span class="name">$BLACKTOKEN</span><span class="tag g">LIVE</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>PRICE</span><span class="val g">$0.0537</span></div>'+
-        '<div class="row"><span>MKT CAP</span><span class="val y">$3.72K</span></div>'+
-        '<div class="row"><span>STATUS</span><span class="val g">RELAUNCH // ORYNTH.DEV</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<div class="sys-line g">\u2713 all systems nominal — uptime 99.98%</div>'+
-    '<div class="sys-line g">\u2713 $BLACKTOKEN terminal: ONLINE</div>',
-    'STATUS // OK'
-  );
-}
-
-/* ── BUY ── */
-async function cmdBuy(){
-  blankPanel('BUY // LOADING');
-  await typeLine('muted','fetching buy options...');await sleep(300);
-  await typeLine('muted','loading swap routes...');await sleep(360);
-  await typeLine('g','\u2713 buy options ready');
-  setPanel(
-    '<div class="section-hdr">BUY $BLACKTOKEN</div>'+
-    '<div class="scard buy-card">'+
-      '<div class="scard-h"><span class="name">$BLACKTOKEN</span><span class="tag g">LIVE</span></div>'+
-      '<div class="scard-body">'+
-        '<div class="row"><span>PRICE</span><span class="val g">$0.0537</span></div>'+
-        '<div class="row"><span>MKT CAP</span><span class="val y">$3.72K</span></div>'+
-        '<div class="row"><span>PLATFORM</span><span class="val g">ORYNTH.DEV</span></div>'+
-      '</div>'+
-    '</div>'+
-    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">&#128640; BUY ON ORYNTH.DEV</a>'+
-    
-    '<div class="sys-line y">\u26a0 high risk — early stage — DYOR</div>',
-    'BUY // $BLACKTOKEN'
-  );
-  await typeLine('g','\u2713 buy options loaded');
-}
-
-/* ── LAUNCH ── */
-async function cmdLaunch(){
-  blankPanel('LAUNCH // LOADING');
-  await typeLine('muted','fetching launch data...');await sleep(300);
-  await typeLine('y','\u26a0 $BLACKTOKEN relaunching on Orynth.dev');
-  var pct=2.38;
-  setPanel(
-    '<div class="section-hdr">LAUNCH INFO // $BLACKTOKEN</div>'+
-    '<div class="launch-card">'+
-      '<div class="launch-logo">&#9760;</div>'+
-      '<div class="launch-title">$BLACKTOKEN</div>'+
-      '<div class="launch-sub">SOLANA MEMECOIN // RELAUNCHING ON ORYNTH.DEV</div>'+
-      '<div style="display:flex;gap:10px;margin-bottom:10px">'+
-        '<div class="launch-stat"><div class="launch-stat-v">'+pct+'%</div><div class="launch-stat-l">BONDING</div></div>'+
-        '<div class="launch-stat"><div class="launch-stat-v">$296</div><div class="launch-stat-l">LIQ</div></div>'+
-        '<div class="launch-stat"><div class="launch-stat-v">7</div><div class="launch-stat-l">HOLDERS</div></div>'+
-        '<div class="launch-stat"><div class="launch-stat-v" style="color:#FFD60A">RELAUNCH</div><div class="launch-stat-l">STATUS</div></div>'+
-      '</div>'+
-      '<div class="bonding-bar"><div class="bonding-fill" style="width:0%;background:#FFD60A"></div></div>'+
-      '<div style="font-size:9px;color:#FFD60A88;text-align:center;margin-top:4px">OLD CONTRACT DEPRECATED — NEW LAUNCH ON ORYNTH.DEV</div>'+
-    '</div>'+
-    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large">&#128640; LAUNCH ON ORYNTH</a>'+
-    '<div class="sys-line y">\u26a0 early stage — get in early</div>',
-    'LAUNCH // $BLACKTOKEN'
-  );
-  await typeLine('g','\u2713 bonding curve '+pct+'% — early entry window open');
-}
-
-
-/* ── RELAUNCH — dedicated relaunch info page ── */
-async function cmdRelaunch(){
-  blankPanel('RELAUNCH // LOADING');
-  await typeLine('muted','fetching relaunch data...');await sleep(300);
-  await typeLine('y','⚠ $BLACKTOKEN v1 deprecated — relaunch in progress');await sleep(200);
-  setPanel(
-    '<div class="section-hdr">RELAUNCH // $BLACKTOKEN <span class="live-dot"></span></div>'+
-    '<div style="padding:0 2px">'+
-      '<div class="arow"><div class="arow-l">STATUS</div><div class="arow-v y">RELAUNCH PENDING</div></div>'+
-      '<div class="arow"><div class="arow-l">NEW PLATFORM</div><div class="arow-v g">ORYNTH.DEV</div></div>'+
-      '<div class="arow"><div class="arow-l">OLD CONTRACT</div><div class="arow-v" style="color:#ff4444">DEPRECATED</div></div>'+
-      '<div class="arow"><div class="arow-l">NEW CONTRACT</div><div class="arow-v" style="color:#555">TBA</div></div>'+
-      '<div class="arow"><div class="arow-l">CHAIN</div><div class="arow-v">SOLANA</div></div>'+
-    '</div>'+
-    '<div class="sys-line" style="margin:14px 0 8px;border-color:#FFD60A33;color:#FFD60A88;font-size:9px;letter-spacing:.12em">'+
-      '⚠ DO NOT BUY OLD CONTRACT — WAIT FOR OFFICIAL RELAUNCH ON ORYNTH.DEV'+
-    '</div>'+
-    '<div style="margin-top:6px;font-size:9px;color:#333;letter-spacing:.1em;text-align:center;padding:0 8px">'+
-      'Follow <span style="color:#00FF9C">@blacktoken</span> for relaunch announcement'+
-    '</div>'+
-    '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="buy-btn-large" style="margin-top:14px">&#9670; VIEW ON ORYNTH.DEV</a>',
-    'RELAUNCH // $BLACKTOKEN'
-  );
-  await typeLine('g','✓ monitor orynth.dev for new contract address');
-}
-
-/* ── ORYNTH — hidden badge page ── */
-async function cmdOrynth(){
-  blankPanel('ORYNTH // LOADING');
-  await typeLine('muted','resolving orynth.dev...');await sleep(280);
-  await typeLine('g','\u2713 project listing found');
-  setPanel(
-    '<div class="section-hdr">FEATURED ON ORYNTH</div>'+
-    '<div class="orynth-page">'+
-      '<div class="orynth-title">PROJECT RECOGNITION</div>'+
-      '<div class="orynth-badge-wrap">'+
-        '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener">'+
-          '<img src="https://orynth.dev/api/badge/blacktoken?theme=light&style=default" alt="Featured on Orynth" width="260" height="80" style="display:block;max-width:100%;height:auto">'+
-        '</a>'+
-      '</div>'+
-      '<div class="orynth-divider"></div>'+
-      '<div class="orynth-note">$BLACKTOKEN is featured on Orynth.dev</div>'+
-      '<a href="https://orynth.dev/projects/blacktoken" target="_blank" rel="noopener" class="orynth-link">VIEW ON ORYNTH \u2192</a>'+
-    '</div>',
-    'ORYNTH // BLACKTOKEN'
-  );
-  await typeLine('muted','[INFO] featured on orynth.dev/projects/blacktoken');
-}
-
-/* ── INVALID ── */
-async function cmdInvalid(cmd){
-  await typeLine('r','\u2717 unknown: \''+cmd+'\'');
-  await typeLine('muted',"type 'help' or TAB to autocomplete");
-}
-
-/* ── CHART ── */
-function drawChart(){
-  var canvas=document.getElementById('cv');if(!canvas)return;
-  var W=canvas.parentElement.clientWidth-22||300;var H2=100;
-  canvas.width=W;canvas.height=H2;
-  var ctx=canvas.getContext('2d');
-  ctx.clearRect(0,0,W,H2);
-  var pts=30;var base=3200;var data=[];
-  for(var i=0;i<pts;i++){base+=(Math.random()-.38)*130;data.push(Math.max(2000,base));}
-  data[pts-1]=4230;
-  var mn=Math.min.apply(null,data)-80;var mx=Math.max.apply(null,data)+80;
-  var toY=function(v){return H2-8-((v-mn)/(mx-mn))*(H2-16);};
-  var toX=function(i){return (i/(pts-1))*W;};
-  ctx.strokeStyle='#0d0d0d';ctx.lineWidth=1;
-  for(var g2=0;g2<4;g2++){var gy=8+(g2/3)*(H2-16);ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();}
-  var grad=ctx.createLinearGradient(0,0,0,H2);
-  grad.addColorStop(0,'rgba(0,255,156,0.15)');grad.addColorStop(1,'rgba(0,255,156,0)');
-  ctx.beginPath();
-  data.forEach(function(v,i){var x=toX(i),y=toY(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
-  ctx.lineTo(W,H2);ctx.lineTo(0,H2);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
-  ctx.strokeStyle='#00FF9C';ctx.lineWidth=1.5;ctx.beginPath();
-  data.forEach(function(v,i){var x=toX(i),y=toY(v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});
-  ctx.stroke();
-  ctx.fillStyle='#00FF9C';ctx.beginPath();ctx.arc(toX(pts-1),toY(data[pts-1]),3,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='8px Courier New';
-  ctx.fillText('$'+Math.round(mn+80).toLocaleString(),2,H2-2);
-  ctx.fillText('$'+Math.round(mx-80).toLocaleString(),2,14);
-}
-
-/* ── INPUT ── */
-inp.addEventListener('keydown',function(e){
-  if(e.key==='Tab'){
-    e.preventDefault();
-    var val=inp.value.trim().toLowerCase();if(!val)return;
-    var match=ALL_CMDS.filter(function(c){return c.startsWith(val);});
-    if(match.length===1){inp.value=match[0]+' ';}
-    else if(match.length>1){appendLine('dim','  '+match.join('   '));}
-    return;
-  }
-  if(e.key==='Enter'){
-    var c=inp.value.trim();if(!c)return;
-    inp.value='';
-    if(cmdHist[0]!==c)cmdHist.unshift(c);
-    if(cmdHist.length>50)cmdHist.pop();
-    histIdx=-1;runCmd(c);
-  }
-  if(e.key==='ArrowUp'){e.preventDefault();if(histIdx<cmdHist.length-1){histIdx++;inp.value=cmdHist[histIdx];}}
-  if(e.key==='ArrowDown'){e.preventDefault();if(histIdx>0){histIdx--;inp.value=cmdHist[histIdx];}else{histIdx=-1;inp.value='';}}
-});
-
-function autoExec(cmd){
-  if(busy)return;
-  if(isMobile&&rightPane.classList.contains('show')){closePanel();setTimeout(function(){_exec(cmd);},150);}
-  else _exec(cmd);
-}
-function _exec(cmd){
-  inp.value=cmd;
-  setTimeout(function(){var c=inp.value;inp.value='';if(cmdHist[0]!==c)cmdHist.unshift(c);histIdx=-1;runCmd(c);},80);
-}
-
-document.getElementById('history').addEventListener('click',function(){if(!busy)inp.focus();});
-window.addEventListener('resize',function(){var cv=document.getElementById('cv');if(cv)drawChart();});
-
-boot();
+  tick(); setInterval(tick, 1000);
+  var cb = document.getElementById('copybtn'), cp = document.getElementById('agentprompt');
+  if(cb && cp){ cb.addEventListener('click', function(){
+    if(navigator.clipboard) navigator.clipboard.writeText(cp.textContent);
+    cb.textContent = 'Copied'; setTimeout(function(){ cb.textContent = 'Copy'; }, 1600);
+  }); }
+})();
 </script>
+
+<script>
+(function(){
+  var cv = document.getElementById('embers'); if(!cv) return;
+  var ctx = cv.getContext('2d'), W, H, parts = [], DPR = Math.min(2, window.devicePixelRatio || 1);
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n = Math.max(24, Math.min(90, Math.floor(W * H / 16000)));
+    parts = [];
+    for(var i=0;i<n;i++) parts.push(spawn(true));
+  }
+  function spawn(any){
+    return { x: Math.random()*W, y: any ? Math.random()*H : H + 6,
+      r: .7 + Math.random()*2.1, vy: .25 + Math.random()*.85, sway: Math.random()*6.28,
+      sp: .008 + Math.random()*.02, a: .25 + Math.random()*.6, hue: Math.random() };
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p = parts[i];
+      p.y -= p.vy; p.sway += p.sp; p.x += Math.sin(p.sway)*.35;
+      if(p.y < -8) parts[i] = p = spawn(false);
+      var fl = .55 + .45*Math.sin(p.sway*3.1);
+      ctx.beginPath();
+      ctx.fillStyle = p.hue < .78 ? 'rgba(255,90,31,'+(p.a*fl).toFixed(3)+')'
+                                   : 'rgba(233,200,150,'+(p.a*fl*.8).toFixed(3)+')';
+      ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  size(); window.addEventListener('resize', size); frame();
+})();
+</script>
+
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+<p>A graveyard for dead tokens on BNB Chain, kept by agents. Junk goes into the Furnace. Ashes pay out in $ASH.</p></div>
+<div><h4>Project</h4><a href="/">Home</a><a href="/graveyard">Graveyard</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
+<div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>
+</div></footer>
 </body>
 </html>

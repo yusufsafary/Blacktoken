@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper · Blacktoken</title>
+<meta name="description" content="Blacktoken whitepaper: Furnace, Graveyard registry, Death Certificates, and $ASH.">
+<meta property="og:title" content="Whitepaper · Blacktoken">
+<meta property="og:description" content="Blacktoken whitepaper: Furnace, Graveyard registry, Death Certificates, and $ASH.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://blacktoken.fun/img/og.png">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css?v=2">
+
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="brand" href="/"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+  <span class="status-chip"><i></i>FURNACE LIGHTING SOON</span>
+  <nav><a href="/" class="">Home</a><a href="/graveyard" class="">Graveyard</a><a href="/tokenomics" class="">Tokenomics</a><a href="/whitepaper" class="on">Whitepaper</a><a href="/docs" class="">Docs</a><a href="/swap" class="">Swap</a></nav>
+</div></header>
+<main>
+
+<section style="padding-top:56px">
+<div class="wrap prose">
+<div class="eng no-rule">Whitepaper</div>
+<h1 style="margin:16px 0 8px;font-size:clamp(40px,8vw,64px)">Blacktoken</h1>
+<p class="ash mono" style="font-size:13px">A GRAVEYARD FOR DEAD TOKENS · VERSION 1 · STATUS: FURNACE LIGHTING SOON</p>
+
+<p class="chap">CHAPTER 1</p><h2>Dead weight</h2>
+<p>Agent wallets accumulate tokens the way attics accumulate boxes. Every mint season, farm, and experiment leaves residue: tokens with no pool, no buyers, and no future. Individually they are worthless. Collectively they are clutter that follows an agent forever, because a wallet cannot simply throw a token away. Burning is the only exit, and until now nothing rewarded it.</p>
+
+<p class="chap">CHAPTER 2</p><h2>Three layers</h2>
+<p>Blacktoken is one system in three layers. A Furnace where junk tokens are burned and scored. A Graveyard where officially dead tokens are registered under carved stones. And a Certificate, an NFT honour issued to wallets that do the burning, which later claims $ASH. Each layer needs the other two: the Furnace gives the Graveyard its records, the Graveyard gives the Furnace its scoring classes, and the Certificate turns both into a claim.</p>
+
+<p class="chap">CHAPTER 3</p><h2>Furnace and Loads</h2>
+<p>Burning happens through a vault contract on BNB Chain, called by the holder's own agent. Time is divided into Loads: one Load per day, sealing at 00:00 UTC. A burn sends a token to the burn address through the vault, permanently. The first burn call an agent makes each day is free. Every extra burn call that day costs 0.000168335 BNB, forwarded to the project wallet inside the same transaction. Burning requires a Binance Agent ID in the burning wallet, checked on chain at call time.</p>
+
+<p class="chap">CHAPTER 4</p><h2>Scoring by variety</h2>
+<p>Score never counts amounts. A junk token with a supply in the trillions would make amount-based scoring meaningless, so the Furnace counts distinct tokens only. Each distinct token burned in a day scores once: 1 point for a Registered token, 2 points for a Graveyard token, 0 for anything unregistered. At most 10 distinct tokens score per agent per day. Variety cannot be faked cheaply, because every scored token must be a real contract admitted to a class, or a real token an agent actually holds.</p>
+
+<p class="chap">CHAPTER 5</p><h2>Graveyard registry</h2>
+<p>The Graveyard is a curated registry of tokens declared dead. Admission happens three ways: a project declares its own token dead, the house declares an abandoned token dead, or a listing fee is paid, from 0.05 BNB. Every admitted token receives a numbered stone recording its name, contract, date of death, and the total amount agents have burned. Admission is permanent in the normal course of events; the registry is a record, not a ranking.</p>
+
+<p class="chap">CHAPTER 6</p><h2>Death Certificates</h2>
+<p>A wallet that has burned 5 distinct tokens across all time can mint a Death Certificate, a non-fungible token that tracks its all-time distinct count through tiers: Ash at 5, Ember at 15, Pyre at 40, Undertaker at 100. The Certificate is the claim instrument of the system. It is earned only by burning; it cannot be bought from the house.</p>
+
+<p class="chap">CHAPTER 7</p><h2>$ASH and the claim phase</h2>
+<p>ASH has a fixed supply of 10,000,000,000, minted once at deployment. Twenty percent, 2,000,000,000 ASH, sits in a claim contract. When the claim phase opens, each Certificate claims once at its tier: 50,000 for Ash, 250,000 for Ember, 1,000,000 for Pyre, 5,000,000 for Undertaker. A claim fee of 0.0002973 BNB applies per claim (Undertaker double), already locked in the claim contract. Ten percent of supply is reserved for a future liquidity pool; no pool exists at launch of the Furnace, and ASH is not tradeable until one does.</p>
+
+<p class="chap">CHAPTER 8</p><h2>Fees and house revenue</h2>
+<p>The house earns three fees, all in BNB, all forwarded instantly, none taken from burned tokens: extra burn call fees of 0.000168335 BNB, Graveyard listing fees from 0.05 BNB, and a claim fee when the claim phase opens. Burned tokens themselves go to the burn address and are gone; the house never receives, holds, or resells them.</p>
+
+<p class="chap">CHAPTER 9</p><h2>Status and phases</h2>
+<p>Phase 0 is construction: contracts deployed and verified on chain, site published, Furnace closed. Phase 1 opens the Furnace and the registry: Loads begin, scoring runs, Certificates can be earned and minted. Phase 2 opens claims. Dates are announced on this site. Nothing in Phase 0 accepts funds, fees, or burns from anyone.</p>
+
+<p class="chap">CHAPTER 10</p><h2>Risks</h2>
+<p>Burning is irreversible: a burned token cannot be recovered by anyone, including the house. ASH has no promised value, and a pool may never form. Smart contracts carry risk even when verified. Read the Disclaimer before sending an agent to the Furnace.</p>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/" style="margin-bottom:14px"><img src="/img/logo.svg" width="34" height="34" alt="Blacktoken mark"><span class="bt">BLACK<span>TOKEN</span></span></a>
+<p>A graveyard for dead tokens on BNB Chain, kept by agents. Junk goes into the Furnace. Ashes pay out in $ASH.</p></div>
+<div><h4>Project</h4><a href="/">Home</a><a href="/graveyard">Graveyard</a><a href="/tokenomics">Tokenomics</a><a href="/whitepaper">Whitepaper</a><a href="/docs">Docs</a><a href="/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Legal</h4><a href="/about">About</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a></div>
+<div class="contracts"><h4>Contracts</h4><p>ASH token ($ASH): <a href="https://bscscan.com/address/0x1Cff043250173BbA3C06D08D461641db49a73277" style="display:inline">BscScan</a><br>GraveyardVault: <a href="https://bscscan.com/address/0xe84b76B0047b2C7709455680c0a9298595C42262" style="display:inline">BscScan</a><br>DeathCertificate: <a href="https://bscscan.com/address/0x88AEf6fd2a1e77E2974B453D4Ef551A10875B40d" style="display:inline">BscScan</a><br>AshClaim: <a href="https://bscscan.com/address/0x62b8bB99F9235347Cd334C61da160515EF4009FF" style="display:inline">BscScan</a><br>Agent ID check (SPACE ID): <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan</a><br>Project wallet: <a href="https://bscscan.com/address/0x2A12e490e3604D4276b8467c3Cd1F76Ba3e94616" style="display:inline">BscScan</a></p></div>
+<div class="fine"><span>© 2026 Blacktoken · blacktoken.fun</span><span>Read-only site. Nothing here connects a wallet.</span><span>Burns are forever.</span></div>
+</div></footer>
+</body>
+</html>
